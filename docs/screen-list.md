@@ -1,0 +1,72 @@
+# Bảng kiểm kê màn hình — SecureLearn
+
+Lập theo đề BTL-24: mục 8 (16 giao diện nghiệp vụ + 9 tệp dùng chung; index trùng nên còn 24 màn) và mục 15 (phân công).
+Cột "Mục tiêu" theo vai trò ghi ở tiêu đề mỗi mục; cột "Chức năng chính" tương ứng "Nhiệm vụ" trong mẫu bảng của đề.
+Cột **PR** để trống tới khi có PR thật.
+
+## SV1 — Tuấn (9 màn)
+
+Vai trò: Khách + Sinh viên + một phần giao diện dùng chung.
+Mục tiêu: Giới thiệu & xem thử; hiểu tấn công/phòng thủ, nhận thức bảo mật, mã hóa/xác thực; theo dõi tiến độ.
+
+| # | Tệp | Chức năng chính (Nhiệm vụ) | CRUD/Trạng thái | Người phụ trách | Video | PR |
+|---|---|---|---|---|---|---|
+| 1 | `index.html` | Giới thiệu khóa An toàn thông tin; các module tấn công/nhận thức/mã hóa | R | Tuấn (SV1) | SV1-01 | |
+| 2 | `pages/visitor/visitor-attack-preview.html` | Xem minh họa một cuộc tấn công phishing/brute-force | R | Tuấn (SV1) | SV1-02 | |
+| 3 | `pages/visitor/visitor-topic-feedback.html` | Đề xuất chủ đề bảo mật cần bổ sung | C/R — đang chờ/đã duyệt/bị từ chối | Tuấn (SV1) | SV1-03 | |
+| 4 | `pages/student/student-dashboard.html` | Tiến độ, điểm các module tấn công/nhận thức/mã hóa | R | Tuấn (SV1) | SV1-04 | |
+| 5 | `pages/student/student-attack-sim.html` | Mô phỏng tấn công/phòng thủ theo từng bước, điều khiển tiến/lùi | C/R — đang chờ/đạt/chưa đạt | Tuấn (SV1) | SV1-05 | |
+| 6 | `pages/student/student-security-awareness.html` | Bài nhận thức: nhận diện email/liên kết lừa đảo, chọn phương án đúng | C/R/U — đang chờ/đạt/chưa đạt | Tuấn (SV1) | SV1-06 | |
+| 7 | `pages/student/student-crypto-auth.html` | Thử mã hóa đơn giản, xem ma trận xác thực/độ mạnh mật khẩu | C/R/U — lưu | Tuấn (SV1) | SV1-07 | |
+| 8 | `pages/student/student-defense-guide.html` | Bộ checklist phòng thủ, quy trình ứng phó sự cố | R | Tuấn (SV1) | SV1-08 | |
+| 24 | `pages/shared/404.html` | Trang tĩnh, giữ lối về ¹ | R ¹ | Tuấn (SV1) | SV1-09 | |
+
+## SV2 — Phong (5 màn)
+
+Vai trò: Giảng viên.
+Mục tiêu: Dựng học liệu; chấm & phản hồi; phân tích lớp.
+
+| # | Tệp | Chức năng chính (Nhiệm vụ) | CRUD/Trạng thái | Người phụ trách | Video | PR |
+|---|---|---|---|---|---|---|
+| 9 | `pages/teacher/teacher-dashboard.html` | Tổng quan lớp, chương, mức hoàn thành bài nhận thức | R | Phong (SV2) | SV2-01 | |
+| 10 | `pages/teacher/teacher-attack-scenario-build.html` | Dựng kịch bản tấn công/phòng thủ cho học liệu | C/R/U — hoạt động/vô hiệu hóa | Phong (SV2) | SV2-02 | |
+| 11 | `pages/teacher/teacher-exercise-build.html` | Tạo bài tập nhận thức bảo mật kèm đáp án giải thích | C/R/U/D — hoạt động/vô hiệu hóa | Phong (SV2) | SV2-03 | |
+| 12 | `pages/teacher/teacher-grading.html` | Xem bài nộp nhận thức, chấm điểm, nhận xét | R/U — đang chờ/đạt/chưa đạt | Phong (SV2) | SV2-04 | |
+| 13 | `pages/teacher/teacher-class-analysis.html` | Báo cáo năng lực bảo mật theo chương/tình huống | R | Phong (SV2) | SV2-05 | |
+
+Kèm `db.json` và `js/api.js` (mock API dùng chung cho cả 24 màn).
+
+## SV3 — Linh (10 màn)
+
+Vai trò: Quản trị viên + tích hợp.
+Mục tiêu: Quản lý & cấu hình; các màn dùng chung còn lại.
+
+| # | Tệp | Chức năng chính (Nhiệm vụ) | CRUD/Trạng thái | Người phụ trách | Video | PR |
+|---|---|---|---|---|---|---|
+| 14 | `pages/admin/admin-dashboard.html` | Quản trị hệ thống SecureLearn ² | R ² | Linh (SV3) | SV3-01 | |
+| 15 | `pages/admin/admin-user-management.html` | Quản lý tài khoản SV/GV, phân quyền | C/R/U/D — hoạt động/vô hiệu hóa | Linh (SV3) | SV3-02 | |
+| 16 | `pages/admin/admin-scenario-config.html` | Cấu hình bộ tình huống mẫu, chương trình học, quyền truy cập | C/R/U — hoạt động/vô hiệu hóa | Linh (SV3) | SV3-03 | |
+| 17 | `pages/shared/login.html` | Đăng nhập; kiểm tra tài khoản, chặn tài khoản bị khóa ¹ | R ¹ | Linh (SV3) | SV3-04 | |
+| 18 | `pages/shared/register.html` | Đăng ký; kiểm tra email trùng, chính sách mật khẩu ¹ | C ¹ | Linh (SV3) | SV3-05 | |
+| 19 | `pages/shared/forgot-password.html` | Khôi phục mật khẩu; thông báo trung tính, không lộ email ¹ | C ¹ | Linh (SV3) | SV3-06 | |
+| 20 | `pages/shared/profile.html` | Xem/sửa tên, email; đổi mật khẩu ¹ | R/U ¹ | Linh (SV3) | SV3-07 | |
+| 21 | `pages/shared/settings.html` | Giao diện sáng/tối/hệ thống, khôi phục dữ liệu ¹ | R/U ¹ | Linh (SV3) | SV3-08 | |
+| 22 | `pages/shared/notifications.html` | Thông báo suy ra từ bài nộp; đánh dấu đã đọc ¹ | R/U — đã đọc/chưa đọc ¹ | Linh (SV3) | SV3-09 | |
+| 23 | `pages/shared/403.html` | Đường dẫn bị chặn, vai trò hiện tại ¹ | R ¹ | Linh (SV3) | SV3-10 | |
+
+## Ghi chú
+
+- Tổng: 24 màn = 9 + 5 + 10. Số 1–16 giữ đúng thứ tự nghiệp vụ của đề; 17–24 là 8 tệp dùng chung sau khi gộp `index.html` bị trùng với màn Khách #1.
+- ¹ Màn dùng chung: đề chỉ liệt kê tên, không quy định CRUD/trạng thái; giá trị do nhóm xác định.
+- ² `admin-dashboard`: đề ghi **R**; nếu giữ chức năng duyệt góp ý thì phải ghi rõ là phần nhóm bổ sung (U), không ghi như yêu cầu của đề.
+- Phân công theo **mục 15**. Bảng 9 dòng "khởi tạo" ở mục 8 ghi khác ở 3 dòng: `student-crypto-auth`, `student-dashboard` → SV2; `teacher-dashboard` → SV3. Nhóm giữ mục 15; lý do ghi ở `docs/team-assignment.md`.
+- Trang dùng chung: đề chỉ nói SV1 có "một phần", không nêu tên trang. Nhóm chốt Tuấn giữ `404.html` (và index vốn là màn Khách, được mục 8 xếp vào danh sách dùng chung); Linh nhận 7 trang còn lại.
+- Trạng thái bắt buộc theo mục 8 (đang tải, rỗng, thành công, lỗi, vô hiệu hóa, đang chờ, bị từ chối, hoàn thành, đã hủy/lưu trữ) sẽ bổ sung khi code từng màn.
+- Mockup bắt buộc trước khi code (mục 19): Attack Simulation (Tuấn) và Security Awareness quiz (Linh thiết kế, Tuấn code).
+- `db.json`/`js/api.js` thuộc Phong theo mục 15 ("JavaScript/dữ liệu/mock API"); Tuấn không dựng bản tạm.
+
+## Đã chốt
+
+- **Phân công 9/5/10** ngày 2026-12-14: Tuấn 9 (8 nghiệp vụ + 404), Phong 5, Linh 10 (3 quản trị + 7 trang dùng chung).
+- **Mâu thuẫn mục 8 vs mục 15**: chọn mục 15; 3 dòng lệch của bảng mục 8 không dùng làm phân công chính thức.
+- **Cách chia trang dùng chung**: quyết định của nhóm, không phải yêu cầu của đề; Tuấn vẫn thỏa "một phần giao diện dùng chung" nhờ index + 404.
