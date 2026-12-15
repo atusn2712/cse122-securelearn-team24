@@ -6,7 +6,7 @@ qua `js/api.js`, dữ liệu nằm trong `db.json`.
 ## Cách chạy
 
 ```bash
-npm install -g json-server      # một lần
+npm install -g json-server@0   # phải là v0 — json-server v1 (mặc định) bỏ flag --watch/--routes
 json-server --watch db.json --routes routes.json --port 3001
 ```
 
