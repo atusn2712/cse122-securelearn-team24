@@ -87,5 +87,5 @@ SecureLearn
 
 1. `design/user-flow.md` — 4 luồng chính + luồng lỗi.
 2. `docs/screen-list.md` — bảng kiểm kê 24 màn kèm người phụ trách, video, PR.
-3. `design/wireframes/` — wireframe 1440×900 và 390×844.
+3. `design/wireframe/` — wireframe 1440×900 và 390×844.
 4. `design/mockups/` — gồm 2 mockup bắt buộc: Attack Simulation canvas và Security Awareness quiz.

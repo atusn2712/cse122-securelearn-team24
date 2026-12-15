@@ -46,6 +46,6 @@ Mockup bắt buộc trước khi code (mục 19): Attack Simulation do Tuấn th
 ## 5. Quy trình làm việc
 
 - **Git (mục 16)**: nhánh `main` / `dev` / `feature/...`; luồng task → branch → code → commit → push → PR → review → merge `dev` → test → merge `main`. Phong review PR theo mục 15; Tuấn duyệt merge cuối (quy ước nhóm). Commit theo Conventional Commits; không dùng `update` / `done` / `final`.
-- **Trello (mục 17)**: board 5 cột TỒN ĐỌNG → CẦN LÀM → ĐANG LÀM → CHỜ DUYỆT → HOÀN THÀNH; mỗi card có mã, tệp/giao diện, người phụ trách, deadline, nhánh, link PR/commit, link video OBS. Chưa tạo board; deadline và link phải là dữ liệu thật do nhóm chốt.
+- **Trello (mục 17)**: board 5 cột TỒN ĐỌNG → CẦN LÀM → ĐANG LÀM → CHỜ DUYỆT → HOÀN THÀNH (đã tạo, board `BTL-24`); mỗi card có mã, tệp/giao diện, người phụ trách, nhãn đợt, nhánh, link PR/commit, link video OBS. Nhóm không đặt deadline hay ngày bắt đầu trên thẻ; Tuấn tự bổ sung nếu cần.
 - **Video OBS (mục 18)**: 1 video/màn do người phụ trách màn quay, có mặt + giọng, mở mockup, sửa nhỏ tại chỗ + commit, làm lại thao tác; tên `SVx-NN-screen-name.mp4`.
 - **AI (mục 21)**: ghi `docs/ai-usage-report.md` với công cụ, prompt chính, phần AI sinh, phần tự sửa, cách kiểm chứng, điều học được; không nộp phần AI chưa hiểu.

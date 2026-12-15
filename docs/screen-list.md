@@ -19,7 +19,7 @@ Mục tiêu: Giới thiệu & xem thử; hiểu tấn công/phòng thủ, nhận
 | 6 | `pages/student/student-security-awareness.html` | Bài nhận thức: nhận diện email/liên kết lừa đảo, chọn phương án đúng | C/R/U — đang chờ/đạt/chưa đạt | Tuấn (SV1) | SV1-06 | |
 | 7 | `pages/student/student-crypto-auth.html` | Thử mã hóa đơn giản, xem ma trận xác thực/độ mạnh mật khẩu | C/R/U — lưu | Tuấn (SV1) | SV1-07 | |
 | 8 | `pages/student/student-defense-guide.html` | Bộ checklist phòng thủ, quy trình ứng phó sự cố | R | Tuấn (SV1) | SV1-08 | |
-| 24 | `pages/shared/404.html` | Trang tĩnh, giữ lối về ¹ | R ¹ | Tuấn (SV1) | SV1-09 | |
+| 24 | `pages/shared/404.html` | Trang tĩnh, giữ lối về trang chủ ¹ | R ¹ | Tuấn (SV1) | SV1-09 | |
 
 ## SV2 — Phong (5 màn)
 

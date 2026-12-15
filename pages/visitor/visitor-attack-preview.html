@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xem kịch bản tấn công — SecureLearn</title>
+<meta name="description" content="Xem minh họa từng bước một cuộc tấn công phishing hoặc brute-force và cách phòng thủ tương ứng trên SecureLearn.">
+<style>
+:root{
+  --site-bg:#050806;
+  --site-fg:#00ff9c;
+  --site-accent:#00ff9c;
+  --site-on-accent:#041007;
+  --site-surface:#0b1a12;
+  --site-muted:rgba(0,255,156,.72);
+  --site-border:rgba(0,255,156,.32);
+  --site-font:'Consolas','Courier New',monospace;
+  --site-radius:0px;
+  --site-space:1;
+  --site-type:1;
+  --site-motion:1;
+  --danger:#ff9c8a;
+  --danger-border:rgba(255,156,138,.5);
+  --danger-bg:rgba(255,156,138,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{background:var(--site-bg);color:var(--site-fg);font-family:var(--site-font);overflow-x:hidden;line-height:1.5}
+::selection{background:var(--site-accent);color:var(--site-on-accent)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--site-accent);color:var(--site-on-accent);padding:10px 16px;text-decoration:none}
+.skip-link:focus{left:16px;top:16px}
+canvas[data-matrix-bg]{position:fixed;inset:0;z-index:0;width:100%;height:100%;opacity:.4;pointer-events:none}
+.topbar,main,footer{position:relative;z-index:1}
+
+/* Top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,40px);background:rgba(5,8,6,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px dashed var(--site-border)}
+.brand{font-size:calc(1.05rem * var(--site-type,1));font-weight:700;letter-spacing:1px;color:var(--site-fg);text-decoration:none;text-shadow:0 0 10px rgba(0,255,156,.65);white-space:nowrap}
+.brand:hover,.brand:focus-visible{text-shadow:0 0 14px var(--site-accent),0 0 28px var(--site-accent);outline:none}
+.back-link{color:var(--site-muted);text-decoration:none;font-size:.88rem;letter-spacing:.4px;padding:6px 2px;border-bottom:1px dashed transparent;transition:color calc(180ms * var(--site-motion,1)),border-color calc(180ms * var(--site-motion,1))}
+.back-link:hover,.back-link:focus-visible{color:var(--site-fg);border-bottom-color:var(--site-accent);outline:none}
+
+/* Page head */
+.page-head{max-width:960px;margin:0 auto;padding:clamp(40px,6vw,72px) 24px clamp(24px,4vw,40px)}
+.crumb{font-size:.75rem;letter-spacing:.28em;color:var(--site-muted);text-transform:uppercase;margin-bottom:16px}
+.page-head h1{font-size:calc(clamp(2rem,6vw,3.6rem) * var(--site-type,1));line-height:1.12;text-shadow:0 0 12px var(--site-accent),0 0 30px var(--site-accent);letter-spacing:.02em}
+.page-head .lead{margin-top:18px;max-width:700px;color:var(--site-muted);line-height:1.8}
+
+section{max-width:960px;margin:0 auto;padding:calc(56px * var(--site-space,1)) calc(24px * var(--site-space,1));border-top:1px dashed var(--site-border)}
+section.page-head{border-top:0;padding-top:clamp(40px,6vw,72px)}
+h2{font-size:calc(1.8rem * var(--site-type,1));margin-bottom:calc(20px * var(--site-space,1));text-shadow:0 0 8px var(--site-accent);line-height:1.25}
+h2::before{content:'> '}
+.lead{line-height:1.8;max-width:720px;color:var(--site-muted)}
+
+/* Scenario tabs */
+.scenario-tabs{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.tab{font:inherit;letter-spacing:2px;font-size:.9rem;padding:10px 18px;background:var(--site-bg);color:var(--site-muted);border:1px solid var(--site-border);cursor:pointer;transition:color calc(180ms * var(--site-motion,1)),border-color calc(180ms * var(--site-motion,1)),background calc(180ms * var(--site-motion,1)),box-shadow calc(180ms * var(--site-motion,1))}
+.tab:hover,.tab:focus-visible{color:var(--site-fg);border-color:var(--site-accent);outline:none}
+.tab[aria-selected="true"]{color:var(--site-fg);border-color:var(--site-accent);background:rgba(0,255,156,.1);box-shadow:0 0 16px rgba(0,255,156,.25)}
+
+/* Panel */
+.panel{border:1px solid var(--site-accent);background:rgba(5,8,6,.86);padding:calc(24px * var(--site-space,1));box-shadow:0 0 24px rgba(0,255,156,.1)}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.eyebrow{font-size:.72rem;letter-spacing:.22em;color:var(--site-muted);text-transform:uppercase}
+.panel-head h3{font-size:calc(1.3rem * var(--site-type,1));margin-top:6px;line-height:1.3}
+.badge{border:1px dashed var(--site-border);color:var(--site-fg);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;white-space:nowrap}
+.scenario-desc{margin-top:12px;color:var(--site-muted);font-size:calc(.95rem * var(--site-type,1));line-height:1.7;max-width:760px}
+.step-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:14px;border-top:1px dashed var(--site-border);font-size:.78rem;letter-spacing:.16em;color:var(--site-muted)}
+.dots{display:flex;gap:8px}
+.dot{width:14px;height:14px;border:1px solid var(--site-border);background:transparent;transition:background calc(180ms * var(--site-motion,1)),border-color calc(180ms * var(--site-motion,1)),box-shadow calc(180ms * var(--site-motion,1))}
+.dot.is-done{border-color:var(--site-accent);background:rgba(0,255,156,.3)}
+.dot.is-current{border-color:var(--site-accent);background:var(--site-accent);box-shadow:0 0 10px var(--site-accent)}
+
+.step-card{margin-top:18px;background:var(--site-surface);border:1px solid var(--site-border);padding:calc(20px * var(--site-space,1));transition:border-color calc(180ms * var(--site-motion,1))}
+.step-label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.attack-label{color:var(--danger)}
+.step-card h4{font-size:calc(1.1rem * var(--site-type,1));margin-top:6px;line-height:1.35}
+.step-card p.step-text{margin-top:8px;font-size:calc(.95rem * var(--site-type,1));line-height:1.7}
+.attack-block{border-left:3px solid var(--danger);background:var(--danger-bg);padding:14px 16px;color:#ffd8cf}
+.attack-block p.step-text{color:#f0c4ba}
+.arrow{display:flex;justify-content:center;color:var(--site-muted);font-size:1.15rem;line-height:1;padding:10px 0}
+.defense-block{border-left:3px solid var(--site-accent);background:rgba(0,255,156,.06);padding:14px 16px}
+.defense-block .step-label{color:var(--site-fg)}
+.defense-block h4{color:#d8ffec}
+.defense-block p.step-text{color:#a9d8c0}
+
+.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+.controls .position{font-size:.85rem;letter-spacing:.12em;color:var(--site-muted);white-space:nowrap}
+.btn{display:inline-block;padding:calc(12px * var(--site-space,1)) calc(22px * var(--site-space,1));border:1px solid var(--site-accent);border-radius:var(--site-radius);background:transparent;color:var(--site-fg);cursor:pointer;font:inherit;letter-spacing:2px;text-decoration:none;transition:background calc(180ms * var(--site-motion,1)),color calc(180ms * var(--site-motion,1)),box-shadow calc(180ms * var(--site-motion,1))}
+.btn:hover,.btn:focus-visible{background:var(--site-accent);color:var(--site-on-accent);box-shadow:0 0 20px var(--site-accent);outline:none}
+.btn-solid{background:var(--site-accent);color:var(--site-on-accent)}
+.btn-solid:hover,.btn-solid:focus-visible{box-shadow:0 0 22px var(--site-accent)}
+.btn:disabled{opacity:.32;cursor:not-allowed;background:transparent;color:var(--site-fg);box-shadow:none}
+.btn-solid:disabled{background:var(--site-accent);color:var(--site-on-accent)}
+.btn-ghost{border-style:dashed;opacity:.86}
+
+/* State panel */
+.state-panel{border:1px dashed var(--site-border);background:rgba(5,8,6,.72);padding:30px 20px;text-align:center;color:var(--site-muted);font-size:.95rem;line-height:1.7}
+.state-panel p{margin-bottom:14px}
+.state-panel p:last-child{margin-bottom:0}
+.state-panel[data-state-panel="error"]{border-color:var(--danger-border);background:var(--danger-bg);color:#ffd8cf}
+
+/* Notes */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:calc(24px * var(--site-space,1));margin-top:1.6rem}
+.card{background:var(--site-surface);border:1px solid var(--site-border);border-radius:var(--site-radius);padding:calc(22px * var(--site-space,1));display:flex;flex-direction:column;gap:10px;transition:transform calc(180ms * var(--site-motion,1)),border-color calc(180ms * var(--site-motion,1)),box-shadow calc(180ms * var(--site-motion,1))}
+.card:hover{transform:translateY(-4px);border-color:var(--site-accent);box-shadow:0 0 18px var(--site-border)}
+.card .num{font-size:.72rem;letter-spacing:.2em;color:var(--site-muted)}
+.card h3{font-size:calc(1.15rem * var(--site-type,1))}
+.card p{opacity:.85;line-height:1.6;font-size:calc(.95rem * var(--site-type,1));flex:1}
+
+/* CTA + footer */
+.cta{text-align:center}
+.cta .lead{margin:0 auto}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:2rem}
+footer{text-align:center;padding:calc(36px * var(--site-space,1)) 24px;color:var(--site-muted);font-size:calc(.85rem * var(--site-type,1));border-top:1px dashed var(--site-border)}
+
+@media (max-width:520px){
+  .topbar{padding:14px 16px}
+  section{padding:44px 16px}
+  section.page-head{padding:36px 16px 24px}
+  .panel{padding:16px}
+  .step-meta{flex-direction:column;align-items:flex-start}
+  .controls{flex-direction:column;align-items:stretch}
+  .controls .btn{text-align:center}
+  .controls .position{order:-1;text-align:center}
+  .actions{flex-direction:column;align-items:stretch;max-width:320px;margin-left:auto;margin-right:auto}
+  .actions .btn{text-align:center}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .step-card,.card,.btn,.tab,.dot,.back-link{transition:none}
+  .card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+<canvas id="rain" data-matrix-bg data-color="#00ff9c" data-fps="20" data-font-size="16" data-charset="01アイウエオカキクケコ<>/{}[]" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a class="brand" href="../../index.html" aria-label="SecureLearn — Về trang chủ">&gt;_ SecureLearn</a>
+  <a class="back-link" href="../../index.html">← Về trang chủ</a>
+</header>
+
+<main id="main">
+  <section class="page-head" aria-labelledby="page-title">
+    <p class="crumb">Khách / Xem kịch bản tấn công</p>
+    <h1 id="page-title">Xem kịch bản tấn công</h1>
+    <p class="lead">Chọn một kịch bản mẫu rồi xem từng bước kẻ tấn công ra tay và hệ thống phòng thủ phản ứng thế nào. Đây là phần xem thử dành cho khách — không lưu điểm, không cần đăng nhập.</p>
+  </section>
+
+  <section aria-labelledby="demo-title">
+    <h2 id="demo-title">Kịch bản mẫu</h2>
+
+    <div class="scenario-tabs" role="tablist" aria-label="Chọn kịch bản mẫu" id="scenario-tabs" hidden></div>
+
+    <div class="state-panel" id="scenario-state" role="status" aria-live="polite" data-state-panel="loading">&gt; Đang tải kịch bản minh họa...</div>
+
+    <div class="panel" id="demo-panel" role="tabpanel" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Kịch bản mẫu</p>
+          <h3 id="scenario-title"></h3>
+        </div>
+        <span class="badge" id="scenario-badge"></span>
+      </div>
+      <p class="scenario-desc" id="scenario-desc"></p>
+
+      <div class="step-meta">
+        <span id="step-position"></span>
+        <div class="dots" id="step-dots" aria-hidden="true"></div>
+      </div>
+
+      <article class="step-card" id="step-card" aria-live="polite">
+        <div id="step-body"></div>
+      </article>
+
+      <div class="controls">
+        <button class="btn" type="button" id="prev-step">← Bước trước</button>
+        <span class="position" id="step-count"></span>
+        <button class="btn btn-solid" type="button" id="next-step">Bước tiếp →</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="note-title">
+    <h2 id="note-title">Lưu ý khi xem</h2>
+    <div class="grid">
+      <article class="card">
+        <p class="num">GHI NHỚ 01</p>
+        <h3>Môi trường mô phỏng</h3>
+        <p>Nội dung chỉ để minh họa cách tấn công diễn ra và cách phòng thủ. Không thực hành kỹ thuật tấn công lên hệ thống không được phép.</p>
+      </article>
+      <article class="card">
+        <p class="num">GHI NHỚ 02</p>
+        <h3>Không lưu điểm</h3>
+        <p>Khách xem từng bước tự do, không có bài nộp và không lưu tiến độ. Đăng nhập bằng tài khoản sinh viên để luyện tập có chấm điểm.</p>
+      </article>
+      <article class="card">
+        <p class="num">GHI NHỚ 03</p>
+        <h3>Học để phòng thủ</h3>
+        <p>Sau mỗi bước tấn công, xem phản ứng phòng thủ tương ứng để nhận ra dấu hiệu và cách xử lý đúng.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">Sẵn sàng thử từng bước?</h2>
+    <p class="lead">Đăng ký tài khoản để luyện mô phỏng tấn công, làm bài nhận thức bảo mật và thử mã hóa — xác thực.</p>
+    <div class="actions">
+      <a class="btn" href="../shared/register.html">[ ĐĂNG KÝ ]</a>
+      <a class="btn btn-ghost" href="visitor-topic-feedback.html">[ GÓP Ý CHỦ ĐỀ ]</a>
+    </div>
+  </section>
+</main>
+
+<footer>&copy; 2026 SecureLearn // stay curious, stay ethical</footer>
+
+<script src="../../js/matrix-bg.js"></script>
+<script type="module">
+import { api } from "/js/api.js";
+
+var stateEl = document.getElementById('scenario-state');
+var tabsEl = document.getElementById('scenario-tabs');
+var panel = document.getElementById('demo-panel');
+var titleEl = document.getElementById('scenario-title');
+var badgeEl = document.getElementById('scenario-badge');
+var descEl = document.getElementById('scenario-desc');
+var posEl = document.getElementById('step-position');
+var countEl = document.getElementById('step-count');
+var dotsEl = document.getElementById('step-dots');
+var stepBody = document.getElementById('step-body');
+var prevBtn = document.getElementById('prev-step');
+var nextBtn = document.getElementById('next-step');
+
+var scenarios = [];
+var tabs = [];
+var currentId = null;
+var stepIndex = 0;
+
+function pad(n){ return n < 10 ? '0' + n : String(n); }
+
+function showState(name, text){
+  stateEl.dataset.statePanel = name;
+  stateEl.setAttribute('role', name === 'error' ? 'alert' : 'status');
+  stateEl.innerHTML = '';
+  if (text) stateEl.textContent = text;
+  stateEl.hidden = false;
+  panel.hidden = true;
+  if (name !== 'ready') tabsEl.hidden = true;
+}
+
+function showError(){
+  showState('error');
+  var p = document.createElement('p');
+  p.textContent = '> Lỗi tải kịch bản minh họa. Vui lòng thử lại.';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn';
+  btn.textContent = '[ THỬ LẠI ]';
+  btn.addEventListener('click', loadScenarios);
+  stateEl.append(p, btn);
+}
+
+function renderDots(total){
+  dotsEl.innerHTML = '';
+  for (var i = 0; i < total; i++) {
+    var d = document.createElement('span');
+    d.className = 'dot' + (i === stepIndex ? ' is-current' : (i < stepIndex ? ' is-done' : ''));
+    dotsEl.appendChild(d);
+  }
+}
+
+function currentScenario(){
+  return scenarios.find(function(s){ return s.id === currentId; });
+}
+
+function renderStep(){
+  var sc = currentScenario();
+  if (!sc) return;
+  var steps = sc.steps;
+  var st = steps[stepIndex];
+  var total = steps.length;
+  var attackCount = steps.filter(function(s){ return s.actor === 'attacker'; }).length;
+  var defenseCount = total - attackCount;
+
+  titleEl.textContent = sc.title || sc.type;
+  badgeEl.textContent = sc.type || 'Kịch bản';
+  descEl.textContent = 'Kịch bản gồm ' + total + ' bước: ' + attackCount + ' bước kẻ tấn công và ' + defenseCount + ' bước phòng thủ.';
+
+  stepBody.innerHTML = '';
+  var isDefense = st.actor === 'defender';
+  var block = document.createElement('div');
+  block.className = isDefense ? 'defense-block' : 'attack-block';
+  var label = document.createElement('p');
+  label.className = 'step-label' + (isDefense ? '' : ' attack-label');
+  label.textContent = isDefense ? 'Phòng thủ' : 'Kẻ tấn công';
+  var text = document.createElement('p');
+  text.className = 'step-text';
+  text.textContent = st.text;
+  block.append(label, text);
+  stepBody.appendChild(block);
+
+  posEl.textContent = 'Bước ' + pad(stepIndex + 1) + ' / ' + pad(total);
+  countEl.textContent = 'Bước ' + pad(stepIndex + 1) + ' / ' + pad(total);
+  prevBtn.disabled = stepIndex === 0;
+  nextBtn.disabled = stepIndex === total - 1;
+  renderDots(total);
+  panel.setAttribute('aria-labelledby', 'tab-' + currentId);
+}
+
+function selectScenario(id){
+  if (!scenarios.some(function(s){ return s.id === id; })) return;
+  currentId = id;
+  stepIndex = 0;
+  tabs.forEach(function(t){
+    var on = t.getAttribute('data-scenario') === id;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+  });
+  renderStep();
+}
+
+function buildTabs(){
+  tabsEl.innerHTML = '';
+  tabs = [];
+  scenarios.forEach(function(sc){
+    var t = document.createElement('button');
+    t.className = 'tab';
+    t.type = 'button';
+    t.setAttribute('role', 'tab');
+    t.id = 'tab-' + sc.id;
+    t.setAttribute('aria-controls', 'demo-panel');
+    t.setAttribute('aria-selected', 'false');
+    t.setAttribute('data-scenario', sc.id);
+    t.tabIndex = -1;
+    t.textContent = '[ ' + String(sc.type || 'Kịch bản').toUpperCase() + ' ]';
+    t.addEventListener('click', function(){ selectScenario(sc.id); });
+    tabsEl.appendChild(t);
+    tabs.push(t);
+  });
+}
+
+tabsEl.addEventListener('keydown', function(e){
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  var cur = tabs.indexOf(document.activeElement);
+  if (cur < 0) return;
+  e.preventDefault();
+  var next = tabs[(cur + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+  next.focus();
+  selectScenario(next.getAttribute('data-scenario'));
+});
+
+prevBtn.addEventListener('click', function(){
+  if (stepIndex > 0) { stepIndex--; renderStep(); }
+});
+nextBtn.addEventListener('click', function(){
+  var sc = currentScenario();
+  if (sc && stepIndex < sc.steps.length - 1) { stepIndex++; renderStep(); }
+});
+
+async function loadScenarios(){
+  showState('loading', '> Đang tải kịch bản minh họa...');
+  tabsEl.innerHTML = '';
+  tabs = [];
+  try {
+    var list = await api.list('attackScenarios');
+    scenarios = list
+      .filter(function(s){ return s.status === 'published'; })
+      .map(function(s){
+        return {
+          id: String(s.id),
+          type: s.type,
+          title: s.title,
+          steps: (s.steps || []).slice().sort(function(a, b){ return (a.order || 0) - (b.order || 0); })
+        };
+      })
+      .filter(function(s){ return s.steps.length > 0; });
+    if (!scenarios.length) {
+      showState('empty', '> Chưa có kịch bản xem thử.');
+      return;
+    }
+    buildTabs();
+    stateEl.hidden = true;
+    tabsEl.hidden = false;
+    panel.hidden = false;
+    selectScenario(scenarios[0].id);
+  } catch (err) {
+    showError();
+  }
+}
+
+loadScenarios();
+</script>
+</body>
+</html>
