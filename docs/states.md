@@ -3,6 +3,22 @@
 Đối chiếu danh sách 24 màn hình tại `docs/screen-list.md` và yêu cầu trạng thái tại mục 8 đề BTL-24.
 Mỗi màn hình phải xử lý đủ 4 trạng thái khung (`loading`, `empty`, `error`, `ready`) và các nhãn nghiệp vụ tương ứng.
 
+## 1. Ánh xạ 9 trạng thái chuẩn theo mục 8 đề BTL-24
+
+| Trạng thái mục 8 | Class / Component áp dụng | Phạm vi sử dụng |
+|---|---|---|
+| Đang tải | `.sl-state--loading` | Tất cả màn hình có tải dữ liệu/xử lý bất đồng bộ |
+| Rỗng | `.sl-state--empty` | Màn danh sách, bảng, lịch sử, thông báo khi chưa có bản ghi |
+| Thành công | `.sl-notice--success` / `.sl-badge--success` | Lưu/tạo/cập nhật thành công, `đạt`, `đã duyệt`, `hoạt động` |
+| Lỗi | `.sl-state--error` / `.sl-notice--danger` | Lỗi tải API, lỗi validate, `chưa đạt`, tài khoản bị khóa |
+| Vô hiệu hóa | `.sl-badge--danger` / `[disabled]` | Tài khoản/kịch bản/bài tập ở trạng thái `vô hiệu hóa` hoặc nút bị khóa |
+| Đang chờ | `.sl-badge--warning` | Góp ý, bài nộp, mô phỏng ở trạng thái `đang chờ` |
+| Bị từ chối | `.sl-badge--danger` | Góp ý chủ đề `bị từ chối` hoặc truy cập trái phép (`403`) |
+| Hoàn thành | `.sl-badge--success` | Bài nhận thức/mô phỏng đã xong (`đạt`), tiến độ hoàn tất |
+| Đã hủy / Lưu trữ | `.sl-badge--info` | Kịch bản/bài tập/dữ liệu khi lưu trữ thay cho xóa cứng (mục 9–10) |
+
+## 2. Bảng trạng thái chi tiết 24 màn hình
+
 | # | Tệp màn hình | Phụ trách | Loading | Empty | Error | Ready & Nhãn nghiệp vụ thật |
 |---|---|---|---|---|---|---|
 | 1 | `index.html` | Tuấn (SV1) | Đang tải danh sách module... | Chưa có module học tập. | Không tải được dữ liệu giới thiệu. | Hiển thị giới thiệu & các module tấn công/nhận thức/mã hóa |

@@ -75,7 +75,8 @@ Theo nền mẫu hiện có (`design/mockups/backgrounds/nen-dong/demo.html`), d
 ```
 
 ### 2.3. Panel (`.sl-panel`)
-- **Token**: nền `--bg-elevated`, viền `1px solid var(--border-subtle)`, padding `--space-6`, bo góc `--radius-md`. Dùng cho vùng chứa bảng, biểu mẫu, hoặc khu vực nội dung chính.
+- **Token**: nền `--bg-elevated`, viền `1px solid var(--border-subtle)`, padding `--space-6`, bo góc `--radius-md`, chữ `--text-primary`, font `--font-mono`. Dùng cho vùng chứa bảng, biểu mẫu, hoặc khu vực nội dung chính.
+- **Trạng thái**: container tĩnh (không có `:hover`/`:focus` trực tiếp); khi vô hiệu hóa toàn vùng dùng `.is-disabled` (`opacity: 0.5; pointer-events: none`).
 
 ```html
 <section class="sl-panel">
@@ -99,7 +100,8 @@ Theo nền mẫu hiện có (`design/mockups/backgrounds/nen-dong/demo.html`), d
 ```
 
 ### 2.5. Badge trạng thái (`.sl-badge`)
-- **Token**: chữ `--text-xs`, padding `2px 8px`, bo góc `--radius-sm`, rõ nghĩa nghiệp vụ.
+- **Token**: font `--font-mono`, cỡ chữ `--text-xs`, padding `2px 8px`, bo góc `--radius-sm`, rõ nghĩa nghiệp vụ.
+- **Trạng thái**: hiển thị tĩnh (không có `:hover`/`:focus`); trạng thái vô hiệu hóa thể hiện bằng `.sl-badge--danger` hoặc `.is-disabled` (`opacity: 0.5`).
 - **Biến thể**:
   - `.sl-badge--success`: viền/chữ `--accent-primary` (đạt, đã duyệt, hoạt động)
   - `.sl-badge--warning`: viền/chữ `--accent-warning` (đang chờ, chưa đọc)
@@ -138,7 +140,8 @@ Theo nền mẫu hiện có (`design/mockups/backgrounds/nen-dong/demo.html`), d
 ```
 
 ### 2.8. Notice (`.sl-notice`)
-- **Token**: nền `--bg-surface`, viền trái `4px solid`, padding `--space-3` `--space-4`.
+- **Token**: nền `--bg-surface`, viền trái `4px solid`, padding `--space-3` `--space-4`, chữ `--text-primary`, cỡ chữ `--text-sm`, font `--font-mono`.
+- **Trạng thái**: thông báo tĩnh (`role="status"` hoặc `role="alert"`), không có `:hover`/`:disabled`; nếu có nút đóng bên trong thì nút kế thừa trạng thái của `.sl-btn`.
 - **Biến thể**: `.sl-notice--info`, `.sl-notice--success`, `.sl-notice--warning`, `.sl-notice--danger`.
 
 ```html
@@ -149,7 +152,8 @@ Theo nền mẫu hiện có (`design/mockups/backgrounds/nen-dong/demo.html`), d
 
 ### 2.9. State Panel (`.sl-state`)
 - Dùng cho 3 trạng thái bắt buộc trên mỗi màn hình: `loading`, `empty`, `error`.
-- **Token**: căn giữa trong `.sl-panel`, chữ `--text-muted`, nút thử lại dùng `.sl-btn--ghost`.
+- **Token**: căn giữa trong `.sl-panel`, padding `--space-6`, chữ `--text-muted`, cỡ chữ `--text-sm`, font `--font-mono`, nút thử lại dùng `.sl-btn--ghost`.
+- **Trạng thái**: khối hiển thị tĩnh; nút hành động bên trong ("Thử lại") áp dụng đầy đủ `:hover`, `:focus-visible`, `:disabled` của `.sl-btn`.
 
 ```html
 <!-- Loading -->
