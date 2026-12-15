@@ -1,0 +1,8 @@
+File Figma chung: SecureLearn — Mockups
+Link: https://www.figma.com/design/q9FGEvNuyPhlRQ1llDwJpi/SecureLearn-%E2%80%94-Mockups?node-id=0-1&t=vo9I0DP2aJHe2PnH-1
+Quyền xem: chỉ tài khoản được mời (Tuấn — SV1, Phong — SV2, Linh — SV3; quyền can view cho Phong và Linh).
+
+Ghi chú tiến độ wireframe (TASK-SV3-DOSSIER):
+- SV3 (Linh): đã xuất 10/10 màn (20 PNG khung xám, 1440x900 + 390x844) tại design/wireframe/admin/ và design/wireframe/shared/ (gửi Tuấn đưa vào file Figma chung nếu tài khoản Linh chỉ có quyền can view).
+- SV1 (Tuấn): đang chờ 9 màn wireframe.
+- SV2 (Phong): đang chờ 5 màn wireframe.
