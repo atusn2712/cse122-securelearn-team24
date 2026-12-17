@@ -2,7 +2,7 @@
 
 Lập theo đề BTL-24: mục 8 (16 giao diện nghiệp vụ + 9 tệp dùng chung; index trùng nên còn 24 màn) và mục 15 (phân công).
 Cột "Mục tiêu" theo vai trò ghi ở tiêu đề mỗi mục; cột "Chức năng chính" tương ứng "Nhiệm vụ" trong mẫu bảng của đề.
-Cột **PR** để trống tới khi có PR thật.
+Cột **PR** để trống tới khi có PR code của từng màn (PR #1/#2/#3 đã merge là PR nền tảng/API/thiết kế, không phải PR code màn hình).
 
 ## SV1 — Tuấn (9 màn)
 
@@ -19,7 +19,7 @@ Mục tiêu: Giới thiệu & xem thử; hiểu tấn công/phòng thủ, nhận
 | 6 | `pages/student/student-security-awareness.html` | Bài nhận thức: nhận diện email/liên kết lừa đảo, chọn phương án đúng | C/R/U — đang chờ/đạt/chưa đạt | Tuấn (SV1) | SV1-06 | |
 | 7 | `pages/student/student-crypto-auth.html` | Thử mã hóa đơn giản, xem ma trận xác thực/độ mạnh mật khẩu | C/R/U — lưu | Tuấn (SV1) | SV1-07 | |
 | 8 | `pages/student/student-defense-guide.html` | Bộ checklist phòng thủ, quy trình ứng phó sự cố | R | Tuấn (SV1) | SV1-08 | |
-| 24 | `pages/shared/404.html` | Trang tĩnh, giữ lối về ¹ | R ¹ | Tuấn (SV1) | SV1-09 | |
+| 24 | `pages/shared/404.html` | Trang tĩnh, giữ lối về trang chủ ¹ | R ¹ | Tuấn (SV1) | SV1-09 | |
 
 ## SV2 — Phong (5 màn)
 
@@ -34,7 +34,7 @@ Mục tiêu: Dựng học liệu; chấm & phản hồi; phân tích lớp.
 | 12 | `pages/teacher/teacher-grading.html` | Xem bài nộp nhận thức, chấm điểm, nhận xét | R/U — đang chờ/đạt/chưa đạt | Phong (SV2) | SV2-04 | |
 | 13 | `pages/teacher/teacher-class-analysis.html` | Báo cáo năng lực bảo mật theo chương/tình huống | R | Phong (SV2) | SV2-05 | |
 
-Kèm `db.json` và `js/api.js` (mock API dùng chung cho cả 24 màn).
+Kèm `db.json`, `routes.json` và `js/api.js` (mock API dùng chung cho cả 24 màn).
 
 ## SV3 — Linh (10 màn)
 

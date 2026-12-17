@@ -23,7 +23,7 @@ Mỗi màn hình phải xử lý đủ 4 trạng thái khung (`loading`, `empty`
 |---|---|---|---|---|---|---|
 | 1 | `index.html` | Tuấn (SV1) | Đang tải danh sách module... | Chưa có module học tập. | Không tải được dữ liệu giới thiệu. | Hiển thị giới thiệu & các module tấn công/nhận thức/mã hóa |
 | 2 | `pages/visitor/visitor-attack-preview.html` | Tuấn (SV1) | Đang tải kịch bản minh họa... | Chưa có kịch bản xem thử. | Lỗi tải kịch bản minh họa. | Hiển thị các bước minh họa phishing/brute-force |
-| 3 | `pages/visitor/visitor-topic-feedback.html` | Tuấn (SV1) | Đang tải danh sách góp ý... | Chưa có đề xuất chủ đề nào. | Không gửi/tải được góp ý. | Nhãn: `đang chờ`, `đã duyệt`, `bị từ chối` |
+| 3 | `pages/visitor/visitor-topic-feedback.html` | Tuấn (SV1) | Đang tải danh sách góp ý... | Chưa có đề xuất chủ đề nào. | Không tải được danh sách góp ý. | Nhãn: `đang chờ`, `đã duyệt`, `bị từ chối` |
 | 4 | `pages/student/student-dashboard.html` | Tuấn (SV1) | Đang tải tiến độ học tập... | Chưa có dữ liệu tiến độ. | Lỗi tải bảng tiến độ. | Hiển thị tiến độ, điểm các module |
 | 5 | `pages/student/student-attack-sim.html` | Tuấn (SV1) | Đang tải mô phỏng... | Chưa có tình huống mô phỏng. | Lỗi tải dữ liệu mô phỏng. | Điều khiển tiến/lùi; nhãn: `đang chờ`, `đạt`, `chưa đạt` |
 | 6 | `pages/student/student-security-awareness.html` | Tuấn (SV1) | Đang tải bài nhận thức... | Chưa có câu hỏi nhận thức. | Lỗi tải/nộp bài nhận thức. | Chọn đáp án, phản hồi; nhãn: `đang chờ`, `đạt`, `chưa đạt` |

@@ -4,7 +4,13 @@ Hệ thống hỗ trợ giảng dạy và học tập môn An toàn thông tin (
 
 ## Trạng thái
 
-Đang ở giai đoạn thiết kế theo mục 19 của đề: sơ đồ trang, luồng người dùng, bảng kiểm kê màn hình, mockup. **Chưa có mã nguồn HTML/CSS/JavaScript**; repo hiện chỉ chứa tài liệu thiết kế.
+Đã hoàn thành đợt nền tảng (LÀM CHUNG 1) trên `dev`:
+
+- Hồ sơ thiết kế: `design/sitemap.md`, `design/user-flow.md`, `docs/screen-list.md`, `docs/component-guide.md`, `docs/states.md`.
+- Wireframe **24/24 màn** (48 PNG, 1440×900 và 390×844) trong `design/wireframe/` + `design/figma-link.txt` (Figma chung 63 frame: 15 mockup + 48 wireframe).
+- Mock API: `db.json`, `routes.json`, `js/api.js`.
+
+Đang ở đợt mockup + chốt giao diện + CSS dùng chung. Chưa có mã HTML/CSS sản phẩm trên `dev`: nhánh `feature/sv1-guest-screens` có bản thử 3 màn Khách nhưng chưa mở PR, chờ hoàn tất mockup bắt buộc và chốt giao diện theo mục 19.
 
 ## Thành viên và phân công
 
@@ -19,9 +25,19 @@ Phân công chi tiết và trách nhiệm chéo: `docs/team-assignment.md`. Bả
 ## Cấu trúc hiện có
 
 ```
+db.json
+routes.json
+js/
+  api.js
 design/
+  figma-link.txt
   sitemap.md
   user-flow.md
+  wireframe/
+    admin/
+    shared/
+    sv1/
+    teacher/
   mockups/backgrounds/
     bg-matrix-1440.png
     bg-matrix-390.png
@@ -29,9 +45,20 @@ design/
       demo.html
       matrix-bg.js
 docs/
+  api-guide.md
+  component-guide.md
   screen-list.md
+  states.md
   team-assignment.md
 ```
+
+## Chạy thử mock API
+
+```bash
+npx --yes json-server@0.17.4 --watch db.json --routes routes.json --port 3001 --static .
+```
+
+`--static .` phục vụ tệp tĩnh trong repo; `routes.json` ánh xạ `/api/*` về các collection trong `db.json`. Kiểm tra API tại `http://localhost:3001/api/users` hoặc `http://localhost:3001/api/attackScenarios`. Chi tiết endpoint và cấu trúc dữ liệu: `docs/api-guide.md`.
 
 ## Quy trình Git
 
@@ -45,6 +72,6 @@ Mở `design/mockups/backgrounds/nen-dong/demo.html` bằng trình duyệt. Đâ
 
 ## Ghi chú
 
-- `db.json` và `js/api.js` do Phong (SV2) phụ trách theo mục 15; chưa có trong repo.
-- Mockup bắt buộc trước khi code (mục 19): Attack Simulation canvas và Security Awareness quiz.
+- `db.json`, `routes.json`, `js/api.js` do Phong (SV2) phụ trách theo mục 15; đã có trên `dev`.
+- Mockup bắt buộc trước khi code (mục 19): Attack Simulation canvas và Security Awareness quiz; chưa hoàn tất hai mockup này nên chưa bắt đầu code hoặc merge code màn mới.
 - Video OBS và link PR sẽ được cập nhật khi từng màn hình hoàn thành.

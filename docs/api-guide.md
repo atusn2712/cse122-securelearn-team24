@@ -6,13 +6,14 @@ qua `js/api.js`, dữ liệu nằm trong `db.json`.
 ## Cách chạy
 
 ```bash
-npm install -g json-server@0   # phải là v0 — json-server v1 (mặc định) bỏ flag --watch/--routes
-json-server --watch db.json --routes routes.json --port 3001
+npx --yes json-server@0.17.4 --watch db.json --routes routes.json --port 3001 --static .
 ```
 
-Sau đó mở trang HTML qua `http://localhost:3001` (hoặc bật proxy `/api` nếu chạy
-frontend ở cổng khác). `routes.json` bản đồ mọi route `/api/*` về gốc JSON Server
-để khớp `API_BASE = "/api"` trong `js/api.js`.
+Phải dùng json-server v0.17.4: v1 bỏ flag `--watch`/`--routes`; thiếu `--static .` thì
+JSON Server không phục vụ tệp HTML/JS/CSS trong repo. Sau khi chạy, kiểm API tại
+`http://localhost:3001/api/users` (khi đã có trang HTML thì mở qua cùng cổng này; hoặc
+bật proxy `/api` nếu chạy frontend ở cổng khác). `routes.json` ánh xạ mọi route `/api/*`
+về gốc JSON Server để khớp `API_BASE = "/api"` trong `js/api.js`.
 
 ## Một cửa vào duy nhất
 
