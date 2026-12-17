@@ -330,12 +330,26 @@
       "title": "So sánh khóa đối xứng và bất đối xứng",
       "algorithm": "symmetric-vs-asymmetric-demo",
       "status": "draft"
+    },
+    {
+      "id": 3,
+      "title": "Mã hóa thay thế đối xứng Atbash",
+      "algorithm": "atbash-demo",
+      "status": "published"
+    },
+    {
+      "id": 4,
+      "title": "Mô phỏng hàm băm một chiều (Hash)",
+      "algorithm": "hash-demo",
+      "status": "published"
     }
   ],
   "submissions": [
     {
       "id": 1,
       "userId": 4,
+      "kind": "awareness",
+      "module": "awareness",
       "questionId": 1,
       "answer": "dangerous",
       "score": null,
@@ -346,6 +360,8 @@
     {
       "id": 2,
       "userId": 4,
+      "kind": "awareness",
+      "module": "awareness",
       "questionId": 2,
       "answer": "safe",
       "score": 10,
@@ -356,6 +372,8 @@
     {
       "id": 3,
       "userId": 5,
+      "kind": "awareness",
+      "module": "awareness",
       "questionId": 4,
       "answer": "dangerous",
       "score": 10,
@@ -366,6 +384,8 @@
     {
       "id": 4,
       "userId": 5,
+      "kind": "awareness",
+      "module": "awareness",
       "questionId": 5,
       "answer": "safe",
       "score": 0,
@@ -376,6 +396,8 @@
     {
       "id": 5,
       "userId": 4,
+      "kind": "awareness",
+      "module": "awareness",
       "questionId": 3,
       "answer": "suspicious",
       "score": 0,
@@ -386,12 +408,38 @@
     {
       "id": 6,
       "userId": 5,
+      "kind": "awareness",
+      "module": "awareness",
       "questionId": 6,
       "answer": "safe",
       "score": 10,
       "feedback": "",
       "status": "archived",
       "submittedAt": "2026-10-01T08:00:00Z"
+    },
+    {
+      "id": 7,
+      "userId": 4,
+      "kind": "attack-sim",
+      "module": "attack-sim",
+      "scenarioId": 1,
+      "stepsDone": 4,
+      "score": 10,
+      "feedback": "Hoàn thành đầy đủ 4 bước mô phỏng SQL Injection.",
+      "status": "passed",
+      "submittedAt": "2026-10-08T15:30:00Z"
+    },
+    {
+      "id": 8,
+      "userId": 5,
+      "kind": "attack-sim",
+      "module": "attack-sim",
+      "scenarioId": 2,
+      "stepsDone": 2,
+      "score": 5,
+      "feedback": "Dừng lại ở bước 2 mô phỏng Phishing.",
+      "status": "failed",
+      "submittedAt": "2026-10-09T11:20:00Z"
     }
   ],
   "passwordPolicies": [
@@ -412,14 +460,24 @@
       "userId": 1,
       "topic": "Tấn công Man-in-the-middle",
       "note": "Cần mô phỏng trên mạng nội bộ",
-      "status": "new"
+      "status": "new",
+      "response": ""
     },
     {
       "id": 2,
       "userId": 1,
       "topic": "Rò rỉ dữ liệu qua file cấu hình",
       "note": "",
-      "status": "reviewed"
+      "status": "reviewed",
+      "response": "Đã duyệt và thêm vào kế hoạch bài giảng chương 1."
+    },
+    {
+      "id": 3,
+      "userId": 4,
+      "topic": "Khai thác lỗ hổng tràn bộ đệm (Buffer Overflow)",
+      "note": "Đề xuất thêm lab thực hành C/C++",
+      "status": "rejected",
+      "response": "Nội dung nâng cao, chưa phù hợp với phạm vi môn học nhận thức cơ bản."
     }
   ]
 }
