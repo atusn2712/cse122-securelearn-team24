@@ -7,3 +7,7 @@ Tiến độ hồ sơ wireframe (TASK-SV3-DOSSIER — đủ 24/24 màn, 48 PNG):
 - SV1 (Tuấn): đã xong 9/9 màn (18 PNG, 1440x900 + 390x844) tại design/wireframe/sv1/ (đồng bộ từ nhánh feature/sv1-wireframes commit 55fc85f; 2 ảnh sửa theo 55fc85f; Figma frame 76:24..76:41).
 - SV2 (Phong): đã xong 5/5 màn (10 PNG, 1440x900 + 390x844) tại design/wireframe/teacher/ (từ nhánh feature/sv2-teacher-wireframes commit db80fd5, đã kiểm review và gộp vào dossier; Figma frame 109:2..109:11).
 Tổng trên file Figma: 63 frame = 15 mockup + 20 wireframe SV3 + 18 wireframe SV1 + 10 wireframe SV2; không chồng lấn.
+
+Mockup đợt 2 (LÀM CHUNG 2):
+- SV1 (Tuấn) — TASK-SV1-MOCK: 6 màn Sinh viên + 404 (12 PNG, 1440x900 + 390x844) tại design/mockups/ (nhánh feature/sv1-student-mockups, commit d14c3d7, PR #6); Figma frame 119:12..119:23 (xếp dưới cùng, desktop y=17400 / mobile y=18380, cột x=0/1640/3280/4920/6560/8200). Gồm student-dashboard, student-attack-sim, student-security-awareness, student-crypto-auth, student-defense-guide, 404.
+Tổng trên file Figma sau mockup SV1: 75 frame = 15 mockup cũ + 12 mockup SV1 + 48 wireframe; không chồng lấn.
