@@ -1,6 +1,6 @@
 File Figma chung: SecureLearn — Mockups
 Link: https://www.figma.com/design/q9FGEvNuyPhlRQ1llDwJpi/SecureLearn-%E2%80%94-Mockups?node-id=0-1&t=vo9I0DP2aJHe2PnH-1
-Quyền xem: chỉ tài khoản được mời (Tuấn — SV1, Phong — SV2, Linh — SV3; quyền can view cho Phong và Linh).
+Quyền xem: chỉ tài khoản được mời (Tuấn — SV1, Phong — SV2, Linh — SV3; quyền can edit cho Phong và Linh).
 
 Tiến độ hồ sơ wireframe (TASK-SV3-DOSSIER — đủ 24/24 màn, 48 PNG):
 - SV3 (Linh): đã xong 10/10 màn (20 PNG khung xám, 1440x900 + 390x844) tại design/wireframe/admin/ và design/wireframe/shared/ (đã rà sửa theo review, gồm 4 ảnh admin cập nhật theo commit 60def51; Figma frame 69:4..69:23 đã đồng bộ, gồm 4 frame admin 69:4/5/8/9 cập nhật lại theo 60def51).
@@ -8,6 +8,19 @@ Tiến độ hồ sơ wireframe (TASK-SV3-DOSSIER — đủ 24/24 màn, 48 PNG):
 - SV2 (Phong): đã xong 5/5 màn (10 PNG, 1440x900 + 390x844) tại design/wireframe/teacher/ (từ nhánh feature/sv2-teacher-wireframes commit db80fd5, đã kiểm review và gộp vào dossier; Figma frame 109:2..109:11).
 Tổng trên file Figma: 63 frame = 15 mockup + 20 wireframe SV3 + 18 wireframe SV1 + 10 wireframe SV2; không chồng lấn.
 
-Mockup đợt 2 (LÀM CHUNG 2):
-- SV1 (Tuấn) — TASK-SV1-MOCK: 6 màn Sinh viên + 404 (12 PNG, 1440x900 + 390x844) tại design/mockups/ (nhánh feature/sv1-student-mockups, commit d14c3d7, PR #6); Figma frame 119:12..119:23 (xếp dưới cùng, desktop y=17400 / mobile y=18380, cột x=0/1640/3280/4920/6560/8200). Gồm student-dashboard, student-attack-sim, student-security-awareness, student-crypto-auth, student-defense-guide, 404.
-Tổng trên file Figma sau mockup SV1: 75 frame = 15 mockup cũ + 12 mockup SV1 + 48 wireframe; không chồng lấn.
+Demo tham khảo đợt 2 (LÀM CHUNG 2):
+TRẠNG THÁI THIẾT KẾ: Tất cả mockup có màu hiện tại (cả demo SV1 đã sửa, mockup Khách cũ và PR #6) chỉ là bản dựng tham khảo bố cục/nội dung/luồng, chưa được duyệt làm thiết kế cuối. Review ảnh, kiểm pixel, căn frame hoặc merge tài liệu không thay thế duyệt giao diện. Khi làm từng trang, người phụ trách phải thiết kế lại/hoàn thiện desktop và mobile, trình Tuấn xem thực tế và chấp nhận rõ trang/phiên bản rồi mới code trang đó; quiz do Linh thiết kế, Tuấn code. Không khóa bố cục theo demo. Phong cách/component dùng chung là nền tham chiếu, điều chỉnh có phối hợp.
+- SV1 (Tuấn) — TASK-SV1-MOCK: 5 màn Sinh viên + 404 (12 PNG, 1440x900 + 390x844) tại design/mockups/ (nhánh feature/sv1-student-mockups; bản đầu commit d14c3d7, PR #6); Figma frame 119:12..119:23 (cụm hiện tại 2 cột, bắt đầu từ x=0/y=0; desktop, mobile viewport và mobile cuộn dài đặt cạnh nhau theo cùng màn). Gồm student-dashboard, student-attack-sim, student-security-awareness, student-crypto-auth, student-defense-guide, 404.
+- Đã cập nhật 12 frame chính theo review: tăng chữ/vùng bấm mobile, sửa số liệu Tổng quan, trạng thái Đang làm/Đang chờ, đủ 5 câu nhận thức, ví dụ Caesar/Atbash, cảnh báo công cụ minh họa, thẻ lật và trang 404. Giữ nguyên ID, tên và kích thước 12 frame chính; tọa độ đã căn lại theo bố cục gọn bên dưới.
+- Bổ sung 5 ảnh mobile cuộn dài (*-mobile-full.png), frame 145:4..145:8, đặt trong cùng cụm màn hình tương ứng, x=1926 hoặc 4402; hàng y=0/1737/3573. Thứ tự: dashboard (390x1349), attack-sim (390x1577), security-awareness (390x1475), crypto-auth (390x1676), defense-guide (390x1531).
+- Bổ sung bảng biến thể tải/rỗng/lỗi cho 5 màn Sinh viên: sv1-state-variants-desktop-1440.png, frame 145:9 (1440x1291, x=0/y=5264); sv1-state-variants-mobile-390x844.png, frame 145:10 (390x2578, x=1488/y=5264). Tên ảnh mobile giữ hậu tố khung nhìn; bảng được chụp toàn bộ chiều dài.
+- Kiểm chứng bản demo hiện tại (không phải duyệt thiết kế cuối): xuất và mở xem đủ 19 ảnh từ Figma (12 chính + 5 mobile dài + 2 bảng trạng thái); 19/19 ảnh xuất khớp từng pixel với ảnh nguồn. Page Mockup có 34 frame, 0 cặp chồng lấn; không xóa frame cũ hay sửa wireframe. Đây là mockup ảnh tĩnh, không phải kiểm thử chức năng ứng dụng.
+Tổng trên file Figma sau bản sửa SV1: 82 frame = 15 mockup cũ + 12 mockup SV1 + 7 frame bổ sung SV1 + 48 wireframe.
+
+Bố cục Pages sau khi căn lại toàn bộ 82 frame:
+- Quy tắc: cùng màn đặt desktop bên trái, mobile bên phải cách 48px; hai cụm màn cách 160px, khối vai trò cách 240px. Mọi Page bắt đầu từ x=0/y=0. Chỉ đổi tọa độ, giữ nguyên ID, tên, kích thước, nội dung và cây lớp con; không xóa hay chuyển frame giữa các Page.
+- 01 — Mockup (Page 0:1): 34 frame. 6 màn SV1 hiện tại xếp 2 cột (x=0/2476), 3 hàng (y=0/1737/3573); mobile viewport và full đặt cạnh desktop. Bảng trạng thái ở hàng y=5264. 15 mockup cũ/tham khảo nằm thành khu riêng bên phải, bắt đầu x=5032, các bản viewport và full cùng màn ở liền nhau. Toàn khu nằm trong 8948x9113 thay cho 9640x24118.
+- 02 — Wireframe Quản trị & dùng chung (Page 134:2): 20 frame SV3, ID 69:4..69:23. Mỗi cặp desktop/mobile rộng 1878px, lưới 2 cột (x=0/2038), hàng cách nhau 1060px; 3 màn Quản trị ở trên, 7 màn dùng chung bắt đầu y=2200. Toàn khu 3916x6280.
+- 03 — Wireframe Sinh viên, Khách & Giảng viên (Page 134:3): 28 frame. 9 cặp SV1 (76:24..76:41) ở trên, 5 cặp Giảng viên SV2 (109:2..109:11) bắt đầu y=5380; cùng lưới 2 cột x=0/2038, bước hàng 1060px. Toàn khu 3916x8400.
+- Kiểm chứng sau di chuyển: 34/20/28 frame đúng 3 Page; 82/82 ID, tên, kích thước và dữ liệu nội dung giữ nguyên, số node con 1453/20/28 không đổi; 0 cặp chồng lấn trên cả 3 Page. Đã xuất và mở xem ảnh tổng quan từng Page từ Figma.
+File gói Starter giới hạn 3 Page.
