@@ -10,7 +10,9 @@ Hệ thống hỗ trợ giảng dạy và học tập môn An toàn thông tin (
 - Wireframe **24/24 màn** (48 PNG, 1440×900 và 390×844) trong `design/wireframe/` + `design/figma-link.txt` (Figma chung 63 frame: 15 mockup + 48 wireframe).
 - Mock API: `db.json`, `routes.json`, `js/api.js`.
 
-Đang ở đợt mockup + chốt giao diện + CSS dùng chung. Chưa có mã HTML/CSS sản phẩm trên `dev`: nhánh `feature/sv1-guest-screens` có bản thử 3 màn Khách nhưng chưa mở PR, chờ hoàn tất mockup bắt buộc và chốt giao diện theo mục 19.
+Đang ở LÀM CHUNG 2: dựng demo tham khảo + thống nhất nền giao diện + CSS dùng chung sơ bộ. Tất cả mockup có màu hiện tại, gồm demo SV1 và các màn Khách, chưa phải thiết kế cuối được duyệt để code. Nhánh `feature/sv1-guest-screens` có bản thử 3 màn Khách, không coi là sản phẩm giao diện đã hoàn tất.
+
+Quy trình thiết kế của nhóm: demo tham khảo → người phụ trách thiết kế lại/hoàn thiện từng trang desktop và mobile → Tuấn xem giao diện thực tế, yêu cầu sửa hoặc chấp nhận rõ trang/phiên bản → mới code trang đó. Duyệt demo/merge PR tài liệu không phải duyệt giao diện cuối. Giữ cổng hoàn tất LÀM CHUNG 2 và KIỂM TRA LỚN 2 đủ 3 lần trước khi mở đợt 3; trong đợt 3 vẫn phải qua cổng thiết kế/duyệt của từng trang trước code. Không cần khóa toàn bộ 24 bố cục cùng lúc.
 
 ## Thành viên và phân công
 
@@ -63,7 +65,8 @@ npx --yes json-server@0.17.4 --watch db.json --routes routes.json --port 3001 --
 ## Quy trình Git
 
 - Nhánh: `main` / `dev` / `feature/...`.
-- Luồng: task → branch → code → commit → push → PR → review → merge `dev` → test → merge `main`.
+- Luồng Git (mục 16): task → branch → code → commit → push → PR → review → merge `dev` → test → merge `main`.
+- Cổng thiết kế trước bước code (mục 19 + quy ước nhóm): thiết kế lại/hoàn thiện từng trang desktop/mobile từ demo tham khảo → duyệt giao diện thực tế của trang đó → code. Review PR code là bước khác, không thay duyệt thiết kế trước code.
 - Commit theo Conventional Commits: `feat:`, `fix:`, `style:`, `refactor:`, `docs:`; không dùng `update` / `done` / `final`.
 
 ## Xem thử nền động
@@ -73,5 +76,5 @@ Mở `design/mockups/backgrounds/nen-dong/demo.html` bằng trình duyệt. Đâ
 ## Ghi chú
 
 - `db.json`, `routes.json`, `js/api.js` do Phong (SV2) phụ trách theo mục 15; đã có trên `dev`.
-- Mockup bắt buộc trước khi code (mục 19): Attack Simulation canvas và Security Awareness quiz; chưa hoàn tất hai mockup này nên chưa bắt đầu code hoặc merge code màn mới.
+- Mockup bắt buộc trước khi code (mục 19): Attack Simulation canvas và Security Awareness quiz. Có đủ ảnh demo của hai màn không cho phép bỏ qua thiết kế lại và duyệt giao diện từng trang; quiz do Linh thiết kế, Tuấn code. Số frame Figma/bằng chứng xuất ảnh và trạng thái demo xem tại `design/figma-link.txt`.
 - Video OBS và link PR sẽ được cập nhật khi từng màn hình hoàn thành.

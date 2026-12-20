@@ -31,7 +31,7 @@ Nhóm chọn **mục 15** làm phân công chính thức vì đây là mục ph�
 | Linh (SV3) | 10 | admin-dashboard, admin-user-management, admin-scenario-config | login, register, forgot-password, profile, settings, notifications, 403 | SV3-01..10 |
 | **Tổng** | **24** | **16** | **8** | |
 
-Kèm theo: Phong phụ trách `db.json`, `routes.json` và `js/api.js` theo mục 15; Linh phụ trách sitemap, user-flow, hướng dẫn thành phần tối thiểu, bao phủ trạng thái và phát hành; Tuấn phụ trách `css/responsive.css` theo mục 15. Các phần khung chưa được đề định (auth.js, validators/filter, CSS gốc) nhóm dự kiến giao Tuấn và sẽ chốt khi bắt đầu code.
+Kèm theo: Phong phụ trách `db.json`, `routes.json` và `js/api.js` theo mục 15; Linh phụ trách sitemap, user-flow, hướng dẫn thành phần tối thiểu, bao phủ trạng thái và phát hành; Tuấn phụ trách `css/responsive.css` theo mục 15. Tuấn làm CSS gốc/responsive dùng chung theo TASK-SV1-CSS của nhóm; đợt demo chỉ dựng nền sơ bộ, không áp đặt bố cục cuối của 24 trang. Các phần khung khác chưa được đề định (auth.js, validators/filter) sẽ được nhóm thống nhất trước khi triển khai phần liên quan.
 
 ## 4. Trách nhiệm chéo (mục 15)
 
@@ -44,6 +44,8 @@ Kèm theo: Phong phụ trách `db.json`, `routes.json` và `js/api.js` theo mụ
 Mockup bắt buộc trước khi code (mục 19): Attack Simulation do Tuấn thiết kế và code; Security Awareness quiz do Linh thiết kế, Tuấn code.
 
 ## 5. Quy trình làm việc
+
+- **Thiết kế trước code (mục 19 + quy ước nhóm):** toàn bộ mockup có màu hiện tại chỉ là demo tham khảo. LÀM CHUNG 2 dựng demo, thống nhất nền chung và CSS sơ bộ; hoàn tất KIỂM TRA LỚN 2 đủ 3 lần trước khi mở đợt 3. Trong đợt 3, người phụ trách thiết kế lại/hoàn thiện từng trang desktop/mobile → Tuấn xem giao diện thực tế và chấp nhận rõ trang/phiên bản → mới code trang đó. Quiz vẫn do Linh thiết kế, Tuấn code. Không đồng nhất chấp nhận demo hoặc merge tài liệu với duyệt thiết kế cuối; không bắt mọi người giữ nguyên bố cục demo.
 
 - **Git (mục 16)**: nhánh `main` / `dev` / `feature/...`; luồng task → branch → code → commit → push → PR → review → merge `dev` → test → merge `main`. Phong review PR theo mục 15; Tuấn duyệt merge cuối (quy ước nhóm). Commit theo Conventional Commits; không dùng `update` / `done` / `final`.
 - **Trello (mục 17)**: board 5 cột TỒN ĐỌNG → CẦN LÀM → ĐANG LÀM → CHỜ DUYỆT → HOÀN THÀNH (đã tạo, board `BTL-24`); mỗi card có mã, tệp/giao diện, người phụ trách, nhãn đợt, nhánh, link PR/commit, link video OBS. Nhóm không đặt deadline hay ngày bắt đầu trên thẻ; Tuấn tự bổ sung nếu cần.
