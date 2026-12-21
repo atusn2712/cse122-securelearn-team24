@@ -363,7 +363,7 @@
       "kind": "awareness",
       "module": "awareness",
       "questionId": 2,
-      "answer": "safe",
+      "answer": "suspicious",
       "score": 10,
       "feedback": "Đúng, nhưng cần nêu rõ lý do.",
       "status": "passed",
