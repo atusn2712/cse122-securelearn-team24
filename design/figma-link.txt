@@ -15,6 +15,8 @@ TRẠNG THÁI THIẾT KẾ: Tất cả mockup có màu hiện tại (cả demo S
 - Bổ sung 5 ảnh mobile cuộn dài (*-mobile-full.png), frame 145:4..145:8, đặt trong cùng cụm màn hình tương ứng, x=1926 hoặc 4402; hàng y=0/1737/3573. Thứ tự: dashboard (390x1349), attack-sim (390x1577), security-awareness (390x1475), crypto-auth (390x1676), defense-guide (390x1531).
 - Bổ sung bảng biến thể tải/rỗng/lỗi cho 5 màn Sinh viên: sv1-state-variants-desktop-1440.png, frame 145:9 (1440x1291, x=0/y=5264); sv1-state-variants-mobile-390x844.png, frame 145:10 (390x2578, x=1488/y=5264). Tên ảnh mobile giữ hậu tố khung nhìn; bảng được chụp toàn bộ chiều dài.
 - Kiểm chứng bản demo hiện tại (không phải duyệt thiết kế cuối): xuất và mở xem đủ 19 ảnh từ Figma (12 chính + 5 mobile dài + 2 bảng trạng thái); 19/19 ảnh xuất khớp từng pixel với ảnh nguồn. Page Mockup có 34 frame, 0 cặp chồng lấn; không xóa frame cũ hay sửa wireframe. Đây là mockup ảnh tĩnh, không phải kiểm thử chức năng ứng dụng.
+- SV2 (Phong) — TASK-SV2-MOCK: 5 màn Giảng viên (10 PNG, 1440x900 + 390x844) tại design/mockups/ (nhánh feature/sv2-teacher-mockups, commit e244a25, PR #9, chưa merge); do Phong không truy cập được Figma nên Tuấn import giúp vào Page 01 — Mockup ngày 2026-12-21: cụm riêng sv2-demo-teacher, frame 176:2..176:11, lưới 2 cột (x=0/2476), hàng y=9600/10900/12200, desktop cạnh mobile cách 48px; tên frame mockup-teacher-*. Gồm teacher-dashboard (176:2/176:3), teacher-attack-scenario-build (176:4/176:5), teacher-exercise-build (176:6/176:7), teacher-grading (176:8/176:9), teacher-class-analysis (176:10/176:11).
+- SV3 (Linh) — TASK-SV3-QUIZ (PR #7, commit b2dde14) và TASK-SV3-MOCK (PR #8, commit ded1d2a): 28 PNG demo (8 ảnh quiz + 20 ảnh admin/dùng chung), frame 165:2..165:9 (sv3-demo-quiz) và 165:10..165:29 (sv3-demo-admin-shared); chuyển từ Page 01 sang Page 02 ngày 2026-12-21 để tách khỏi khu SV1, nằm dưới cụm wireframe của Linh.
 Tổng trên file Figma sau bản sửa SV1: 82 frame = 15 mockup cũ + 12 mockup SV1 + 7 frame bổ sung SV1 + 48 wireframe.
 
 Bố cục Pages sau khi căn lại toàn bộ 82 frame:
@@ -23,4 +25,10 @@ Bố cục Pages sau khi căn lại toàn bộ 82 frame:
 - 02 — Wireframe Quản trị & dùng chung (Page 134:2): 20 frame SV3, ID 69:4..69:23. Mỗi cặp desktop/mobile rộng 1878px, lưới 2 cột (x=0/2038), hàng cách nhau 1060px; 3 màn Quản trị ở trên, 7 màn dùng chung bắt đầu y=2200. Toàn khu 3916x6280.
 - 03 — Wireframe Sinh viên, Khách & Giảng viên (Page 134:3): 28 frame. 9 cặp SV1 (76:24..76:41) ở trên, 5 cặp Giảng viên SV2 (109:2..109:11) bắt đầu y=5380; cùng lưới 2 cột x=0/2038, bước hàng 1060px. Toàn khu 3916x8400.
 - Kiểm chứng sau di chuyển: 34/20/28 frame đúng 3 Page; 82/82 ID, tên, kích thước và dữ liệu nội dung giữ nguyên, số node con 1453/20/28 không đổi; 0 cặp chồng lấn trên cả 3 Page. Đã xuất và mở xem ảnh tổng quan từng Page từ Figma.
+
+Cập nhật 2026-12-21 (thay thế số liệu bố cục ở trên):
+- 01 — Mockup (Page 0:1): 44 frame = 15 mockup cũ + 19 frame demo SV1 (12 chính + 5 mobile full + 2 bảng trạng thái, ID 119:12..119:23, 145:4..145:10) + 10 frame demo SV2 (sv2-demo-teacher, 176:2..176:11, y=9600..13100). Toàn Page 8948x13100.
+- 02 — Wireframe Quản trị & dùng chung (Page 134:2): 48 frame gồm 3 cụm: wireframe SV3 20 frame (69:4..69:23, y 0..5620); demo quiz SV3 8 frame (165:2..165:9, y 6220..10944); demo admin/dùng chung SV3 20 frame (165:10..165:29, y 11544..20621). Lưới 2 cột x=0/2310, hàng cách 1180px; desktop-mobile cách 120px; toàn Page 4260x20621.
+- 03 — Wireframe Sinh viên, Khách & Giảng viên (Page 134:3): 28 frame, không đổi (9 cặp SV1 76:24..76:41 + 5 cặp SV2 109:2..109:11).
+- Tổng file Figma: 120 frame (44/48/28), 0 cặp chồng lấn. Kiểm chứng import SV2: 10/10 frame fill ảnh FIT đúng kích thước nguồn (1440x900 / 390x844), xuất và mở xem 3 frame (176:2, 176:5, 176:10) khớp ảnh nguồn; Page 01 có 44 ID duy nhất.
 File gói Starter giới hạn 3 Page.
