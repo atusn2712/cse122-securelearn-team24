@@ -1,6 +1,8 @@
 # Hướng dẫn thành phần tối thiểu — SecureLearn
 
-**Ngày chốt guide:** 2026-12-15 (SV3 — Linh). Phong (SV2) và Tuấn (SV1) bám theo các token và cấu trúc class dưới đây để đảm bảo đồng bộ giao diện toàn dự án.
+**Bản hướng dẫn nền:** 2026-12-15 (SV3 — Linh). Phong (SV2) và Tuấn (SV1) tham chiếu các token và cấu trúc class dưới đây để đảm bảo đồng bộ giao diện toàn dự án.
+
+Guide và demo Hacker Zone là nền dùng chung, không phải bằng chứng giao diện từng trang đã được duyệt hoặc bố cục phải giữ nguyên. Mỗi người thiết kế lại/hoàn thiện trang mình phụ trách ở desktop/mobile, trình Tuấn duyệt thực tế trước code; thay đổi token/component dùng chung cần phối hợp với nhóm để tránh lệch nhau.
 
 ---
 
