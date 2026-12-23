@@ -37,6 +37,7 @@ Ký hiệu: `[màn]` là màn hình, `{...}` là trạng thái dữ liệu.
 
 ## 5. Dùng chung — hồ sơ, cài đặt, thông báo
 
+- Lối vào đã chốt: `[profile]` (**Hồ sơ**) và `[settings]` (**Cài đặt**) là **hai mục ngang cấp trong menu tài khoản** (không phải đi qua `Hồ sơ` trước, không đưa `Cài đặt` lên thanh điều hướng nghiệp vụ; trên mobile vẫn giữ lối vào cả hai mục trong menu thu gọn).
 1. `[profile]`: sửa tên/email → validate; đổi mật khẩu → kiểm tra chính sách mật khẩu.
 2. `[settings]`: giao diện sáng/tối/hệ thống; khôi phục dữ liệu mẫu (xác nhận trước khi làm).
 3. `[notifications]`: suy ra từ bài nộp/góp ý; đánh dấu đã đọc.
