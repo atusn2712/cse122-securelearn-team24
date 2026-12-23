@@ -17,7 +17,6 @@ Mỗi màn hình phải xử lý đủ 4 trạng thái khung (`loading`, `empty`
 | Thành công | `.sl-notice--success` / `.sl-badge--success` | Lưu/tạo/cập nhật thành công, `đạt`, `đã duyệt`, `hoạt động` |
 | Lỗi | `.sl-state--error` / `.sl-notice--danger` | Lỗi tải API, lỗi validate, `Chưa đạt`, tài khoản bị khóa; kèm nút `Thử lại` khi thao tác lặp lại được |
 | Vô hiệu hóa | `.sl-badge--danger` / `[disabled]` | Tài khoản/kịch bản/bài tập ở trạng thái `Vô hiệu hóa` hoặc nút bị khóa (tách riêng với `Bản nháp`) |
-| Bản nháp | `.sl-badge` (nhãn trung tính) | Học liệu/kịch bản đang soạn (`Bản nháp`), không dùng màu đỏ của `Vô hiệu hóa` |
 | Đang chờ | `.sl-badge--warning` | Góp ý, bài nộp, mô phỏng ở trạng thái `Đang chờ` |
 | Bị từ chối | `.sl-badge--danger` | Góp ý chủ đề `Bị từ chối` hoặc truy cập trái phép (`403`) |
 | Hoàn thành | `.sl-badge--success` | Bài nhận thức/mô phỏng đã xong (`Đạt`), tiến độ hoàn tất |
