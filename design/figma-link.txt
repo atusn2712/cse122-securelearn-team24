@@ -2,6 +2,20 @@ File Figma chung: SecureLearn — Mockups
 Link: https://www.figma.com/design/q9FGEvNuyPhlRQ1llDwJpi/SecureLearn-%E2%80%94-Mockups?node-id=0-1&t=vo9I0DP2aJHe2PnH-1
 Quyền xem: chỉ tài khoản được mời (Tuấn — SV1, Phong — SV2, Linh — SV3; quyền can edit cho Phong và Linh).
 
+Hiện trạng xác minh 2026-12-24 (thay thế tên, thứ tự Page và số frame lịch sử bên dưới):
+1. 01 — Wireframe: Khách, Sinh viên & Giảng viên (134:3): 28 frame wireframe.
+2. 02 — Wireframe: Quản trị & dùng chung (134:2): 48 frame, gồm 20 frame wireframe và 28 frame demo tham khảo của SV3 (quiz, quản trị và dùng chung).
+3. 03 — Mockup (0:1): 46 frame, gồm 44 frame cũ và 2 bản thử màu Trang chủ.
+Tổng: 122 frame cấp Page. Khi xếp lại Page và thêm bản thử, 120 frame sẵn có không bị sửa hoặc chuyển Page.
+
+Bản thử màu Trang chủ SECURELEARN / [KHÁM PHÁ] — thẻ Trello #31, đang chờ Tuấn duyệt:
+- Desktop 1440×900 (190:2): https://www.figma.com/design/q9FGEvNuyPhlRQ1llDwJpi/SecureLearn-%E2%80%94-Mockups?node-id=190-2
+- Mobile 390×844 (190:77): https://www.figma.com/design/q9FGEvNuyPhlRQ1llDwJpi/SecureLearn-%E2%80%94-Mockups?node-id=190-77
+- Nguồn: nhân từ hai bản gốc màu cũ 34:1145 (desktop) và 34:1220 (mobile); hai bản gốc giữ nguyên, không sửa.
+- Nội dung: nền xanh đen, nhấn cyan và xanh dương, điểm nhẹ tím; gồm nền + hero (SECURELEARN, "Xin chào, người dùng mới.", [KHÁM PHÁ]) và 2 nút "Đăng nhập"/"Đăng ký" ở góc trên bên phải; không có thanh điều hướng, không có logo chữ "SecureLearn", không có mục "Khám phá" trên thanh (theo ảnh xuất và báo cáo Phong trên thẻ #31). Ảnh xuất Figma 24/12 (desktop-new.png, mobile-new.png) chỉ có nền + hero; Phong bổ sung 2 nút theo bản chạy thử HTML/CSS, ảnh v2 đính kèm thẻ #31 đã đo pixel khớp thông số.
+- Thông số nút theo bản chạy thử: Inter weight 650, 14px cho cả desktop và mobile; cao 44px, bo góc 7px; padding ngang 12px desktop / 10px mobile; cách 2 nút 8px desktop / 6px mobile; cách mép trên 10px, sát phải trong khung tối đa 1280px (padding ngang 32px desktop / 12px mobile); "Đăng nhập" nền #0A1322, viền #356887, chữ #E9F4F0; "Đăng ký" nền #00D4FF, viền #00D4FF, chữ #04070F.
+- Đây là mẫu để xem màu, chưa duyệt thiết kế từng trang và chưa cập nhật component guide theo màu mới.
+
 Tiến độ hồ sơ wireframe (TASK-SV3-DOSSIER — đủ 24/24 màn, 48 PNG):
 - SV3 (Linh): đã xong 10/10 màn (20 PNG khung xám, 1440x900 + 390x844) tại design/wireframe/admin/ và design/wireframe/shared/ (đã rà sửa theo review, gồm 4 ảnh admin cập nhật theo commit 60def51; Figma frame 69:4..69:23 đã đồng bộ, gồm 4 frame admin 69:4/5/8/9 cập nhật lại theo 60def51).
 - SV1 (Tuấn): đã xong 9/9 màn (18 PNG, 1440x900 + 390x844) tại design/wireframe/sv1/ (đồng bộ từ nhánh feature/sv1-wireframes commit 55fc85f; 2 ảnh sửa theo 55fc85f; Figma frame 76:24..76:41).
@@ -15,7 +29,7 @@ TRẠNG THÁI THIẾT KẾ: Tất cả mockup có màu hiện tại (cả demo S
 - Bổ sung 5 ảnh mobile cuộn dài (*-mobile-full.png), frame 145:4..145:8, đặt trong cùng cụm màn hình tương ứng, x=1926 hoặc 4402; hàng y=0/1737/3573. Thứ tự: dashboard (390x1349), attack-sim (390x1577), security-awareness (390x1475), crypto-auth (390x1676), defense-guide (390x1531).
 - Bổ sung bảng biến thể tải/rỗng/lỗi cho 5 màn Sinh viên: sv1-state-variants-desktop-1440.png, frame 145:9 (1440x1291, x=0/y=5264); sv1-state-variants-mobile-390x844.png, frame 145:10 (390x2578, x=1488/y=5264). Tên ảnh mobile giữ hậu tố khung nhìn; bảng được chụp toàn bộ chiều dài.
 - Kiểm chứng bản demo hiện tại (không phải duyệt thiết kế cuối): xuất và mở xem đủ 19 ảnh từ Figma (12 chính + 5 mobile dài + 2 bảng trạng thái); 19/19 ảnh xuất khớp từng pixel với ảnh nguồn. Page Mockup có 34 frame, 0 cặp chồng lấn; không xóa frame cũ hay sửa wireframe. Đây là mockup ảnh tĩnh, không phải kiểm thử chức năng ứng dụng.
-- SV2 (Phong) — TASK-SV2-MOCK: 5 màn Giảng viên (10 PNG, 1440x900 + 390x844) tại design/mockups/ (nhánh feature/sv2-teacher-mockups, commit e244a25, PR #9, chưa merge); do Phong không truy cập được Figma nên Tuấn import giúp vào Page 01 — Mockup ngày 2026-12-21: cụm riêng sv2-demo-teacher, frame 176:2..176:11, lưới 2 cột (x=0/2476), hàng y=9600/10900/12200, desktop cạnh mobile cách 48px; tên frame mockup-teacher-*. Gồm teacher-dashboard (176:2/176:3), teacher-attack-scenario-build (176:4/176:5), teacher-exercise-build (176:6/176:7), teacher-grading (176:8/176:9), teacher-class-analysis (176:10/176:11).
+- SV2 (Phong) — TASK-SV2-MOCK: 5 màn Giảng viên (10 PNG, 1440x900 + 390x844) tại design/mockups/ (nhánh feature/sv2-teacher-mockups, commit e244a25, PR #9 đã merge vào dev tại acc423b); do Phong không truy cập được Figma nên Tuấn import giúp vào Page Mockup (0:1) ngày 2026-12-21: cụm riêng sv2-demo-teacher, frame 176:2..176:11, lưới 2 cột (x=0/2476), hàng y=9600/10900/12200, desktop cạnh mobile cách 48px; tên frame mockup-teacher-*. Gồm teacher-dashboard (176:2/176:3), teacher-attack-scenario-build (176:4/176:5), teacher-exercise-build (176:6/176:7), teacher-grading (176:8/176:9), teacher-class-analysis (176:10/176:11).
 - SV3 (Linh) — TASK-SV3-QUIZ (PR #7, commit b2dde14) và TASK-SV3-MOCK (PR #8, commit ded1d2a): 28 PNG demo (8 ảnh quiz + 20 ảnh admin/dùng chung), frame 165:2..165:9 (sv3-demo-quiz) và 165:10..165:29 (sv3-demo-admin-shared); chuyển từ Page 01 sang Page 02 ngày 2026-12-21 để tách khỏi khu SV1, nằm dưới cụm wireframe của Linh.
 Tổng trên file Figma sau bản sửa SV1: 82 frame = 15 mockup cũ + 12 mockup SV1 + 7 frame bổ sung SV1 + 48 wireframe.
 
@@ -32,3 +46,14 @@ Cập nhật 2026-12-21 (thay thế số liệu bố cục ở trên):
 - 03 — Wireframe Sinh viên, Khách & Giảng viên (Page 134:3): 28 frame, không đổi (9 cặp SV1 76:24..76:41 + 5 cặp SV2 109:2..109:11).
 - Tổng file Figma: 120 frame (44/48/28), 0 cặp chồng lấn. Kiểm chứng import SV2: 10/10 frame fill ảnh FIT đúng kích thước nguồn (1440x900 / 390x844), xuất và mở xem 3 frame (176:2, 176:5, 176:10) khớp ảnh nguồn; Page 01 có 44 ID duy nhất.
 File gói Starter giới hạn 3 Page.
+
+## Bản web index.html (từ frame 190:2 — web thật)
+
+**Trạng thái:** ✓ Hoàn thành 2026-12-29
+- Viết HTML/CSS từ frame 190:2 (Thử màu xanh đen–cyan — Trang chủ — Desktop 1440×900)
+- 6 phần: > SecureLearn là gì + 3 card, > Hacker là ai + 3 card, > Terminal, > Kỹ năng, > Quy tắc, > CTA
+- CSS: nền #04070f, aurora/lưới/mưa ký tự (web thật), responsive desktop/mobile
+- Deploy: Cloudflare Pages — https://c10ccd71.securelearn-gallery.pages.dev
+- Commit: f320949 (feature/sv1-shared-css)
+- Lưu ý: 2 nút Đăng nhập/Đăng ký góc phải (theo frame); hero + 6 section + footer; script mưa ký tự (matrix rain) + terminal re-run
+
