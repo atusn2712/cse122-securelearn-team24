@@ -47,13 +47,22 @@ Cập nhật 2026-12-21 (thay thế số liệu bố cục ở trên):
 - Tổng file Figma: 120 frame (44/48/28), 0 cặp chồng lấn. Kiểm chứng import SV2: 10/10 frame fill ảnh FIT đúng kích thước nguồn (1440x900 / 390x844), xuất và mở xem 3 frame (176:2, 176:5, 176:10) khớp ảnh nguồn; Page 01 có 44 ID duy nhất.
 File gói Starter giới hạn 3 Page.
 
+Cập nhật 2026-12-30 (đợt LÀM CHUNG 2 — thay ảnh mockup bằng ảnh web thật trên Page 03 — Mockup):
+- Nguồn ảnh: 27 ảnh chụp web thật tại https://securelearn-gallery.pages.dev (Chrome headless; desktop 1440 và mobile 390; trang Sinh viên đặt trước phiên giả lập mssv sv.@example.test để qua guard đăng nhập; trang Khách đọc dữ liệu từ db.json).
+- 12 frame ảnh cũ SV1 (119:12..119:23): thay ảnh, giữ nguyên ID, tên, kích thước (1440x900 / 390x844) và vị trí.
+- 5 frame mobile cuộn dài (145:4..145:8): thay ảnh và resize theo chiều cao web thật — 145:4 dashboard 390x1769 (x=1926/y=0), 145:5 attack-sim 390x2196 (x=4402/y=0), 145:6 security-awareness 390x1525 (x=1926/y=2356), 145:7 crypto-auth 390x1658 (x=4402/y=2356), 145:8 defense-guide 390x2222 (x=1926/y=4174). 145:9 (bảng trạng thái desktop) và 145:10 (bảng trạng thái mobile) giữ nguyên.
+- 2 frame Trang chủ: 190:2 (desktop 1440x900) và 190:77 (mobile 390x844) trước là frame vector 76/77 lớp con → nhân bản sang bản sao 254:2 (x=0/y=13500) và 254:81 (x=1488/y=13500), tên thêm hậu tố "— bản vector cũ"; xoá toàn bộ lớp con của frame gốc rồi đặt ảnh chụp web (index-1440.png, index-390.png).
+- 8 frame trang Khách: 34:1296, 34:1436, 34:1584, 34:1654, 34:1728, 34:1844, 34:1960, 34:2096 trước là frame vector 28–135 lớp con → nhân bản sang bản sao 254:161, 254:533, 254:231, 254:607, 254:417, 254:301, 254:817, 254:681 (lần lượt x/y 1926/13500, 0/16500, 3400/13500, 450/16500, 6340/13500, 4870/13500, 1350/16500, 900/16500), tên thêm "— bản vector cũ"; xoá lớp con rồi đặt ảnh và resize: 34:1296 1440x1828, 34:1436 390x2628, 34:1728 1440x2761, 34:1960 390x3707; 4 frame viewport 34:1584/1654/1844/2096 giữ 1440x900 và 390x844.
+- Kiểm chứng: Page 03 có 56 frame (46 frame gốc + 10 bản sao vector cũ), 0 cặp chồng lấn; 27/27 frame đã thay có fill IMAGE và 0 lớp con; xuất lại 5 frame (190:2, 34:1296, 145:4, 34:2096, 119:16) và mở xem đối chiếu khớp ảnh chụp web. Các frame 254:* là bản sao vector cũ, chỉ để tham chiếu.
+- Các mục "TASK-SV1-MOCK" và bảng bố cục 2026-12-21 phía trên chỉ còn giá trị lịch sử: nội dung ảnh của 119:*, 145:4..145:8, 190:*, 34:* giờ là ảnh web thật.
+
 ## Bản web index.html (từ frame 190:2 — web thật)
 
 **Trạng thái:** ✓ Hoàn thành 2026-12-29
 - Viết HTML/CSS từ frame 190:2 (Thử màu xanh đen–cyan — Trang chủ — Desktop 1440×900)
 - 6 phần: > SecureLearn là gì + 3 card, > Hacker là ai + 3 card, > Terminal, > Kỹ năng, > Quy tắc, > CTA
 - CSS: nền #04070f, aurora/lưới/mưa ký tự (web thật), responsive desktop/mobile
-- Deploy: Cloudflare Pages — https://c10ccd71.securelearn-gallery.pages.dev
+- Deploy: Cloudflare Pages — https://securelearn-gallery.pages.dev (bản mới; bản cũ: https://c10ccd71.securelearn-gallery.pages.dev)
 - Commit: f320949 (feature/sv1-shared-css)
 - Lưu ý: 2 nút Đăng nhập/Đăng ký góc phải (theo frame); hero + 6 section + footer; script mưa ký tự (matrix rain) + terminal re-run
 
