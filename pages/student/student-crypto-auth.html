@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mã hóa & xác thực — SecureLearn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04070f;--panel:#0a1322;--accent:#00d4ff;--text:#e9f4f0;--muted:#93a8b8;--line:#356887;--success:#00ff9c;--warning:#ffb020;--font:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Consolas','Courier New',monospace}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--font);overflow-x:hidden}
+::selection{background:var(--accent);color:var(--bg)}
+a{color:var(--accent);text-decoration:none}
+[hidden]{display:none!important}
+
+.site-header{position:sticky;top:0;z-index:10;background:rgba(10,19,34,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site-nav{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+.nav-brand{font-size:1.1rem;font-weight:700;color:var(--accent);text-decoration:none}
+.nav-menu{display:flex;gap:24px;flex-wrap:wrap}
+.nav-link{color:var(--text);font-size:.9rem;text-decoration:none}
+.nav-link[data-active]{color:var(--accent)}
+
+main{max-width:1280px;margin:0 auto;padding:32px 24px}
+
+.breadcrumb{display:flex;gap:8px;font-size:.85rem;color:var(--muted);margin-bottom:24px}
+.page-title{margin:0 0 8px;font-size:2rem;font-weight:700;color:var(--text)}
+.page-lead{margin:0 0 32px;color:var(--muted);max-width:60ch}
+
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-bottom:32px}
+
+.lab-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.lab-title{margin:0;font-size:1.1rem;font-weight:700;color:var(--accent)}
+.lab-desc{margin:0;font-size:.9rem;color:var(--muted);flex:1}
+
+.lab-input{display:flex;flex-direction:column;gap:8px}
+.lab-label{font-size:.85rem;color:var(--text);font-weight:600}
+.lab-field{padding:8px 12px;background:rgba(0,212,255,.05);border:1px solid var(--line);border-radius:4px;color:var(--text);font-family:var(--mono);font-size:.9rem}
+
+.lab-output{background:rgba(0,255,156,.05);border:1px solid rgba(0,255,156,.2);border-radius:6px;padding:12px;font-family:var(--mono);font-size:.8rem;word-break:break-all;color:var(--success)}
+
+button{padding:8px 16px;border:1px solid var(--line);border-radius:4px;background:var(--accent);color:var(--bg);cursor:pointer;font-size:.9rem;font-weight:600;transition:all .2s}
+button:hover{opacity:.85}
+
+.strength-meter{display:flex;gap:4px;margin-top:8px}
+.strength-bar{height:4px;flex:1;background:rgba(0,212,255,.2);border-radius:2px}
+.strength-bar.strong{background:var(--success)}
+.strength-label{font-size:.75rem;color:var(--muted);margin-top:4px}
+
+@media(max-width:640px){
+  .lab-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="site-nav">
+    <a class="nav-brand" href="../../index.html">&gt;_ SecureLearn</a>
+    <div class="nav-menu">
+      <a class="nav-link" href="student-dashboard.html">Tổng quan</a>
+      <a class="nav-link" href="student-attack-sim.html">Mô phỏng tấn công</a>
+      <a class="nav-link" href="student-security-awareness.html">Nhận thức bảo mật</a>
+      <a class="nav-link" data-active>Mã hóa & xác thực</a>
+      <a class="nav-link" href="student-defense-guide.html">Phòng thủ</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="breadcrumb">
+    <span>SINH VIÊN</span>
+    <span>/</span>
+    <span>MÃ HÓA & XÁC THỰC</span>
+  </div>
+
+  <h1 class="page-title">Mã hóa <span style="color:var(--accent)">&amp; xác thực</span></h1>
+  <p class="page-lead">Thử mã hóa đơn giản, xem ma trận xác thực và đo độ mạnh mật khẩu ngay trên trình duyệt.</p>
+
+  <div class="lab-grid">
+    <div class="lab-card">
+      <h2 class="lab-title">Caesar Cipher</h2>
+      <p class="lab-desc">Mã hóa độ dịch chuyển: "ABC" + 1 = "BCD".</p>
+      <div class="lab-input">
+        <label class="lab-label">Văn bản</label>
+        <input type="text" id="caesar-input" placeholder="Nhập văn bản..." value="HELLO" class="lab-field">
+      </div>
+      <div class="lab-input">
+        <label class="lab-label">Độ dịch</label>
+        <input type="number" id="caesar-shift" min="1" max="25" value="3" class="lab-field">
+      </div>
+      <button onclick="caesarEncrypt()">Mã hóa</button>
+      <div class="lab-output" id="caesar-output">Output</div>
+    </div>
+
+    <div class="lab-card">
+      <h2 class="lab-title">Độ mạnh mật khẩu</h2>
+      <p class="lab-desc">Kiểm tra tính bảo mật mật khẩu dựa trên độ dài, chữ hoa, số, ký tự đặc biệt.</p>
+      <div class="lab-input">
+        <label class="lab-label">Mật khẩu</label>
+        <input type="password" id="pwd-input" placeholder="Nhập mật khẩu..." class="lab-field" oninput="checkPwd()">
+      </div>
+      <div class="strength-meter" id="strength-meter">
+        <div class="strength-bar"></div>
+        <div class="strength-bar"></div>
+        <div class="strength-bar"></div>
+        <div class="strength-bar"></div>
+      </div>
+      <div class="strength-label" id="strength-label">Yếu</div>
+      <button onclick="showPwdTips()">Mẹo tạo mật khẩu mạnh</button>
+    </div>
+
+    <div class="lab-card">
+      <h2 class="lab-title">Ma trận xác thực</h2>
+      <p class="lab-desc">Hiểu cách 2FA kết hợp thứ nhất (mật khẩu) + thứ hai (mã OTP).</p>
+      <div class="lab-input">
+        <label class="lab-label">Thứ nhất: Mật khẩu</label>
+        <input type="text" placeholder="Mật khẩu tài khoản" class="lab-field" value="●●●●●●●●">
+      </div>
+      <div class="lab-input">
+        <label class="lab-label">Thứ hai: Mã OTP (Time-based)</label>
+        <div class="lab-output" style="font-size:1.1rem;letter-spacing:2px">123456</div>
+        <small style="color:var(--muted)">Mã cập nhật mỗi 30 giây</small>
+      </div>
+      <button onclick="alert('2FA kết hợp 2 phương tiện làm khó hacker — ngay cả nếu nó có mật khẩu, vẫn cần mã OTP từ điện thoại của bạn.')">Tìm hiểu thêm</button>
+    </div>
+  </div>
+</main>
+
+<script>
+function caesarEncrypt() {
+  const input = document.getElementById('caesar-input').value.toUpperCase();
+  const shift = parseInt(document.getElementById('caesar-shift').value) || 3;
+  let result = '';
+  for (const ch of input) {
+    if (/[A-Z]/.test(ch)) {
+      const code = ((ch.charCodeAt(0) - 65 + shift) % 26) + 65;
+      result += String.fromCharCode(code);
+    } else result += ch;
+  }
+  document.getElementById('caesar-output').textContent = result;
+}
+
+function checkPwd() {
+  const pwd = document.getElementById('pwd-input').value;
+  let strength = 0;
+  if (pwd.length >= 8) strength++;
+  if (pwd.length >= 12) strength++;
+  if (/[a-z]/.test(pwd) && /[A-Z]/.test(pwd)) strength++;
+  if (/\d/.test(pwd)) strength++;
+  if (/[!@#$%^&*]/.test(pwd)) strength++;
+  
+  const bars = document.querySelectorAll('#strength-meter .strength-bar');
+  bars.forEach((bar, i) => {
+    if (i < strength) bar.classList.add('strong');
+    else bar.classList.remove('strong');
+  });
+  
+  const labels = ['Yếu', 'Trung bình', 'Khá', 'Mạnh', 'Rất mạnh'];
+  document.getElementById('strength-label').textContent = labels[Math.min(strength, 4)];
+}
+
+function showPwdTips() {
+  alert('💡 Mẹo mật khẩu mạnh:\n- Độ dài tối thiểu 12 ký tự\n- Trộn chữ hoa, chữ thường, số và ký tự đặc biệt\n- Không dùng từ từ điển hoặc thông tin cá nhân\n- Mỗi tài khoản một mật khẩu khác nhau\n- Dùng password manager để lưu trữ an toàn');
+}
+</script>
+</body>
+</html>

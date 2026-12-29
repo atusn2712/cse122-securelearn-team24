@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn phòng thủ — SecureLearn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04070f;--panel:#0a1322;--accent:#00d4ff;--text:#e9f4f0;--muted:#93a8b8;--line:#356887;--success:#00ff9c;--font:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--font);overflow-x:hidden}
+::selection{background:var(--accent);color:var(--bg)}
+a{color:var(--accent);text-decoration:none}
+[hidden]{display:none!important}
+
+.site-header{position:sticky;top:0;z-index:10;background:rgba(10,19,34,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site-nav{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+.nav-brand{font-size:1.1rem;font-weight:700;color:var(--accent);text-decoration:none}
+.nav-menu{display:flex;gap:24px;flex-wrap:wrap}
+.nav-link{color:var(--text);font-size:.9rem;text-decoration:none}
+.nav-link[data-active]{color:var(--accent)}
+
+main{max-width:1280px;margin:0 auto;padding:32px 24px}
+
+.breadcrumb{display:flex;gap:8px;font-size:.85rem;color:var(--muted);margin-bottom:24px}
+.page-title{margin:0 0 8px;font-size:2rem;font-weight:700;color:var(--text)}
+.page-lead{margin:0 0 32px;color:var(--muted);max-width:60ch}
+
+.checklist{display:flex;flex-direction:column;gap:16px}
+.checklist-section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;overflow:hidden}
+.section-title{margin:0 0 16px;font-size:1rem;font-weight:700;color:var(--accent)}
+
+.checklist-item{display:flex;gap:12px;padding:12px;margin:-2px;cursor:pointer;border-radius:4px;transition:background .2s}
+.checklist-item:hover{background:rgba(0,212,255,.05)}
+.checklist-item input[type=checkbox]{accent-color:var(--accent);cursor:pointer;width:20px;height:20px;flex-shrink:0;margin-top:2px}
+.checklist-item label{cursor:pointer;flex:1;display:flex;flex-direction:column;gap:4px}
+.item-label{color:var(--text);font-weight:500}
+.item-desc{color:var(--muted);font-size:.85rem}
+.checklist-item input[type=checkbox]:checked ~ label .item-label{color:var(--success);text-decoration:line-through}
+
+.process-flow{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:24px}
+.flow-step{display:flex;gap:16px;margin-bottom:24px;position:relative}
+.flow-step::before{content:'';position:absolute;left:12px;top:40px;width:2px;height:calc(100% + 24px);background:var(--line)}
+.flow-step:last-child::before{display:none}
+.flow-num{min-width:28px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;position:relative;z-index:1;flex-shrink:0}
+.flow-content h3{margin:0 0 8px;font-size:.95rem;color:var(--text)}
+.flow-content p{margin:0;font-size:.85rem;color:var(--muted);line-height:1.6}
+
+.cta-box{background:rgba(0,212,255,.05);border:1px solid var(--line);border-radius:8px;padding:20px;text-align:center;margin-top:32px}
+.cta-box p{margin:0 0 16px;color:var(--text)}
+button{padding:10px 20px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);border-radius:6px;cursor:pointer;font-weight:600;font-size:.9rem}
+button:hover{opacity:.85}
+
+@media(max-width:640px){
+  .page-title{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="site-nav">
+    <a class="nav-brand" href="../../index.html">&gt;_ SecureLearn</a>
+    <div class="nav-menu">
+      <a class="nav-link" href="student-dashboard.html">Tổng quan</a>
+      <a class="nav-link" href="student-attack-sim.html">Mô phỏng tấn công</a>
+      <a class="nav-link" href="student-security-awareness.html">Nhận thức bảo mật</a>
+      <a class="nav-link" href="student-crypto-auth.html">Mã hóa & xác thực</a>
+      <a class="nav-link" data-active>Phòng thủ</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="breadcrumb">
+    <span>SINH VIÊN</span>
+    <span>/</span>
+    <span>PHÒNG THỦ</span>
+  </div>
+
+  <h1 class="page-title">Bộ checklist <span style="color:var(--accent)">phòng thủ</span></h1>
+  <p class="page-lead">Quy trình ứng phó sự cố và danh sách kiểm tra hàng ngày để bảo vệ tài khoản và dữ liệu.</p>
+
+  <div class="checklist">
+    <div class="checklist-section">
+      <h2 class="section-title">📋 Danh sách bảo vệ hàng ngày</h2>
+      
+      <label class="checklist-item">
+        <input type="checkbox">
+        <label>
+          <span class="item-label">Cập nhật hệ điều hành và trình duyệt</span>
+          <span class="item-desc">Chạy auto-update hoặc kiểm tra phiên bản hàng tuần</span>
+        </label>
+      </label>
+
+      <label class="checklist-item">
+        <input type="checkbox">
+        <label>
+          <span class="item-label">Dùng mật khẩu mạnh, duy nhất cho từng tài khoản</span>
+          <span class="item-desc">Tối thiểu 12 ký tự, trộn chữ hoa/thường/số/ký tự đặc biệt</span>
+        </label>
+      </label>
+
+      <label class="checklist-item">
+        <input type="checkbox">
+        <label>
+          <span class="item-label">Bật xác thực 2 yếu tố (2FA)</span>
+          <span class="item-desc">Email + mã OTP hoặc khóa bảo mật cho tài khoản quan trọng</span>
+        </label>
+      </label>
+
+      <label class="checklist-item">
+        <input type="checkbox">
+        <label>
+          <span class="item-label">Kiểm tra hoạt động tài khoản</span>
+          <span class="item-desc">Xem lịch đăng nhập, thiết bị, địa chỉ IP không quen</span>
+        </label>
+      </label>
+
+      <label class="checklist-item">
+        <input type="checkbox">
+        <label>
+          <span class="item-label">Không chia sẻ liên kết nghi ngờ</span>
+          <span class="item-desc">Kiểm tra tên miền, URL trước khi nhập thông tin</span>
+        </label>
+      </label>
+
+      <label class="checklist-item">
+        <input type="checkbox">
+        <label>
+          <span class="item-label">Dùng VPN trên mạng công cộng</span>
+          <span class="item-desc">Mã hóa lưu lượng trên WiFi không có mật khẩu</span>
+        </label>
+      </label>
+    </div>
+
+    <div class="checklist-section">
+      <h2 class="section-title">🚨 Quy trình ứng phó khi phát hiện sự cố</h2>
+      
+      <div class="process-flow">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div class="flow-content">
+            <h3>Ngừng hoạt động & cách ly</h3>
+            <p>Tắt máy hoặc ngắt mạng ngay; không tiếp tục sử dụng để tránh mất thêm dữ liệu</p>
+          </div>
+        </div>
+
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div class="flow-content">
+            <h3>Đổi mật khẩu (nếu tài khoản bị hack)</h3>
+            <p>Dùng thiết bị khác, dùng mạng khác để đổi mật khẩu; kiểm tra xem có yêu cầu recovery nào không</p>
+          </div>
+        </div>
+
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div class="flow-content">
+            <h3>Báo cáo cho hỗ trợ / cơ quan chủ quản</h3>
+            <p>Email / điện thoại cơ quan, cung cấp chi tiết: thời gian, thiệt hại, dữ liệu bị rò rỉ</p>
+          </div>
+        </div>
+
+        <div class="flow-step">
+          <div class="flow-num">4</div>
+          <div class="flow-content">
+            <h3>Kiểm tra & khôi phục</h3>
+            <p>Scan malware, cài lại hệ điều hành nếu cần, kiểm tra các tài khoản khác có liên kết</p>
+          </div>
+        </div>
+
+        <div class="flow-step">
+          <div class="flow-num">5</div>
+          <div class="flow-content">
+            <h3>Học bài & cập nhật an ninh</h3>
+            <p>Ghi chép nguyên nhân, cập nhật chính sách mật khẩu, bật 2FA, dùng password manager</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-box">
+    <p>Bạn đã nắm vững 4 module bảo mật. Hãy quay về <strong>Tổng quan</strong> để xem kết quả và tiếp tục bài tập tiếp theo.</p>
+    <button onclick="location.href='student-dashboard.html'">← Về Tổng quan</button>
+  </div>
+</main>
+</body>
+</html>

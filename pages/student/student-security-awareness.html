@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhận thức bảo mật — SecureLearn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04070f;--panel:#0a1322;--accent:#00d4ff;--text:#e9f4f0;--muted:#93a8b8;--line:#356887;--success:#00ff9c;--warning:#ffb020;--danger:#ff3b5c;--font:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Consolas','Courier New',monospace}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--font);overflow-x:hidden}
+::selection{background:var(--accent);color:var(--bg)}
+a{color:var(--accent);text-decoration:none}
+[hidden]{display:none!important}
+
+.site-header{position:sticky;top:0;z-index:10;background:rgba(10,19,34,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site-nav{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+.nav-brand{font-size:1.1rem;font-weight:700;color:var(--accent);text-decoration:none}
+.nav-menu{display:flex;gap:24px;flex-wrap:wrap}
+.nav-link{color:var(--text);font-size:.9rem;text-decoration:none}
+.nav-link[data-active]{color:var(--accent)}
+.auth-info{font-size:.85rem;color:var(--muted)}
+
+main{max-width:1280px;margin:0 auto;padding:32px 24px}
+
+.breadcrumb{display:flex;gap:8px;font-size:.85rem;color:var(--muted);margin-bottom:24px}
+.breadcrumb a{color:var(--accent)}
+
+.page-title{margin:0 0 8px;font-size:2rem;font-weight:700;color:var(--text)}
+.page-lead{margin:0 0 32px;color:var(--muted);max-width:60ch}
+
+.quiz-header{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.quiz-progress{font-size:1.1rem;font-weight:700;color:var(--accent)}
+.quiz-actions{display:flex;gap:8px}
+
+.question-box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:24px}
+.question-title{font-size:1.1rem;font-weight:700;margin:0 0 16px;color:var(--text)}
+.question-lead{color:var(--muted);margin-bottom:16px;font-size:.95rem}
+
+.options{display:flex;flex-direction:column;gap:12px}
+.option{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:6px;cursor:pointer;transition:all .2s}
+.option:hover{background:rgba(0,212,255,.05);border-color:var(--accent)}
+.option input[type=radio]{accent-color:var(--accent);cursor:pointer;margin-top:3px}
+.option label{cursor:pointer;flex:1}
+.option.selected{background:rgba(0,212,255,.1);border-color:var(--accent)}
+
+.btn-group{display:flex;gap:8px;margin-top:24px}
+button{padding:10px 20px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.95rem;font-weight:600;transition:all .2s}
+button:hover{background:rgba(0,212,255,.05);border-color:var(--accent)}
+button[data-primary]{background:var(--success);color:var(--bg);border-color:var(--success)}
+button[data-primary]:hover{background:#00ff9c;opacity:.85}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+.score-info{background:rgba(0,255,156,.05);border:1px solid rgba(0,255,156,.2);border-radius:6px;padding:16px;margin-top:16px;font-size:.9rem;color:var(--muted)}
+
+@media(max-width:640px){
+  .quiz-header{flex-direction:column;text-align:center}
+  .page-title{font-size:1.5rem}
+  .options{gap:8px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="site-nav">
+    <a class="nav-brand" href="../../index.html">&gt;_ SecureLearn</a>
+    <div class="nav-menu">
+      <a class="nav-link" href="student-dashboard.html">Tổng quan</a>
+      <a class="nav-link" href="student-attack-sim.html">Mô phỏng tấn công</a>
+      <a class="nav-link" data-active>Nhận thức bảo mật</a>
+      <a class="nav-link" href="student-crypto-auth.html">Mã hóa & xác thực</a>
+      <a class="nav-link" href="student-defense-guide.html">Phòng thủ</a>
+    </div>
+    <div class="auth-info">Vai trò: Sinh viên · Tài khoản: sv.@example.test</div>
+  </nav>
+</header>
+
+<main>
+  <div class="breadcrumb">
+    <span>SINH VIÊN</span>
+    <span>/</span>
+    <span>NHẬN THỨC BẢO MẬT</span>
+  </div>
+
+  <h1 class="page-title">Nhận thức <span style="color:var(--accent)">bảo mật</span></h1>
+  <p class="page-lead">Nhận diện email, liên kết lừa đảo và chọn phương án xử lý đúng; bài làm được chấm điểm kèm giải thích.</p>
+
+  <div class="quiz-header">
+    <div class="quiz-progress">Câu 2 / 5</div>
+    <div class="quiz-actions">
+      <button onclick="location.href='student-dashboard.html'">← Về tổng quan</button>
+    </div>
+  </div>
+
+  <div class="question-box">
+    <div class="question-title">Phân tích email sau: Lỗi phát hiện?</div>
+    <div class="question-lead">Bạn nhận email có nội dung "Cập nhật tài khoản ngay" từ support@abc-bank.com. Email có link dẫn tới abcbank-verify.tk/login. Hành động nào là đúng?</div>
+    
+    <div class="options">
+      <label class="option">
+        <input type="radio" name="q2" value="a">
+        <label>Nhập thông tin vào trong đăng nhập</label>
+      </label>
+      <label class="option">
+        <input type="radio" name="q2" value="b" checked>
+        <label>Kiểm tra tên miền — đây là email lừa đảo (tên miền khác)</label>
+      </label>
+      <label class="option">
+        <input type="radio" name="q2" value="c">
+        <label>Báo cáo email cho ngân hàng thật qua liên kết email</label>
+      </label>
+      <label class="option">
+        <input type="radio" name="q2" value="d">
+        <label>Bỏ qua và xóa email</label>
+      </label>
+    </div>
+  </div>
+
+  <div class="score-info">
+    ℹ️ <strong>Gợi ý:</strong> Luôn kiểm tra tên miền email người gửi. Lừa đảo thường dùng tên miền giống nhưng không hoàn toàn, hoặc subdomain lạ. Liên kết thực tế cũng có thể khác với text hiển thị.
+  </div>
+
+  <div class="btn-group">
+    <button onclick="location.href='student-security-awareness.html'">← Câu trước</button>
+    <button data-primary onclick="alert('Trả lời: B - Đúng! Email này lừa đảo vì tên miền khác (abcbank-verify.tk thay vì chính thức abc-bank.com)'); location.href='student-security-awareness.html'">Tiếp tục →</button>
+  </div>
+</main>
+</body>
+</html>
