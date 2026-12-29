@@ -17,7 +17,7 @@ Cập nhật: 2026-12-30 (sắp xếp lại cả 3 Page thành dải có nhãn; 
 | 03 — Mockup | 0:1 | 56 | 6 | 62 | 7268×27557 | 0 |
 | Tổng | | 132 | 11 | 143 | | 0 |
 
-- 132 frame đều là frame ảnh (fill IMAGE, 0 lớp con), trừ 10 frame 254:* là bản sao vector cũ (giữ lớp con, chỉ tham chiếu).
+- 115/132 frame là frame ảnh (fill IMAGE, 0 lớp con). 17 frame là frame vector (fill SOLID, có lớp con): 7 mockup cũ 34:* (34:105, 34:255, 34:445, 34:540, 34:716, 34:1145, 34:1220) và 10 bản sao vector cũ 254:* (chỉ tham chiếu).
 - Page 03: 56 frame = 46 frame gốc + 10 bản sao vector cũ (254:*).
 - Không trùng node id giữa 3 Page. Ảnh tổng quan từng Page đã xuất và mở xem (Page 01: scale 0,06 → 358×321; Page 02: 0,06 → 358×895; Page 03: 0,05 → 364×1378).
 
@@ -52,7 +52,7 @@ Cập nhật: 2026-12-30 (sắp xếp lại cả 3 Page thành dải có nhãn; 
 - Cột x=0 (attack-preview): viewport 34:1584 (1440×900) tại (0, 11116), 34:1654 (390×844) tại (1488, 11116); full 34:1296 (1440×1828) tại (0, 12136), 34:1436 (390×2628) tại (1488, 12136).
 - Cột x=2038 (topic-feedback): viewport 34:1844 tại (2038, 11116), 34:2096 tại (3526, 11116); full 34:1728 (1440×2761) tại (2038, 12136), 34:1960 (390×3707) tại (3526, 12136).
 
-### Dải 05 — Mockup cũ (tham khảo) — nhãn 257:957 (y=16035)
+### Dải 05 — Mockup cũ (frame vector, tham khảo) — nhãn 257:957 (y=16035)
 - Cột x=0 (index cũ): viewport 34:1145 (1440×900) tại (0, 16123), 34:1220 (390×844) tại (1488, 16123); full 34:540 (1440×3746) tại (0, 17143), 34:716 (390×4972) tại (1488, 17143).
 - Cột x=2038 (student-attack-sim cũ): viewport 34:105 tại (2038, 16123), 34:445 tại (3526, 16123); mobile full 34:255 (390×1700) tại (2038, 17143).
 
@@ -104,7 +104,7 @@ Cập nhật: 2026-12-30 (sắp xếp lại cả 3 Page thành dải có nhãn; 
 - Page 03, dải 01 (119:12..119:23, 145:4..145:8): 27 ảnh chụp web thật từ https://securelearn-gallery.pages.dev ngày 30/12 (Chrome headless, desktop 1440 / mobile 390; trang Sinh viên đặt sẵn phiên giả lập mssv sv.@example.test để qua guard đăng nhập; trang Khách đọc dữ liệu db.json). 145:9/145:10 (bảng trạng thái) giữ ảnh cũ.
 - Page 03, dải 03 (190:2, 190:77) và dải 04 (34:1296/1436/1584/1654/1728/1844/1960/2096): ảnh chụp web thật ngày 30/12. Trước đó là frame vector — đã nhân bản sang 254:* rồi xoá lớp con và đặt ảnh (dải 06).
 - Page 03, dải 02 (176:2..176:11): mockup SV2 (Phong) — nhánh feature/sv2-teacher-mockups commit e244a25, PR #9 merge vào dev tại acc423b.
-- Page 03, dải 05: 7 mockup cũ còn lại (index 34:1145/34:540/34:1220/34:716; student-attack-sim 34:105/34:445/34:255), giữ nguyên làm tham khảo.
+- Page 03, dải 05: 7 mockup cũ còn lại (index 34:1145/34:540/34:1220/34:716; student-attack-sim 34:105/34:445/34:255) — frame vector (fill SOLID, 13–75 lớp con), giữ nguyên làm tham khảo.
 - Page 01: wireframe SV1 76:24..76:41 (nhánh feature/sv1-wireframes commit 55fc85f) và SV2 109:2..109:11 (commit db80fd5); nền xám #F4F4F4.
 - Page 02: wireframe SV3 69:4..69:23 (20 frame, 4 ảnh admin 69:4/5/8/9 theo commit 60def51); demo SV3 165:2..165:29 (28 frame: 8 quiz + 20 admin/dùng chung; TASK-SV3-QUIZ PR #7 b2dde14, TASK-SV3-MOCK PR #8 ded1d2a; chuyển từ Page 01 sang Page 02 ngày 21/12).
 
