@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Learn // Đăng ký</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Matrix rain canvas matching hacker-zone aesthetic -->
+  <canvas id="rain" aria-hidden="true"></canvas>
+
+  <main class="layout" role="main">
+    <!-- PHẦN 1 (Trái): Khung đăng nhập thông tin người dùng -->
+    <section class="col-login" aria-label="Khung đăng nhập">
+      <div class="login-card" id="loginCard">
+        <header class="card-header">
+          <h2 class="card-title" id="cardTitle">ĐĂNG KÍ</h2>
+          <span class="card-tag">[ AUTH ]</span>
+        </header>
+
+        <form id="authForm" class="auth-form" autocomplete="off" novalidate>
+          <div class="field">
+            <label for="studentId" class="field-label">Mã số sinh viên</label>
+            <div class="input-wrap">
+              <span class="input-prefix" aria-hidden="true">$</span>
+              <input
+                type="text"
+                id="studentId"
+                name="studentId"
+                placeholder="Nhập mã số sinh viên..."
+                required
+                spellcheck="false"
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password" class="field-label">Password</label>
+            <div class="input-wrap">
+              <span class="input-prefix" aria-hidden="true">#</span>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Nhập mật khẩu..."
+                required
+              />
+              <button
+                type="button"
+                id="togglePwd"
+                class="toggle-pwd"
+                aria-label="Hiện hoặc ẩn mật khẩu"
+              >HIỆN</button>
+            </div>
+          </div>
+
+          <!-- 3 nút: Đăng nhập & Đăng kí cùng 1 dòng (mỗi cái 1 bên), Khách ở dưới dài bằng cả 2 nút -->
+          <div class="actions">
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary" id="btnRegister">[ ĐĂNG KÍ ]</button>
+              <button type="button" class="btn btn-secondary" id="btnLogin" onclick="location.href='login.html'">[ ĐĂNG NHẬP ]</button>
+            </div>
+            <button type="button" class="btn btn-guest" id="btnGuest">[ KHÁCH ]</button>
+          </div>
+        </form>
+
+        <div class="term-status" id="termStatus" role="status" aria-live="polite">
+          <span class="prompt">&gt;</span>
+          <span id="statusText">sẵn sàng xác thực phiên làm việc</span><span class="cursor" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN 2 & 3 (Phía trên): Tiêu đề Secure Learn phát sáng, kích thước vừa phải -->
+    <header class="brand-area">
+      <div class="brand-inner">
+        <h1 class="brand-title">Secure Learn</h1>
+        <p class="brand-sub">
+          <span id="typedSubtitle"></span><span class="cursor" aria-hidden="true"></span>
+        </p>
+      </div>
+    </header>
+
+    <!-- PHẦN 2 (Giữa - dưới): Khoảng thở terminal -->
+    <section class="col-mid" aria-hidden="true">
+      <div class="mid-footer">
+        <span>&copy; 2026 SECURE LEARN // stay curious, stay ethical</span>
+      </div>
+    </section>
+
+    <!-- PHẦN 3 (Góc dưới bên phải): Mặt nạ hacker dạng pixel/matrix -->
+    <section class="col-mask" aria-label="Biểu tượng mặt nạ hacker dạng pixel">
+      <div class="mask-frame">
+        <canvas id="maskCanvas"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="mask-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

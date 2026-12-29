@@ -1,0 +1,437 @@
+:root {
+  --site-bg: #050806;
+  --site-fg: #00ff9c;
+  --site-accent: #00ff9c;
+  --site-on-accent: #041007;
+  --site-surface: #0b1a12;
+  --site-surface-glass: rgba(11, 26, 18, 0.9);
+  --site-muted: rgba(0, 255, 156, 0.72);
+  --site-border: rgba(0, 255, 156, 0.32);
+  --site-border-subtle: rgba(0, 255, 156, 0.2);
+  --site-font: 'Consolas', 'Courier New', monospace;
+  --site-radius: 0px;
+  --site-space: 1;
+  --site-type: 1;
+  --site-motion: 1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--site-bg);
+  color: var(--site-fg);
+  font-family: var(--site-font);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Matrix rain background canvas */
+#rain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+/* 3-column desktop full-viewport grid */
+.layout {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(380px, 1fr) 1fr 1fr;
+  grid-template-rows: auto 1fr;
+}
+
+/* ================= PHẦN 1: KHUNG ĐĂNG NHẬP ================= */
+.col-login {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 28px;
+  border-right: 1px dashed var(--site-border);
+  background: linear-gradient(
+    90deg,
+    rgba(5, 8, 6, 0.55) 0%,
+    rgba(5, 8, 6, 0.25) 100%
+  );
+}
+
+.login-card {
+  width: 100%;
+  max-width: 360px;
+  background-color: var(--site-surface-glass);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+  padding: 26px 24px 22px;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  backdrop-filter: blur(3px);
+}
+
+.login-card:hover,
+.login-card:focus-within {
+  border-color: var(--site-accent);
+  box-shadow: 0 0 18px rgba(0, 255, 156, 0.28);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 1px dashed var(--site-border);
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--site-fg);
+  text-shadow: 0 0 8px rgba(0, 255, 156, 0.75);
+}
+
+.card-title::before {
+  content: '> ';
+}
+
+.card-tag {
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  color: var(--site-muted);
+}
+
+/* Form fields */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  color: var(--site-muted);
+  text-transform: uppercase;
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  background-color: var(--site-bg);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.input-wrap:focus-within {
+  border-color: var(--site-accent);
+  box-shadow: 0 0 12px rgba(0, 255, 156, 0.3);
+}
+
+.input-prefix {
+  padding: 0 10px 0 12px;
+  font-size: 0.9rem;
+  color: var(--site-muted);
+  user-select: none;
+}
+
+.input-wrap input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--site-fg);
+  font-family: var(--site-font);
+  font-size: 0.95rem;
+  padding: 11px 10px 11px 0;
+  caret-color: var(--site-accent);
+}
+
+.input-wrap input::placeholder {
+  color: rgba(0, 255, 156, 0.34);
+}
+
+.toggle-pwd {
+  background: transparent;
+  border: none;
+  border-left: 1px dashed var(--site-border);
+  color: var(--site-muted);
+  font-family: var(--site-font);
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.toggle-pwd:hover,
+.toggle-pwd:focus-visible {
+  color: var(--site-on-accent);
+  background-color: var(--site-accent);
+  outline: none;
+}
+
+/* 3 Buttons layout */
+.actions {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 11px 10px;
+  font-family: var(--site-font);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--site-fg);
+  background-color: transparent;
+  border: 1px solid var(--site-accent);
+  border-radius: var(--site-radius);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.btn-primary {
+  background-color: rgba(0, 255, 156, 0.08);
+}
+
+.btn-secondary {
+  border-color: rgba(0, 255, 156, 0.65);
+}
+
+.btn-guest {
+  border-style: dashed;
+  border-color: rgba(0, 255, 156, 0.6);
+  color: var(--site-muted);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background-color: var(--site-accent);
+  color: var(--site-on-accent);
+  border-color: var(--site-accent);
+  border-style: solid;
+  box-shadow: 0 0 20px var(--site-accent);
+  outline: none;
+}
+
+/* Mini terminal status bar */
+.term-status {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--site-border);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--site-muted);
+  min-height: 36px;
+}
+
+.term-status .prompt {
+  color: var(--site-fg);
+  margin-right: 4px;
+}
+
+.term-status.is-error {
+  color: #ff6b6b;
+}
+
+.term-status.is-success {
+  color: var(--site-fg);
+  text-shadow: 0 0 8px rgba(0, 255, 156, 0.65);
+}
+
+/* Blinking block cursor matching hacker-zone */
+.cursor {
+  display: inline-block;
+  width: 0.6ch;
+  height: 1em;
+  vertical-align: -0.15em;
+  margin-left: 3px;
+  background-color: var(--site-fg);
+  animation: blink 1s steps(1) infinite;
+}
+
+/* ================= PHẦN 2 & 3 (TRÊN): TIÊU ĐỀ SECURE LEARN ================= */
+.brand-area {
+  grid-column: 2 / 4;
+  grid-row: 1 / 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 44px 36px 28px;
+  border-bottom: 1px dashed var(--site-border-subtle);
+}
+
+.brand-inner {
+  text-align: center;
+}
+
+.brand-title {
+  font-size: clamp(1.85rem, 2.7vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--site-fg);
+  text-shadow:
+    0 0 10px var(--site-accent),
+    0 0 26px rgba(0, 255, 156, 0.75);
+  animation: flicker 3.4s infinite;
+}
+
+.brand-title::before {
+  content: '> ';
+  opacity: 0.85;
+}
+
+.brand-sub {
+  margin-top: 10px;
+  font-size: 0.92rem;
+  letter-spacing: 1px;
+  color: var(--site-muted);
+  min-height: 1.5em;
+}
+
+/* ================= PHẦN 2 (GIỮA - DƯỚI) ================= */
+.col-mid {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 24px 28px;
+}
+
+.mid-footer {
+  font-size: 0.78rem;
+  color: rgba(0, 255, 156, 0.45);
+  letter-spacing: 0.8px;
+}
+
+/* ================= PHẦN 3 (GÓC DƯỚI PHẢI): MẶT NẠ HACKER ================= */
+.col-mask {
+  grid-column: 3 / 4;
+  grid-row: 2 / 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 16px 28px 18px 12px;
+  overflow: hidden;
+}
+
+.mask-frame {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  max-height: calc(100vh - 180px);
+}
+
+#maskCanvas {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 190px);
+  width: auto;
+  height: auto;
+  filter: drop-shadow(0 0 14px rgba(0, 255, 156, 0.32));
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes flicker {
+  0%, 19%, 21%, 100% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0.65;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+  }
+
+  .brand-area {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 32px 20px 20px;
+  }
+
+  .col-login {
+    grid-column: 1;
+    grid-row: 2;
+    border-right: none;
+    border-bottom: 1px dashed var(--site-border);
+    padding: 28px 20px;
+  }
+
+  .col-mid {
+    display: none;
+  }
+
+  .col-mask {
+    grid-column: 1;
+    grid-row: 3;
+    justify-content: center;
+    padding: 24px 16px 28px;
+  }
+
+  #maskCanvas {
+    max-height: 360px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-title,
+  .cursor {
+    animation: none;
+  }
+
+  .login-card,
+  .btn,
+  .input-wrap,
+  .toggle-pwd {
+    transition: none;
+  }
+}
