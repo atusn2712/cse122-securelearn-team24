@@ -87,3 +87,13 @@ Cập nhật 2026-12-30 (sắp xếp lại Page 02 — Wireframe Quản trị & 
 - Dải 03 (demo quản trị & dùng chung, 10 màn): hàng y=8798: admin-dashboard 165:10/165:11, admin-user-management 165:12/165:13, admin-scenario-config 165:14/165:15; hàng y=11092: login 165:16/165:17, register 165:18/165:19, forgot-password 165:20/165:21; hàng y=12422: profile 165:22/165:23, settings 165:24/165:25, notifications 165:26/165:27; hàng y=14019: 403 165:28/165:29.
 - Kiểm chứng: 48/48 frame đúng tọa độ kế hoạch; Page 02 có 51 node (48 frame ảnh + 3 nhãn), 0 cặp chồng lấn; Page 03 giữ nguyên 62 node (56 frame + 6 nhãn), 0 chồng lấn; xuất ảnh tổng quan Page 02 (scale 0.06 → 358x895) đã mở xem, đúng 3 dải.
 - Lưu ý kỹ thuật: create_text của plugin thêm vào Page đang mở (currentPage lúc đó là 0:1), nên 3 nhãn 259:959..259:961 được move_to_page sang 134:2 (giữ nguyên x/y).
+
+
+Cập nhật 2026-12-30 (sắp xếp lại Page 01 — Wireframe: Khách, Sinh viên & Giảng viên; thay thế mọi tọa độ Page 01 nêu ở trên):
+- 2 dải, đầu mỗi dải có nhãn chữ Inter 28/700 (text node 261:962..261:963, x=0, y=12 / 3312): 01 · Wireframe Khách & Sinh viên — SV1 (9 màn); 02 · Wireframe Giảng viên — SV2 (5 màn).
+- Quy tắc thống nhất với Page 02–03: lưới 3 cột x=0/2038/4076; desktop 1440 tại x cột, mobile 390 tại x+1488 (cách 48px); khối màn cách 160px; dải cách 280px. Page 5954x5360 (trước 3916x8400).
+- Dải 01 (SV1, 9 màn): hàng y=100: index 76:24/76:25, visitor-attack-preview 76:26/76:27, visitor-topic-feedback 76:28/76:29; hàng y=1160: student-dashboard 76:30/76:31, student-attack-sim 76:32/76:33, student-security-awareness 76:34/76:35; hàng y=2220: student-crypto-auth 76:36/76:37, student-defense-guide 76:38/76:39, 404 76:40/76:41.
+- Dải 02 (SV2, 5 màn): hàng y=3400: teacher-dashboard 109:2/109:3, teacher-attack-scenario-build 109:4/109:5, teacher-exercise-build 109:6/109:7; hàng y=4460: teacher-grading 109:8/109:9, teacher-class-analysis 109:10/109:11.
+- Kiểm chứng: 28/28 frame đúng tọa độ; Page 01 có 30 node (28 frame ảnh + 2 nhãn), 0 cặp chồng lấn; Page 02 giữ 51 node (48 frame + 3 nhãn), Page 03 giữ 62 node (56 frame + 6 nhãn), đều 0 chồng lấn; xuất ảnh tổng quan Page 01 (scale 0.06 → 358x321) đã mở xem.
+- Kiểm trùng nhãn: Page 02 (259:959..259:961) và Page 03 (257:953..257:958) không trùng id hay tên.
+- Lưu ý kỹ thuật: tạo nhãn Page 01 bằng create_text có parentId=134:3 (gắn thẳng vào Page, không cần move_to_page).
