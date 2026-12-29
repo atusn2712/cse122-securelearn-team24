@@ -20,10 +20,10 @@
   }
 
   function drawRain() {
-    rainCtx.fillStyle = 'rgba(5, 8, 6, 0.08)';
+    rainCtx.fillStyle = 'rgba(4, 7, 15, 0.08)';
     rainCtx.fillRect(0, 0, rainCanvas.width, rainCanvas.height);
 
-    rainCtx.fillStyle = '#00ff9c';
+    rainCtx.fillStyle = '#00d4ff';
     rainCtx.font = `${fontSize}px monospace`;
 
     for (let i = 0; i < drops.length; i++) {
@@ -168,7 +168,7 @@
 
           // Draw pixel block (gives crisp pixel-art silhouette)
           const blockAlpha = (0.14 + intensity * 0.62).toFixed(3);
-          maskCtx.fillStyle = `rgba(0, 255, 156, ${blockAlpha})`;
+          maskCtx.fillStyle = `rgba(0, 212, 255, ${blockAlpha})`;
           maskCtx.fillRect(x, y, cell - 1, cell - 1);
 
           // Overlay crisp micro-glyph on brighter pixels (echoing the typography mask)
@@ -179,8 +179,8 @@
             const charAlpha = Math.min(1, 0.35 + intensity * 0.65).toFixed(3);
             maskCtx.fillStyle =
               intensity > 0.88
-                ? `rgba(210, 255, 236, ${charAlpha})`
-                : `rgba(0, 255, 156, ${charAlpha})`;
+                ? `rgba(210, 240, 255, ${charAlpha})`
+                : `rgba(0, 212, 255, ${charAlpha})`;
             maskCtx.fillText(cellChars[r][c], x + cell * 0.5, y + cell * 0.52);
           }
         }
@@ -238,10 +238,16 @@
     setStatus(`đang xác thực MSSV ${mssv}...`);
     setTimeout(() => {
       setStatus(`truy cập hợp lệ // chào mừng ${mssv}`, 'is-success');
+      if (window.SL) {
+        window.SL.login(mssv);
+        setTimeout(() => { location.href = window.SL.nextAfterAuth(); }, 400);
+      }
     }, 650);
   });
 
   btnRegister.addEventListener('click', () => {
+    // Trên trang đăng kí, nút này là nút submit: để form tự xử lý
+    if (btnRegister.type === 'submit') return;
     const mssv = studentIdInput.value.trim();
     if (mssv) {
       setStatus(`chuyển sang đăng kí tài khoản cho MSSV ${mssv}...`, 'is-success');
@@ -253,5 +259,6 @@
 
   btnGuest.addEventListener('click', () => {
     setStatus('đang khởi tạo phiên truy cập [ KHÁCH ]...', 'is-success');
+    setTimeout(() => { location.href = '../explore.html'; }, 400);
   });
 })();

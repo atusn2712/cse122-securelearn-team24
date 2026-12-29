@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a class="back-home" href="../../index.html">&larr; Về trang chủ</a>
   <!-- Matrix rain canvas matching hacker-zone aesthetic -->
   <canvas id="rain" aria-hidden="true"></canvas>
 
@@ -59,7 +60,7 @@
           <div class="actions">
             <div class="btn-row">
               <button type="submit" class="btn btn-primary" id="btnLogin">[ ĐĂNG NHẬP ]</button>
-              <button type="button" class="btn btn-secondary" id="btnRegister">[ ĐĂNG KÍ ]</button>
+              <button type="button" class="btn btn-secondary" id="btnRegister" onclick="location.href='register.html'">[ ĐĂNG KÍ ]</button>
             </div>
             <button type="button" class="btn btn-guest" id="btnGuest">[ KHÁCH ]</button>
           </div>
@@ -98,6 +99,7 @@
   </main>
 
   <script src="mask-data.js"></script>
+  <script src="auth.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
