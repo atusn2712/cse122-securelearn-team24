@@ -61,8 +61,47 @@
     return;
   }
 
+  // Thanh trên cùng của trang Khách: hiển thị đúng vai trò đang xem
+  function renderTopbarSession(session) {
+    var topbar = document.querySelector('.topbar');
+    if (!topbar || topbar.querySelector('[data-session]')) return;
+
+    var box = document.createElement('div');
+    box.className = 'session-chip';
+    box.setAttribute('data-session', '');
+
+    if (session) {
+      var who = document.createElement('span');
+      who.textContent = 'Sinh viên: ' + session.mssv;
+      box.appendChild(who);
+
+      var go = document.createElement('a');
+      go.href = '../student/student-dashboard.html';
+      go.textContent = 'Vào học';
+      box.appendChild(go);
+
+      var out = document.createElement('a');
+      out.href = '../../index.html';
+      out.textContent = 'Đăng xuất';
+      out.addEventListener('click', function (e) {
+        e.preventDefault();
+        clearSession();
+        location.href = '../../index.html';
+      });
+      box.appendChild(out);
+    } else {
+      var login = document.createElement('a');
+      login.href = '../shared/login.html';
+      login.textContent = 'Đăng nhập';
+      box.appendChild(login);
+    }
+
+    topbar.appendChild(box);
+  }
+
   function enhance() {
     var session = readSession();
+    renderTopbarSession(session);
     if (!session) return;
 
     var info = document.querySelector('.auth-info');
