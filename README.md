@@ -7,7 +7,7 @@ Hệ thống hỗ trợ giảng dạy và học tập môn An toàn thông tin (
 Đã hoàn thành đợt nền tảng (LÀM CHUNG 1) trên `dev`:
 
 - Hồ sơ thiết kế: `design/sitemap.md`, `design/user-flow.md`, `docs/screen-list.md`, `docs/component-guide.md`, `docs/states.md`.
-- Wireframe **24/24 màn** (48 PNG, 1440×900 và 390×844) trong `design/wireframe/` + `design/figma-link.txt` (Figma chung 63 frame: 15 mockup + 48 wireframe).
+- Wireframe **24/24 màn** (48 PNG, 1440×900 và 390×844) trong `design/wireframe/`. Xem thứ tự Page, số frame hiện tại và link các bản thử trong [hồ sơ Figma](design/figma-link.txt).
 - Mock API: `db.json`, `routes.json`, `js/api.js`.
 
 Đang ở LÀM CHUNG 2: dựng demo tham khảo + thống nhất nền giao diện + CSS dùng chung sơ bộ. Tất cả mockup có màu hiện tại, gồm demo SV1 và các màn Khách, chưa phải thiết kế cuối được duyệt để code. Nhánh `feature/sv1-guest-screens` có bản thử 3 màn Khách, không coi là sản phẩm giao diện đã hoàn tất.
