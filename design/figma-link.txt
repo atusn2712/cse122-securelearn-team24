@@ -66,3 +66,14 @@ Cập nhật 2026-12-30 (đợt LÀM CHUNG 2 — thay ảnh mockup bằng ảnh 
 - Commit: f320949 (feature/sv1-shared-css)
 - Lưu ý: 2 nút Đăng nhập/Đăng ký góc phải (theo frame); hero + 6 section + footer; script mưa ký tự (matrix rain) + terminal re-run
 
+
+Cập nhật 2026-12-30 (sắp xếp lại toàn bộ Page 03 — Mockup cho gọn; thay thế mọi tọa độ nêu ở trên):
+- 6 dải từ trên xuống, đầu mỗi dải có 1 nhãn chữ Inter 28/700 màu xám đậm (text node 257:953..257:958, đặt tại x=0, y = đầu dải − 88 → 12 / 7608 / 9848 / 11028 / 16035 / 22307): 01 · SV1 — 5 màn Sinh viên + 404 + bảng trạng thái (ảnh web thật); 02 · SV2 — 5 màn Giảng viên (mockup tham khảo); 03 · Trang chủ SECURELEARN (ảnh web thật); 04 · Trang Khách — attack-preview & topic-feedback (ảnh web thật); 05 · Mockup cũ (tham khảo); 06 · Bản vector cũ (tham chiếu, không sửa).
+- Quy tắc khoảng cách: trong một màn 48px (desktop–mobile), giữa khối màn 160px, giữa dải 280px, giữa hàng viewport–full 120px. Cả Page nằm trong 7268x27557 (trước 8948x20642).
+- Dải 01 (SV1): lưới 3 cột x=0/2476/4952; hàng 1 y=100: dashboard (0,100) + (1488,100) + (1926,100), attack-sim (2476,100) + (3964,100) + (4402,100), awareness (4952,100) + (6440,100) + (6878,100); hàng 2 y=2456: crypto (0,2456) + (1488,2456) + (1926,2456), defense (2476,2456) + (3964,2456) + (4402,2456), 404 (4952,2456) + (6440,2456); hàng 3 y=4838: bảng trạng thái (0,4838) và (1488,4838).
+- Dải 02 (SV2): 3 cột x=0/2038/4076; hàng 1 y=7696: dashboard (0,7696)/(1488,7696), attack-scenario-build (2038,7696)/(3526,7696), exercise-build (4076,7696)/(5564,7696); hàng 2 y=8716: grading (0,8756)/(1488,8756), class-analysis (2038,8756)/(3526,8756).
+- Dải 03 (Trang chủ): (0,9936) và (1488,9936).
+- Dải 04 (Trang Khách): attack-preview cột x=0, topic-feedback cột x=2038; viewport (0,11116)/(1488,11116) và (2038,11116)/(3526,11116); full (0,12136)/(1488,12136) và (2038,12136)/(3526,12136).
+- Dải 05 (Mockup cũ): index cũ (0,16123)/(1488,16123) (viewport) và (0,17143)/(1488,17143) (full) ở cột x=0; student-attack-sim cũ (2038,16123)/(3526,16123) (viewport) và (2038,17143) (mobile full) ở cột x=2038.
+- Dải 06 (Bản vector cũ): hàng y=22395: ba cặp viewport (0,22395)/(1488,22395), (2038,22395)/(3526,22395), (4076,22395)/(5564,22395); hàng y=23415: hai cặp full (0,23415)/(1488,23415) và (2038,23415)/(3526,23415).
+- Kiểm chứng: 56/56 frame đúng tọa độ kế hoạch, 0 cặp chồng lấn (tính cả 6 nhãn dải); xuất ảnh tổng quan Page 03 (scale 0.05 → 364x1378) đã mở xem, đúng 6 dải.
