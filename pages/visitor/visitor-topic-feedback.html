@@ -391,10 +391,26 @@ import { api } from "/js/api.js";
     showListState('list');
   }
 
+  // Bản tĩnh không có mock API thì đọc dữ liệu mẫu trong db.json
+  async function loadStatic(resource){
+    try {
+      var res = await fetch('/db.json');
+      if (!res.ok) return null;
+      var db = await res.json();
+      return Array.isArray(db[resource]) ? db[resource] : null;
+    } catch (e) { return null; }
+  }
+
   async function loadList(){
     showListState('loading');
     try {
-      var raw = await api.list('topicSuggestions');
+      var raw;
+      try {
+        raw = await api.list('topicSuggestions');
+      } catch (apiErr) {
+        raw = await loadStatic('topicSuggestions');
+        if (!raw) throw apiErr;
+      }
       items = raw.map(mapSuggestion).sort(function(a, b){ return Number(b.id) - Number(a.id); });
       renderList();
     } catch (err) {

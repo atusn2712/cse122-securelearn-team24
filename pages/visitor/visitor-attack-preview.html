@@ -362,12 +362,28 @@ nextBtn.addEventListener('click', function(){
   if (sc && stepIndex < sc.steps.length - 1) { stepIndex++; renderStep(); }
 });
 
+// Bản tĩnh không có mock API thì đọc dữ liệu mẫu trong db.json
+async function loadStatic(resource){
+  try {
+    var res = await fetch('/db.json');
+    if (!res.ok) return null;
+    var db = await res.json();
+    return Array.isArray(db[resource]) ? db[resource] : null;
+  } catch (e) { return null; }
+}
+
 async function loadScenarios(){
   showState('loading', '> Đang tải kịch bản minh họa...');
   tabsEl.innerHTML = '';
   tabs = [];
   try {
-    var list = await api.list('attackScenarios');
+    var list;
+    try {
+      list = await api.list('attackScenarios');
+    } catch (apiErr) {
+      list = await loadStatic('attackScenarios');
+      if (!list) throw apiErr;
+    }
     scenarios = list
       .filter(function(s){ return s.status === 'published'; })
       .map(function(s){

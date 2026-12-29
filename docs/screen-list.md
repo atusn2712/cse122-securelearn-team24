@@ -65,6 +65,27 @@ Mục tiêu: Quản lý & cấu hình; các màn dùng chung còn lại.
 - Mockup bắt buộc trước khi code (mục 19): Attack Simulation (Tuấn) và Security Awareness quiz (Linh thiết kế, Tuấn code).
 - `db.json`/`js/api.js` thuộc Phong theo mục 15 ("JavaScript/dữ liệu/mock API"); Tuấn không dựng bản tạm.
 
+## Trạng thái web demo SV1 (30/12/2026 — đang ở LÀM CHUNG 2)
+
+Web thật bằng HTML/CSS dựng từ mockup để nhóm xem và sửa giao diện; **chưa phải thiết kế cuối đã duyệt** và không mở LÀM CHUNG 3.
+Bản xem trước: https://securelearn-gallery.pages.dev — nhánh `feature/sv1-shared-css`, PR #12 vào `dev`.
+
+| Màn | Tệp có trong web demo | Ghi chú |
+|---|---|---|
+| SV1-01 | `index.html` | Từ frame 190:2 (hero + 6 phần), nút `[ KHÁM PHÁ ]` → `pages/explore.html` |
+| — | `pages/explore.html` | Trang giới thiệu sơ bộ (không thuộc 24 màn screen-list; tách theo lộ trình Tuấn chốt) |
+| — | `pages/shared/login.html`, `register.html` (+ `app.js`, `styles.css`, `mask-data.js`, `auth.js`) | Dựng từ demo nhóm (`secure-learn-login.zip`); thuộc trang dùng chung của Linh (mục 15), bản ở đây là bản thử |
+| SV1-02 | `pages/visitor/visitor-attack-preview.html` | Đọc `/api/attackScenarios`; bản tĩnh fallback sang `db.json` |
+| SV1-03 | `pages/visitor/visitor-topic-feedback.html` | Đọc `/api/topicSuggestions`; bản tĩnh fallback sang `db.json`; gửi đề xuất vẫn cần đăng nhập |
+| SV1-04 | `pages/student/student-dashboard.html` | Cần đăng nhập (phiên `sl_session`); dữ liệu mẫu trong trang |
+| SV1-05 | `pages/student/student-attack-sim.html` | Cần đăng nhập; 3 cột kịch bản/canvas/trạng thái |
+| SV1-06 | `pages/student/student-security-awareness.html` | Cần đăng nhập; câu hỏi mẫu |
+| SV1-07 | `pages/student/student-crypto-auth.html` | Cần đăng nhập; Caesar + độ mạnh mật khẩu + 2FA |
+| SV1-08 | `pages/student/student-defense-guide.html` | Cần đăng nhập; checklist + quy trình 5 bước |
+| SV1-09 | `pages/shared/404.html` | Trang tĩnh |
+
+Ghi chú kỹ thuật: nền `#04070f`, cyan `#00d4ff`, panel `#0a1322`, viền `#356887`; `pages/shared/auth.js` giữ phiên giả lập trong `localStorage` (chặn 5 màn Sinh viên khi chưa đăng nhập, trang Khách công khai); `css/style.css` + `css/responsive.css` là CSS nền sơ bộ.
+
 ## Đã chốt
 
 - **Phân công 9/5/10** ngày 2026-12-14: Tuấn 9 (8 nghiệp vụ + 404), Phong 5, Linh 10 (3 quản trị + 7 trang dùng chung).
