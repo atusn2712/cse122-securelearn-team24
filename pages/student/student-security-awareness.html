@@ -39,6 +39,7 @@ main{max-width:1280px;margin:0 auto;padding:32px 24px}
 .question-box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:24px}
 .question-title{font-size:1.1rem;font-weight:700;margin:0 0 16px;color:var(--text)}
 .question-lead{color:var(--muted);margin-bottom:16px;font-size:.95rem}
+.quiz-state{margin:12px 0 0;font-size:.9rem;color:var(--muted)}
 
 .options{display:flex;flex-direction:column;gap:12px}
 .option{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:6px;cursor:pointer;transition:all .2s}
@@ -55,6 +56,7 @@ button[data-primary]:hover{background:#00ff9c;opacity:.85}
 button:disabled{opacity:.5;cursor:not-allowed}
 
 .score-info{background:rgba(0,255,156,.05);border:1px solid rgba(0,255,156,.2);border-radius:6px;padding:16px;margin-top:16px;font-size:.9rem;color:var(--muted)}
+.score-info.is-wrong{background:rgba(255,59,92,.06);border-color:rgba(255,59,92,.3)}
 
 @media(max-width:640px){
   .quiz-header{flex-direction:column;text-align:center}
@@ -90,45 +92,165 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <p class="page-lead">Nhận diện email, liên kết lừa đảo và chọn phương án xử lý đúng; bài làm được chấm điểm kèm giải thích.</p>
 
   <div class="quiz-header">
-    <div class="quiz-progress">Câu 2 / 5</div>
+    <div class="quiz-progress">Câu <span id="quiz-pos">1</span> / <span id="quiz-total">5</span></div>
     <div class="quiz-actions">
-      <button onclick="location.href='student-dashboard.html'">← Về tổng quan</button>
+      <button type="button" onclick="location.href='student-dashboard.html'">← Về tổng quan</button>
     </div>
   </div>
 
   <div class="question-box">
-    <div class="question-title">Phân tích email sau: Lỗi phát hiện?</div>
-    <div class="question-lead">Bạn nhận email có nội dung "Cập nhật tài khoản ngay" từ support@abc-bank.com. Email có link dẫn tới abcbank-verify.tk/login. Hành động nào là đúng?</div>
-    
-    <div class="options">
-      <div class="option">
-        <input type="radio" name="q2" value="a" id="q2-a">
-        <label for="q2-a">Nhập thông tin vào trang đăng nhập</label>
-      </div>
-      <div class="option">
-        <input type="radio" name="q2" value="b" checked id="q2-b">
-        <label for="q2-b">Kiểm tra tên miền — đây là email lừa đảo (tên miền khác)</label>
-      </div>
-      <div class="option">
-        <input type="radio" name="q2" value="c" id="q2-c">
-        <label for="q2-c">Báo cáo email cho ngân hàng thật qua liên kết email</label>
-      </div>
-      <div class="option">
-        <input type="radio" name="q2" value="d" id="q2-d">
-        <label for="q2-d">Bỏ qua và xóa email</label>
-      </div>
-    </div>
+    <div class="question-title">Phân tích tình huống sau</div>
+    <div class="question-lead" id="question-text">Đang tải câu hỏi...</div>
+
+    <div class="options" id="answer-options" role="radiogroup" aria-labelledby="question-text"></div>
+    <p class="quiz-state" id="quiz-state" role="status" aria-live="polite"></p>
   </div>
 
-  <div class="score-info">
-    ℹ️ <strong>Gợi ý:</strong> Luôn kiểm tra tên miền email người gửi. Lừa đảo thường dùng tên miền giống nhưng không hoàn toàn, hoặc subdomain lạ. Liên kết thực tế cũng có thể khác với text hiển thị.
-  </div>
+  <div class="score-info" id="quiz-feedback" hidden></div>
 
   <div class="btn-group">
-    <button type="button" disabled title="Bản dựng giao diện chưa có luồng câu trước">← Câu trước</button>
-    <button type="button" data-primary onclick="alert('Trả lời: B - Đúng! Email này lừa đảo vì tên miền khác (abcbank-verify.tk thay vì chính thức abc-bank.com)'); location.href='student-dashboard.html'">Tiếp tục →</button>
+    <button type="button" id="btn-prev" disabled>← Câu trước</button>
+    <button type="button" data-primary id="btn-next">Tiếp tục →</button>
   </div>
-  <p class="score-info" style="margin-top:12px;font-size:.85rem">Bản dựng giao diện: chưa có luồng chuyển câu quiz — nút “Câu trước” tạm khoá, “Tiếp tục” quay về Tổng quan.</p>
+  <p class="score-info" style="margin-top:12px;font-size:.85rem">Câu hỏi lấy từ db.json (awarenessQuestions, status active). Bản demo tĩnh chỉ hiển thị kết quả, chưa lưu bài nộp lên máy chủ.</p>
 </main>
+<script type="module">
+import { api } from "../../js/api.js";
+
+(function () {
+  var ANSWERS = [
+    { value: "dangerous", label: "Nguy hiểm — dấu hiệu lừa đảo rõ ràng" },
+    { value: "suspicious", label: "Đáng ngờ — cần xác minh thêm" },
+    { value: "safe", label: "An toàn — chưa thấy dấu hiệu bất thường" }
+  ];
+  var QUIZ_LIMIT = 5;
+  var labelByValue = {};
+  ANSWERS.forEach(function (a) { labelByValue[a.value] = a.label; });
+
+  var posEl = document.getElementById("quiz-pos");
+  var totalEl = document.getElementById("quiz-total");
+  var textEl = document.getElementById("question-text");
+  var optionsEl = document.getElementById("answer-options");
+  var stateEl = document.getElementById("quiz-state");
+  var feedbackEl = document.getElementById("quiz-feedback");
+  var prevBtn = document.getElementById("btn-prev");
+  var nextBtn = document.getElementById("btn-next");
+
+  var questions = [];
+  var answers = [];
+  var idx = 0;
+  var finished = false;
+
+  function pickQuestions(raw) {
+    if (!Array.isArray(raw)) return [];
+    return raw.filter(function (q) {
+      return q && q.status === "active" && typeof q.scenario === "string" && q.scenario && labelByValue[q.answer];
+    }).slice(0, QUIZ_LIMIT).map(function (q) {
+      return { id: q.id, scenario: q.scenario, answer: q.answer, explanation: q.explanation || "" };
+    });
+  }
+
+  async function loadQuestions() {
+    var raw = null;
+    try { raw = await api.list("awarenessQuestions"); } catch (e) { /* bản tĩnh: đọc db.json */ }
+    if (!raw) {
+      try {
+        var res = await fetch("../../db.json");
+        if (res.ok) raw = (await res.json()).awarenessQuestions;
+      } catch (e) { /* bỏ qua */ }
+    }
+    return pickQuestions(raw);
+  }
+
+  function renderFeedback() {
+    var q = questions[idx];
+    var a = answers[idx];
+    feedbackEl.classList.remove("is-wrong");
+    if (a === null || a === undefined) { feedbackEl.hidden = true; feedbackEl.textContent = ""; return; }
+    var ok = a === q.answer;
+    feedbackEl.hidden = false;
+    if (!ok) feedbackEl.classList.add("is-wrong");
+    feedbackEl.textContent = (ok ? "✔ Chính xác. " : "✘ Chưa đúng — đáp án đúng: " + labelByValue[q.answer] + ". ") + q.explanation;
+  }
+
+  function render() {
+    finished = false;
+    var q = questions[idx];
+    posEl.textContent = String(idx + 1);
+    textEl.textContent = q.scenario;
+
+    optionsEl.innerHTML = "";
+    ANSWERS.forEach(function (opt) {
+      var wrap = document.createElement("div");
+      wrap.className = "option";
+      var input = document.createElement("input");
+      input.type = "radio";
+      input.name = "answer";
+      input.id = "ans-" + opt.value;
+      input.value = opt.value;
+      input.checked = answers[idx] === opt.value;
+      input.addEventListener("change", function () {
+        answers[idx] = opt.value;
+        stateEl.textContent = "";
+        renderFeedback();
+      });
+      var lab = document.createElement("label");
+      lab.htmlFor = input.id;
+      lab.textContent = opt.label;
+      wrap.appendChild(input);
+      wrap.appendChild(lab);
+      optionsEl.appendChild(wrap);
+    });
+
+    prevBtn.disabled = idx === 0;
+    nextBtn.textContent = idx === questions.length - 1 ? "Hoàn thành →" : "Tiếp tục →";
+    renderFeedback();
+  }
+
+  function showResult() {
+    finished = true;
+    var score = 0;
+    questions.forEach(function (q, i) { if (answers[i] === q.answer) score++; });
+    var passed = score >= Math.ceil(questions.length * 0.6);
+    feedbackEl.hidden = false;
+    feedbackEl.classList.toggle("is-wrong", !passed);
+    feedbackEl.textContent = "Kết quả: đúng " + score + "/" + questions.length + " câu — " + (passed ? "Đạt." : "Chưa đạt, nên ôn lại phần giải thích.");
+    stateEl.textContent = "";
+    nextBtn.textContent = "Về Tổng quan →";
+  }
+
+  prevBtn.addEventListener("click", function () {
+    if (idx === 0) return;
+    idx--;
+    render();
+  });
+
+  nextBtn.addEventListener("click", function () {
+    if (finished) { location.href = "student-dashboard.html"; return; }
+    if (answers[idx] === null || answers[idx] === undefined) {
+      stateEl.textContent = "Vui lòng chọn một phương án trước khi tiếp tục.";
+      return;
+    }
+    stateEl.textContent = "";
+    if (idx === questions.length - 1) { showResult(); return; }
+    idx++;
+    render();
+  });
+
+  loadQuestions().then(function (list) {
+    if (!list.length) {
+      textEl.textContent = "Không tải được câu hỏi nhận thức (thiếu awarenessQuestions).";
+      optionsEl.hidden = true;
+      prevBtn.disabled = true;
+      nextBtn.disabled = true;
+      return;
+    }
+    questions = list;
+    answers = new Array(questions.length).fill(null);
+    totalEl.textContent = String(questions.length);
+    render();
+  });
+})();
+</script>
 </body>
 </html>
