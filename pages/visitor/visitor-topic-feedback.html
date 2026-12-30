@@ -484,8 +484,8 @@ import { api } from "/js/api.js";
   titleInput.addEventListener('blur', function(){ if (titleInput.value.trim()) validateTitle(); });
   contentInput.addEventListener('blur', function(){ if (contentInput.value.trim()) validateContent(); });
 
-  // Phiên đăng nhập do trang login.html (SV3) quản lý; chưa có khóa localStorage thống nhất nên luôn chặn gửi.
-  function isLoggedIn(){ return false; }
+  // Phiên đăng nhập giả lập đọc từ window.SL (pages/shared/auth.js — khóa localStorage sl_session).
+  function isLoggedIn(){ return !!(window.SL && window.SL.session()); }
 
   function setStatus(text, gated, linkHref, linkLabel){
     statusEl.innerHTML = '';
@@ -518,8 +518,31 @@ import { api } from "/js/api.js";
       setStatus(
         'Bạn cần đăng nhập để gửi đề xuất. Góp ý sẽ được gắn với tài khoản để bạn theo dõi trạng thái xử lý.',
         true, '../shared/login.html?next=pages/visitor/visitor-topic-feedback.html', '[ ĐĂNG NHẬP ĐỂ GỬI ]');
+      return;
     }
+    submitSuggestion();
   });
+
+  function submitSuggestion(){
+    api.create('topicSuggestions', {
+      userId: null,
+      topic: titleInput.value.trim(),
+      note: contentInput.value.trim(),
+      status: 'new',
+      response: ''
+    }).then(function(){
+      titleInput.value = '';
+      contentInput.value = '';
+      updateCount(titleCount, titleInput, LIMITS.titleMax);
+      updateCount(contentCount, contentInput, LIMITS.contentMax);
+      setFieldError(titleInput, titleError, '');
+      setFieldError(contentInput, contentError, '');
+      setStatus('Đã gửi đề xuất. Trạng thái ban đầu: Đang chờ duyệt.', false);
+      loadList();
+    }).catch(function(){
+      setStatus('Bản demo tĩnh chưa có mock API nên đề xuất chưa được lưu.', true);
+    });
+  }
 
   form.addEventListener('reset', function(){
     window.setTimeout(function(){

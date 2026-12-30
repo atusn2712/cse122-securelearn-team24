@@ -1,4 +1,6 @@
-/* SecureLearn — phiên đăng nhập giả lập (chỉ lưu trong localStorage của trình duyệt) */
+/* SecureLearn — phiên đăng nhập giả lập (chỉ lưu trong localStorage của trình duyệt).
+   Lưu ý: guard chỉ phía client, ai cũng có thể sửa sl_session bằng DevTools;
+   không thay thế xác thực thật khi nối backend. */
 (function () {
   'use strict';
 
@@ -18,7 +20,11 @@
   function saveSession(mssv) {
     try {
       localStorage.setItem(KEY, JSON.stringify({ mssv: String(mssv), at: Date.now() }));
-    } catch (e) { /* trình duyệt chặn lưu trữ: bỏ qua */ }
+      return true;
+    } catch (e) {
+      // Safari private/chặn storage: báo caller để khỏi chuyển trang rồi bị guard đẩy về login
+      return false;
+    }
   }
 
   function clearSession() {
@@ -76,22 +82,22 @@
       box.appendChild(who);
 
       var go = document.createElement('a');
-      go.href = '../student/student-dashboard.html';
+      go.href = new URL('../student/student-dashboard.html', script.src).href;
       go.textContent = 'Vào học';
       box.appendChild(go);
 
       var out = document.createElement('a');
-      out.href = '../../index.html';
+      out.href = new URL('../../index.html', script.src).href;
       out.textContent = 'Đăng xuất';
       out.addEventListener('click', function (e) {
         e.preventDefault();
         clearSession();
-        location.href = '../../index.html';
+        location.href = new URL('../../index.html', script.src).href;
       });
       box.appendChild(out);
     } else {
       var login = document.createElement('a');
-      login.href = '../shared/login.html';
+      login.href = new URL('../shared/login.html', script.src).href;
       login.textContent = 'Đăng nhập';
       box.appendChild(login);
     }
@@ -111,13 +117,13 @@
     if (nav && !nav.querySelector('[data-logout]')) {
       var link = document.createElement('a');
       link.className = 'nav-link';
-      link.href = '../../index.html';
+      link.href = new URL('../../index.html', script.src).href;
       link.setAttribute('data-logout', '');
       link.textContent = 'Đăng xuất';
       link.addEventListener('click', function (e) {
         e.preventDefault();
         clearSession();
-        location.href = '../../index.html';
+        location.href = new URL('../../index.html', script.src).href;
       });
       nav.appendChild(link);
     }

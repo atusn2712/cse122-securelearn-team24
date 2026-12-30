@@ -25,10 +25,10 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 
 .error-icon{font-size:4rem;margin-bottom:16px;opacity:.6}
 
 .actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:32px}
-a.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--text);text-decoration:none;font-weight:600;transition:all .2s}
-a.btn:hover{background:rgba(0,212,255,.05);border-color:var(--accent)}
-a.btn[data-primary]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-a.btn[data-primary]:hover{background:#00ff9c;opacity:.85}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--text);text-decoration:none;font-weight:600;transition:all .2s;font:inherit;cursor:pointer}
+.btn:hover{background:rgba(0,212,255,.05);border-color:var(--accent)}
+.btn[data-primary]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.btn[data-primary]:hover{background:#00ff9c;opacity:.85}
 
 footer{background:rgba(10,19,34,.5);border-top:1px solid var(--line);padding:16px 24px;text-align:center;font-size:.85rem;color:var(--muted)}
 
@@ -36,7 +36,7 @@ footer{background:rgba(10,19,34,.5);border-top:1px solid var(--line);padding:16p
   .error-code{font-size:5rem}
   .error-title{font-size:1.5rem}
   .actions{flex-direction:column}
-  a.btn{width:100%}
+  .btn{width:100%}
 }
 </style>
 </head>
@@ -55,7 +55,7 @@ footer{background:rgba(10,19,34,.5);border-top:1px solid var(--line);padding:16p
     
     <div class="actions">
       <a href="../../index.html" class="btn" data-primary>← Về Trang chủ</a>
-      <a href="javascript:history.back()" class="btn">← Quay lại</a>
+      <button type="button" class="btn" onclick="history.back()">← Quay lại</button>
     </div>
   </div>
 </main>

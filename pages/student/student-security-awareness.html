@@ -101,22 +101,22 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div class="question-lead">Bạn nhận email có nội dung "Cập nhật tài khoản ngay" từ support@abc-bank.com. Email có link dẫn tới abcbank-verify.tk/login. Hành động nào là đúng?</div>
     
     <div class="options">
-      <label class="option">
-        <input type="radio" name="q2" value="a">
-        <label>Nhập thông tin vào trong đăng nhập</label>
-      </label>
-      <label class="option">
-        <input type="radio" name="q2" value="b" checked>
-        <label>Kiểm tra tên miền — đây là email lừa đảo (tên miền khác)</label>
-      </label>
-      <label class="option">
-        <input type="radio" name="q2" value="c">
-        <label>Báo cáo email cho ngân hàng thật qua liên kết email</label>
-      </label>
-      <label class="option">
-        <input type="radio" name="q2" value="d">
-        <label>Bỏ qua và xóa email</label>
-      </label>
+      <div class="option">
+        <input type="radio" name="q2" value="a" id="q2-a">
+        <label for="q2-a">Nhập thông tin vào trang đăng nhập</label>
+      </div>
+      <div class="option">
+        <input type="radio" name="q2" value="b" checked id="q2-b">
+        <label for="q2-b">Kiểm tra tên miền — đây là email lừa đảo (tên miền khác)</label>
+      </div>
+      <div class="option">
+        <input type="radio" name="q2" value="c" id="q2-c">
+        <label for="q2-c">Báo cáo email cho ngân hàng thật qua liên kết email</label>
+      </div>
+      <div class="option">
+        <input type="radio" name="q2" value="d" id="q2-d">
+        <label for="q2-d">Bỏ qua và xóa email</label>
+      </div>
     </div>
   </div>
 
@@ -125,9 +125,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </div>
 
   <div class="btn-group">
-    <button onclick="location.href='student-security-awareness.html'">← Câu trước</button>
-    <button data-primary onclick="alert('Trả lời: B - Đúng! Email này lừa đảo vì tên miền khác (abcbank-verify.tk thay vì chính thức abc-bank.com)'); location.href='student-security-awareness.html'">Tiếp tục →</button>
+    <button type="button" disabled title="Bản dựng giao diện chưa có luồng câu trước">← Câu trước</button>
+    <button type="button" data-primary onclick="alert('Trả lời: B - Đúng! Email này lừa đảo vì tên miền khác (abcbank-verify.tk thay vì chính thức abc-bank.com)'); location.href='student-dashboard.html'">Tiếp tục →</button>
   </div>
+  <p class="score-info" style="margin-top:12px;font-size:.85rem">Bản dựng giao diện: chưa có luồng chuyển câu quiz — nút “Câu trước” tạm khoá, “Tiếp tục” quay về Tổng quan.</p>
 </main>
 </body>
 </html>

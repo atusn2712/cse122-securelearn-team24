@@ -42,7 +42,8 @@
   resizeRain();
   window.addEventListener('resize', resizeRain);
   if (!prefersReducedMotion) {
-    setInterval(drawRain, 50); // 20 fps
+    // 20 fps nhưng dừng khi tab bị ẩn để tiết kiệm CPU/pin
+    setInterval(() => { if (!document.hidden) drawRain(); }, 50);
   } else {
     drawRain();
   }
@@ -212,7 +213,12 @@
     statusText.textContent = message;
   }
 
-  togglePwdBtn.addEventListener('click', () => {
+  // Giữ query ?next=... khi chuyển qua lại giữa login/register (đích đăng nhập từ trang được bảo vệ)
+  function gotoWithNext(target) {
+    location.href = target + location.search;
+  }
+
+  if (togglePwdBtn) togglePwdBtn.addEventListener('click', () => {
     const isHidden = passwordInput.type === 'password';
     passwordInput.type = isHidden ? 'text' : 'password';
     togglePwdBtn.textContent = isHidden ? 'ẨN' : 'HIỆN';
@@ -234,13 +240,23 @@
       passwordInput.focus();
       return;
     }
+    if (!/^[\w.@-]{1,20}$/.test(mssv)) {
+      setStatus('lỗi: MSSV chỉ gồm chữ, số và . @ _ - (tối đa 20 ký tự)', 'is-error');
+      studentIdInput.focus();
+      return;
+    }
 
     setStatus(`đang xác thực MSSV ${mssv}...`);
     setTimeout(() => {
-      setStatus(`truy cập hợp lệ // chào mừng ${mssv}`, 'is-success');
       if (window.SL) {
-        window.SL.login(mssv);
+        if (!window.SL.login(mssv)) {
+          setStatus('lỗi: trình duyệt không cho lưu phiên (localStorage bị chặn)', 'is-error');
+          return;
+        }
+        setStatus(`truy cập hợp lệ // chào mừng ${mssv}`, 'is-success');
         setTimeout(() => { location.href = window.SL.nextAfterAuth(); }, 400);
+      } else {
+        setStatus(`truy cập hợp lệ // chào mừng ${mssv}`, 'is-success');
       }
     }, 650);
   });
@@ -256,6 +272,7 @@
       studentIdInput.focus();
     }
   });
+
 
   btnGuest.addEventListener('click', () => {
     setStatus('đang khởi tạo phiên truy cập [ KHÁCH ]...', 'is-success');

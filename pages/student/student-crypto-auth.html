@@ -84,11 +84,11 @@ button:hover{opacity:.85}
       <h2 class="lab-title">Caesar Cipher</h2>
       <p class="lab-desc">Mã hóa độ dịch chuyển: "ABC" + 1 = "BCD".</p>
       <div class="lab-input">
-        <label class="lab-label">Văn bản</label>
+        <label class="lab-label" for="caesar-input">Văn bản</label>
         <input type="text" id="caesar-input" placeholder="Nhập văn bản..." value="HELLO" class="lab-field">
       </div>
       <div class="lab-input">
-        <label class="lab-label">Độ dịch</label>
+        <label class="lab-label" for="caesar-shift">Độ dịch</label>
         <input type="number" id="caesar-shift" min="1" max="25" value="3" class="lab-field">
       </div>
       <button onclick="caesarEncrypt()">Mã hóa</button>
@@ -99,7 +99,7 @@ button:hover{opacity:.85}
       <h2 class="lab-title">Độ mạnh mật khẩu</h2>
       <p class="lab-desc">Kiểm tra tính bảo mật mật khẩu dựa trên độ dài, chữ hoa, số, ký tự đặc biệt.</p>
       <div class="lab-input">
-        <label class="lab-label">Mật khẩu</label>
+        <label class="lab-label" for="pwd-input">Mật khẩu</label>
         <input type="password" id="pwd-input" placeholder="Nhập mật khẩu..." class="lab-field" oninput="checkPwd()">
       </div>
       <div class="strength-meter" id="strength-meter">
@@ -116,12 +116,12 @@ button:hover{opacity:.85}
       <h2 class="lab-title">Ma trận xác thực</h2>
       <p class="lab-desc">Hiểu cách 2FA kết hợp thứ nhất (mật khẩu) + thứ hai (mã OTP).</p>
       <div class="lab-input">
-        <label class="lab-label">Thứ nhất: Mật khẩu</label>
-        <input type="text" placeholder="Mật khẩu tài khoản" class="lab-field" value="●●●●●●●●">
+        <label class="lab-label" for="otp-password">Thứ nhất: Mật khẩu</label>
+        <input type="text" id="otp-password" placeholder="Mật khẩu tài khoản" class="lab-field" value="●●●●●●●●" readonly aria-readonly="true">
       </div>
       <div class="lab-input">
-        <label class="lab-label">Thứ hai: Mã OTP (Time-based)</label>
-        <div class="lab-output" style="font-size:1.1rem;letter-spacing:2px">123456</div>
+        <span class="lab-label" id="otp-label">Thứ hai: Mã OTP (Time-based)</span>
+        <div class="lab-output" style="font-size:1.1rem;letter-spacing:2px" aria-labelledby="otp-label">123456</div>
         <small style="color:var(--muted)">Mã cập nhật mỗi 30 giây</small>
       </div>
       <button onclick="alert('2FA kết hợp 2 phương tiện làm khó hacker — ngay cả nếu nó có mật khẩu, vẫn cần mã OTP từ điện thoại của bạn.')">Tìm hiểu thêm</button>
@@ -132,7 +132,9 @@ button:hover{opacity:.85}
 <script>
 function caesarEncrypt() {
   const input = document.getElementById('caesar-input').value.toUpperCase();
-  const shift = parseInt(document.getElementById('caesar-shift').value) || 3;
+  let shift = parseInt(document.getElementById('caesar-shift').value, 10);
+  if (!Number.isFinite(shift)) shift = 3;
+  shift = ((shift % 26) + 26) % 26; // chuẩn hoá cả số âm/0/lớn hơn 25 để không ra ký tự rác
   let result = '';
   for (const ch of input) {
     if (/[A-Z]/.test(ch)) {
