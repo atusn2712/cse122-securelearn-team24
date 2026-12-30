@@ -84,7 +84,7 @@ Bản xem trước: https://securelearn-gallery.pages.dev — nhánh `feature/sv
 | SV1-08 | `pages/student/student-defense-guide.html` | Cần đăng nhập; checklist + quy trình 5 bước |
 | SV1-09 | `pages/shared/404.html` | Trang tĩnh |
 
-Ghi chú kỹ thuật: nền `#04070f`, cyan `#00d4ff`, panel `#0a1322`, viền `#356887`; `pages/shared/auth.js` giữ phiên giả lập trong `localStorage` (chặn 5 màn Sinh viên khi chưa đăng nhập, trang Khách công khai); `css/style.css` + `css/responsive.css` là CSS nền sơ bộ.
+Ghi chú kỹ thuật: nền `#04070f`, cyan `#00d4ff`, panel `#0a1322`, viền `#356887`; `pages/shared/auth.js` giữ phiên giả lập trong `localStorage` (chặn 5 màn Sinh viên khi chưa đăng nhập, trang Khách công khai); `css/style.css` + `css/responsive.css` (CSS nền sơ bộ) đã tách sang nhánh `feature/sv1-css-base` cho thẻ #15 — chưa nối vào trang nào trong demo.
 
 ## Đã chốt
 
