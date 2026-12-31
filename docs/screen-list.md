@@ -62,6 +62,7 @@ Mục tiêu: Quản lý & cấu hình; các màn dùng chung còn lại.
 - Phân công theo **mục 15**. Bảng 9 dòng "khởi tạo" ở mục 8 ghi khác ở 3 dòng: `student-crypto-auth`, `student-dashboard` → SV2; `teacher-dashboard` → SV3. Nhóm giữ mục 15; lý do ghi ở `docs/team-assignment.md`.
 - Trang dùng chung: đề chỉ nói SV1 có "một phần", không nêu tên trang. Nhóm chốt Tuấn giữ `404.html` (và index vốn là màn Khách, được mục 8 xếp vào danh sách dùng chung); Linh nhận 7 trang còn lại.
 - Trạng thái bắt buộc theo mục 8 (đang tải, rỗng, thành công, lỗi, vô hiệu hóa, đang chờ, bị từ chối, hoàn thành, đã hủy/lưu trữ) sẽ bổ sung khi code từng màn.
+- Tên frame Figma (chốt 01/01/2027) theo công thức `<mã màn> <tên màn> — <loại> <thiết bị> <bề rộng> (<phạm vi>)`, ví dụ `SV1-04 Bảng điều khiển — Mockup mobile 390 (toàn trang)`; tên màn lấy đúng cột "Giao diện" mục 8 của đề, mã màn = cột Video bảng dưới. Chi tiết quy ước: `design/figma-link.txt` mục 2.
 - Mockup bắt buộc trước khi code (mục 19): Attack Simulation (Tuấn) và Security Awareness quiz (Linh thiết kế, Tuấn code).
 - `db.json`/`js/api.js` thuộc Phong theo mục 15 ("JavaScript/dữ liệu/mock API"); Tuấn không dựng bản tạm.
 

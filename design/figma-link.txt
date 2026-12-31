@@ -1,6 +1,6 @@
 # SecureLearn — Sổ tay Figma (file "SecureLearn — Mockups")
 
-Cập nhật: 2026-12-31 (phương án A: thêm bìa từng Page, xếp lại dải mockup SV1 theo thứ tự bảng kiểm kê, đổi nhãn dải, thêm vạch THAM KHẢO).
+Cập nhật: 2027-01-01 (đổi tên 132 frame theo quy ước "mã màn · tên màn — loại · thiết bị"; trước đó cùng ngày: phương án A thêm bìa từng Page, xếp lại dải mockup SV1, đổi nhãn dải, thêm vạch THAM KHẢO).
 
 - File: SecureLearn — Mockups
   https://www.figma.com/design/q9FGEvNuyPhlRQ1llDwJpi/SecureLearn-%E2%80%94-Mockups?node-id=0-1&t=vo9I0DP2aJHe2PnH-1
@@ -8,7 +8,7 @@ Cập nhật: 2026-12-31 (phương án A: thêm bìa từng Page, xếp lại d�
 - Gói Starter giới hạn 3 Page — đã dùng hết, không tạo được Page thứ 4 (create_page trả lỗi "The Starter plan only comes with 3 pages"). Nhóm chốt 31/12 (Tuấn chọn phương án B): chia 3 Page theo SV thay vì 6 Page (Wireframe/Mockup × SV).
 - Trạng thái thiết kế (đợt LÀM CHUNG 2): mọi mockup có màu chỉ là bản dựng tham khảo bố cục/nội dung/luồng, CHƯA duyệt làm thiết kế cuối. Khi làm từng trang, người phụ trách phải trình Tuấn xem thực tế và chấp nhận rõ trang/phiên bản rồi mới code; quiz do Linh thiết kế, Tuấn code; không khoá bố cục theo demo.
 
-## 1. Tổng quan 3 Page (xác minh 2026-12-31, sau khi chia theo SV + phương án A)
+## 1. Tổng quan 3 Page (xác minh 2027-01-01, sau khi chia theo SV + phương án A + đổi tên frame)
 
 | Page | Page ID | Frame | Text (nhãn + bìa) | Tổng node | Khung | Chồng lấn |
 |---|---|---|---|---|---|---|
@@ -36,6 +36,14 @@ Cập nhật: 2026-12-31 (phương án A: thêm bìa từng Page, xếp lại d�
 - Khối màn cách 160px; dải cách 280px; hàng viewport–full cách 120px.
 - Chiều cao hàng = frame cao nhất trong hàng. Page bắt đầu từ x=0; dải 01 bắt đầu y=100 để chừa nhãn ở y=12.
 - Không xoá frame cũ, không sửa wireframe; frame mới thêm theo cụm riêng.
+- **Tên frame (chốt 01/01/2027)** theo công thức `<mã màn> <tên màn> — <loại> <thiết bị> <bề rộng> (<phạm vi>)`, tên màn lấy đúng cột "Giao diện" mục 8 của đề và mã màn lấy theo `docs/screen-list.md`:
+  - `mã màn`: SV1-01…SV1-09 (Khách + Sinh viên, 404), SV2-01…SV2-05 (Giảng viên), SV3-01…SV3-10 (Quản trị + dùng chung).
+  - `loại`: Wireframe / Mockup / Demo / Mockup cũ (34:* dải 05) / Vector cũ (254:* dải 06).
+  - `thiết bị`: desktop 1440 / mobile 390.
+  - `phạm vi` (chỉ khi cần phân biệt): (khung nhìn) = viewport, (toàn trang) = full page.
+  - Ví dụ: `SV1-01 Trang chủ — Wireframe desktop 1440`; `SV1-04 Bảng điều khiển — Mockup mobile 390 (toàn trang)`; `SV1-02 Xem mô phỏng mẫu — Mockup cũ desktop 1440 (khung nhìn)`; `SV3-04 Đăng nhập — Demo desktop 1440`.
+  - Frame không ứng với màn nào: quiz demo SV3 → `SV1-06 Security Awareness — Demo quiz (câu hỏi|phản hồi|kết quả|trạng thái) desktop 1440|mobile 390` (8 frame 165:2..9); bảng trạng thái SV1 → `SV1 · Trạng thái tải / rỗng / lỗi — 5 màn Sinh viên (desktop 1440|mobile 390)` (145:9, 145:10).
+  - Tên frame chỉ đổi `name` (rename_node), không đổi vị trí/kích thước/id; nhãn dải (text) giữ nguyên.
 
 ## 3. Page SV1 — "SV1: Khách, Sinh viên, Dùng chung" (134:3) — 64 frame + 6 nhãn + bìa + vạch — 7268×28917
 
@@ -126,6 +134,7 @@ Cập nhật: 2026-12-31 (phương án A: thêm bìa từng Page, xếp lại d�
 
 ## 8. Mốc lịch sử
 
+- 01/01 (đổi tên frame): đổi tên 132/132 frame (SV1 64, SV2 20, SV3 48) bằng rename_node theo quy ước ở mục 2 — tên cũ kiểu `wireframe-index — 1440 (desktop)`, `mockup-student-dashboard — 390 (mobile)`, `sv3-demo-quiz — question — 1440 (desktop)`, `Thử màu xanh đen–cyan — Trang chủ — Desktop 1440×900 — bản vector cũ`; 0 trùng tên, 0 thay đổi vị trí/kích thước (đối chiếu snapshot trước/sau), 0 tên cũ sót lại.
 - 31/12 (phương án A): thêm bìa 4 dòng cho 3 Page (text y=-300..-134, id 292:2..292:14); xếp lại dải mockup SV1 theo thứ tự bàn (02 Trang chủ → 03 Trang Khách → 04 5 màn SV); đổi nhãn dải theo công thức "số · LOẠI — nội dung"; thêm vạch THAM KHẢO 292:6 tại y=17003. Dời 32 node: dải Trang chủ/Trang Khách −7596; dải mockup SV1 +6187; các dải khác giữ nguyên.
 - 31/12: chia lại 3 Page theo SV (SV1 134:3 · SV2 134:2 · SV3 0:1) — Figma Starter chỉ cho 3 Page nên không tách 6 Page Wireframe/Mockup; dời 124 node giữa 3 Page (không tạo/xoá Page), 0 chồng lấn; đổi số thứ tự 7 nhãn dải cho liên tục (01→06). Toạ độ: mockup SV1 +3300 (dải 02) / +1060 (dải 03–06); wireframe SV2 −3300; mockup SV2 −5356; SV3 giữ nguyên.
 - 30/12: thay 27 frame Page 03 bằng ảnh web thật; nhân bản 10 frame vector cũ sang 254:*; sắp xếp lại 3 Page thành dải có nhãn (Page 03: 6 dải, Page 02: 3 dải, Page 01: 2 dải).
