@@ -1,6 +1,6 @@
 # SecureLearn — Sổ tay Figma (file "SecureLearn — Mockups")
 
-Cập nhật: 2026-12-31 (chia lại 3 Page theo SV: SV1 / SV2 / SV3 — mỗi Page gồm cả Wireframe + Mockup của SV đó).
+Cập nhật: 2026-12-31 (phương án A: thêm bìa từng Page, xếp lại dải mockup SV1 theo thứ tự bảng kiểm kê, đổi nhãn dải, thêm vạch THAM KHẢO).
 
 - File: SecureLearn — Mockups
   https://www.figma.com/design/q9FGEvNuyPhlRQ1llDwJpi/SecureLearn-%E2%80%94-Mockups?node-id=0-1&t=vo9I0DP2aJHe2PnH-1
@@ -8,80 +8,85 @@ Cập nhật: 2026-12-31 (chia lại 3 Page theo SV: SV1 / SV2 / SV3 — mỗi P
 - Gói Starter giới hạn 3 Page — đã dùng hết, không tạo được Page thứ 4 (create_page trả lỗi "The Starter plan only comes with 3 pages"). Nhóm chốt 31/12 (Tuấn chọn phương án B): chia 3 Page theo SV thay vì 6 Page (Wireframe/Mockup × SV).
 - Trạng thái thiết kế (đợt LÀM CHUNG 2): mọi mockup có màu chỉ là bản dựng tham khảo bố cục/nội dung/luồng, CHƯA duyệt làm thiết kế cuối. Khi làm từng trang, người phụ trách phải trình Tuấn xem thực tế và chấp nhận rõ trang/phiên bản rồi mới code; quiz do Linh thiết kế, Tuấn code; không khoá bố cục theo demo.
 
-## 1. Tổng quan 3 Page (xác minh 2026-12-31, sau khi chia theo SV)
+## 1. Tổng quan 3 Page (xác minh 2026-12-31, sau khi chia theo SV + phương án A)
 
-| Page | Page ID | Frame | Nhãn dải | Tổng node | Khung | Chồng lấn |
+| Page | Page ID | Frame | Text (nhãn + bìa) | Tổng node | Khung | Chồng lấn |
 |---|---|---|---|---|---|---|
-| SV1: Khách, Sinh viên, Dùng chung | 134:3 | 64 | 6 | 70 | 7268×28617 | 0 |
-| SV2: Giảng viên | 134:2 | 20 | 2 | 22 | 5954×4300 | 0 |
-| SV3: Quản trị, Dùng chung | 0:1 | 48 | 3 | 51 | 5954×14919 | 0 |
-| Tổng | | 132 | 11 | 143 | | 0 |
+| SV1: Khách, Sinh viên, Dùng chung | 134:3 | 64 | 11 | 75 | 7268×28917 | 0 |
+| SV2: Giảng viên | 134:2 | 20 | 6 | 26 | 5954×4600 | 0 |
+| SV3: Quản trị, Dùng chung | 0:1 | 48 | 7 | 55 | 5954×15219 | 0 |
+| Tổng | | 132 | 24 | 156 | | 0 |
 
 - Thứ tự Page: SV1 → SV2 → SV3 (kiểm bằng quét tên Page qua get_local_components).
-- Page SV1 (134:3): 64 frame = 18 wireframe SV1 + 46 mockup SV1 (trong đó 10 bản sao vector cũ 254:*). 6 nhãn.
-- Page SV2 (134:2): 20 frame = 10 wireframe SV2 + 10 mockup SV2. 2 nhãn.
-- Page SV3 (0:1): 48 frame = 20 wireframe SV3 + 28 demo SV3 (8 quiz + 20 admin/dùng chung). 3 nhãn.
+- Text mỗi Page = nhãn dải + bìa (4 dòng: 292:2..292:5 SV1; 292:7..292:10 SV2; 292:11..292:14 SV3) + vạch THAM KHẢO 292:6 (chỉ SV1).
+- Page SV1 (134:3): 64 frame = 18 wireframe SV1 + 46 mockup SV1 (trong đó 10 bản sao vector cũ 254:*); 6 nhãn dải; bìa 4 dòng; vạch 1. Khung tính từ y=-300 (bìa) đến 28617.
+- Page SV2 (134:2): 20 frame = 10 wireframe SV2 + 10 mockup SV2; 2 nhãn dải; bìa 4 dòng. Khung -300 → 4300.
+- Page SV3 (0:1): 48 frame = 20 wireframe SV3 + 28 demo SV3 (8 quiz + 20 admin/dùng chung); 3 nhãn dải; bìa 4 dòng. Khung -300 → 14919.
 - 115/132 frame là frame ảnh (fill IMAGE, 0 lớp con). 17 frame là frame vector (fill SOLID, có lớp con): 7 mockup cũ 34:* (34:105, 34:255, 34:445, 34:540, 34:716, 34:1145, 34:1220) và 10 bản sao vector cũ 254:* (chỉ tham chiếu).
-- Không trùng node id giữa 3 Page. Sau khi chia: 0 chồng lấn (kiểm pairwise bbox cả 143 node).
+- Không trùng node id giữa 3 Page. Sau khi chia: 0 chồng lấn (kiểm pairwise bbox cả 156 node).
 
 ## 2. Quy ước bố cục (áp dụng cả 3 Page)
 
-- Mỗi Page = 1 SV: dải Wireframe trước, dải Mockup sau; trong từng Page dải xếp từ trên xuống.
+- Mỗi Page = 1 SV: dải Wireframe trước, dải Mockup sau; trong từng Page dải xếp từ trên xuống theo thứ tự bảng kiểm kê (SV1: index SV1-01 → visitor SV1-02/03 → student SV1-04..08 → 404 SV1-09).
+- Bìa đầu mỗi Page (text, x=0, y âm — không dời frame): y=-300 tiêu đề 56/700 màu tối (0.02/0.03/0.06); y=-210 dòng "Phụ trách…" 20/600; y=-172 dòng "Đọc theo thứ tự dải…" 20/400; y=-134 dòng "Quy ước…" 20/400 — 3 dòng phụ màu xám (0.29/0.35/0.42).
+- Nhãn dải theo công thức `số · LOẠI — nội dung`: LOẠI = WIREFRAME / MOCKUP / DEMO / THAM KHẢO. Nhãn Inter 28/700 xám đậm (0.29/0.35/0.42), x=0, y = đầu dải − 88.
+- Vạch THAM KHẢO (chỉ Page SV1): text 36/700 màu cam (0.75/0.30/0.05) tại (0, 17003) — ngay trên dải 05, báo "từ đây trở xuống là bản cũ, không sửa".
 - Lưới 3 cột x = 0 / 2038 / 4076; mỗi màn: desktop 1440 tại x cột, mobile 390 tại x+1488 (cách 48px).
-  Riêng dải mockup SV1 (dải 02 Page SV1) có thêm ảnh mobile cuộn dài 390 → khối rộng 2316, cột x = 0 / 2476 / 4952 (desktop, mobile viewport tại +1488, mobile full tại +1926).
+  Riêng dải 04 mockup SV1 có thêm ảnh mobile cuộn dài 390 → khối rộng 2316, cột x = 0 / 2476 / 4952 (desktop, mobile viewport tại +1488, mobile full tại +1926).
 - Khối màn cách 160px; dải cách 280px; hàng viewport–full cách 120px.
 - Chiều cao hàng = frame cao nhất trong hàng. Page bắt đầu từ x=0; dải 01 bắt đầu y=100 để chừa nhãn ở y=12.
-- Nhãn dải: chữ Inter 28/700 màu xám đậm (0.29/0.35/0.42), x=0, y = đầu dải − 88.
 - Không xoá frame cũ, không sửa wireframe; frame mới thêm theo cụm riêng.
 
-## 3. Page SV1 — "SV1: Khách, Sinh viên, Dùng chung" (134:3) — 64 frame + 6 nhãn — 7268×28617
+## 3. Page SV1 — "SV1: Khách, Sinh viên, Dùng chung" (134:3) — 64 frame + 6 nhãn + bìa + vạch — 7268×28917
 
-### Dải 01 — Wireframe Khách & Sinh viên — SV1 (9 màn) — nhãn 261:962 (y=12)
+### Dải 01 — WIREFRAME — Khách, Sinh viên, Dùng chung — SV1 (9 màn) — nhãn 261:962 (y=12)
 | Hàng | Nội dung (desktop 1440 · mobile 390) |
 |---|---|
 | y=100 | index 76:24/76:25; visitor-attack-preview 76:26/76:27; visitor-topic-feedback 76:28/76:29 |
 | y=1160 | student-dashboard 76:30/76:31; student-attack-sim 76:32/76:33; student-security-awareness 76:34/76:35 |
 | y=2220 | student-crypto-auth 76:36/76:37; student-defense-guide 76:38/76:39; 404 76:40/76:41 |
 
-### Dải 02 — Mockup SV1: 5 màn Sinh viên + 404 + bảng trạng thái (ảnh web thật) — nhãn 257:953 (y=3312)
+### Dải 02 — MOCKUP — Trang chủ SECURELEARN (SV1-01) — ảnh web thật — nhãn 257:955 (y=3312)
+- 190:2 desktop 1440×900 tại (0, 3400); 190:77 mobile 390×844 tại (1488, 3400).
+
+### Dải 03 — MOCKUP — Trang Khách: attack-preview (SV1-02), topic-feedback (SV1-03) — ảnh web thật — nhãn 257:956 (y=4492)
+- Cột x=0 (attack-preview): viewport 34:1584 (1440×900) tại (0, 4580), 34:1654 (390×844) tại (1488, 4580); full 34:1296 (1440×1828) tại (0, 5600), 34:1436 (390×2628) tại (1488, 5600).
+- Cột x=2038 (topic-feedback): viewport 34:1844 tại (2038, 4580), 34:2096 tại (3526, 4580); full 34:1728 (1440×2761) tại (2038, 5600), 34:1960 (390×3707) tại (3526, 5600).
+
+### Dải 04 — MOCKUP — 5 màn Sinh viên + 404 + bảng trạng thái (SV1-04…09) — ảnh web thật — nhãn 257:953 (y=9499)
 | Hàng | Nội dung (desktop 1440 · mobile viewport 390 · mobile full 390) |
 |---|---|
-| y=3400 | dashboard 119:12 · 119:13 · 145:4 (390×1769); attack-sim 119:14 · 119:15 · 145:5 (390×2196); awareness 119:16 · 119:17 · 145:6 (390×1525) |
-| y=5756 | crypto 119:18 · 119:19 · 145:7 (390×1658); defense 119:20 · 119:21 · 145:8 (390×2222); 404 119:22 · 119:23 |
-| y=8138 | bảng biến thể trạng thái tải/rỗng/lỗi: 145:9 (1440×1291), 145:10 (390×2578) |
+| y=9587 | dashboard 119:12 · 119:13 · 145:4 (390×1769); attack-sim 119:14 · 119:15 · 145:5 (390×2196); awareness 119:16 · 119:17 · 145:6 (390×1525) |
+| y=11943 | crypto 119:18 · 119:19 · 145:7 (390×1658); defense 119:20 · 119:21 · 145:8 (390×2222); 404 119:22 · 119:23 |
+| y=14325 | bảng biến thể trạng thái tải/rỗng/lỗi: 145:9 (1440×1291), 145:10 (390×2578) |
 
-### Dải 03 — Mockup Trang chủ SECURELEARN (ảnh web thật) — nhãn 257:955 (y=10908)
-- 190:2 desktop 1440×900 tại (0, 10996); 190:77 mobile 390×844 tại (1488, 10996).
+### Vạch THAM KHẢO — text 292:6 (y=17003): "——— THAM KHẢO — BẢN CŨ, KHÔNG SỬA ———"
 
-### Dải 04 — Mockup Trang Khách: attack-preview & topic-feedback (ảnh web thật) — nhãn 257:956 (y=12088)
-- Cột x=0 (attack-preview): viewport 34:1584 (1440×900) tại (0, 12176), 34:1654 (390×844) tại (1488, 12176); full 34:1296 (1440×1828) tại (0, 13196), 34:1436 (390×2628) tại (1488, 13196).
-- Cột x=2038 (topic-feedback): viewport 34:1844 tại (2038, 12176), 34:2096 tại (3526, 12176); full 34:1728 (1440×2761) tại (2038, 13196), 34:1960 (390×3707) tại (3526, 13196).
-
-### Dải 05 — Mockup cũ (frame vector, tham khảo) — nhãn 257:957 (y=17095)
+### Dải 05 — THAM KHẢO — Mockup cũ (vector) — nhãn 257:957 (y=17095)
 - Cột x=0 (index cũ): viewport 34:1145 (1440×900) tại (0, 17183), 34:1220 (390×844) tại (1488, 17183); full 34:540 (1440×3746) tại (0, 18203), 34:716 (390×4972) tại (1488, 18203).
 - Cột x=2038 (student-attack-sim cũ): viewport 34:105 tại (2038, 17183), 34:445 tại (3526, 17183); mobile full 34:255 (390×1700) tại (2038, 18203).
 
-### Dải 06 — Bản vector cũ (bản sao trước khi thay ảnh; tham chiếu, không sửa) — nhãn 257:958 (y=23367)
+### Dải 06 — THAM KHẢO — Bản vector cũ (bản sao trước khi thay ảnh) — nhãn 257:958 (y=23367)
 - Hàng y=23455 (viewport, 3 cặp): 254:2/254:81 (Trang chủ) tại x=0; 254:231/254:607 (attack-preview) tại x=2038; 254:301/254:681 (topic-feedback) tại x=4076.
 - Hàng y=24475 (full, 2 cặp): 254:161 (1440×2056)/254:533 (390×2915) tại x=0; 254:417 (1440×2966)/254:817 (390×4142) tại x=2038.
 
-## 4. Page SV2 — "SV2: Giảng viên" (134:2) — 20 frame + 2 nhãn — 5954×4300
+## 4. Page SV2 — "SV2: Giảng viên" (134:2) — 20 frame + 2 nhãn + bìa — 5954×4600
 
-### Dải 01 — Wireframe Giảng viên — SV2 (5 màn) — nhãn 261:963 (y=12)
+### Dải 01 — WIREFRAME — Giảng viên — SV2 (5 màn) — nhãn 261:963 (y=12)
 | Hàng | Nội dung (desktop 1440 · mobile 390) |
 |---|---|
 | y=100 | teacher-dashboard 109:2/109:3; teacher-attack-scenario-build 109:4/109:5; teacher-exercise-build 109:6/109:7 |
 | y=1160 | teacher-grading 109:8/109:9; teacher-class-analysis 109:10/109:11 |
 
-### Dải 02 — Mockup Giảng viên — SV2 (5 màn, mockup tham khảo) — nhãn 257:954 (y=2252)
+### Dải 02 — MOCKUP — Giảng viên — SV2 (5 màn, mockup tham khảo) — nhãn 257:954 (y=2252)
 | Hàng | Nội dung (desktop 1440 · mobile 390) |
 |---|---|
 | y=2340 | teacher-dashboard 176:2/176:3; teacher-attack-scenario-build 176:4/176:5; teacher-exercise-build 176:6/176:7 |
 | y=3400 | teacher-grading 176:8/176:9; teacher-class-analysis 176:10/176:11 |
 
-## 5. Page SV3 — "SV3: Quản trị, Dùng chung" (0:1) — 48 frame + 3 nhãn — 5954×14919
+## 5. Page SV3 — "SV3: Quản trị, Dùng chung" (0:1) — 48 frame + 3 nhãn + bìa — 5954×15219
 
-### Dải 01 — Wireframe Quản trị & dùng chung — SV3 (10 màn) — nhãn 259:959 (y=12)
+### Dải 01 — WIREFRAME — Quản trị & dùng chung — SV3 (10 màn) — nhãn 259:959 (y=12)
 | Hàng | Nội dung (desktop 1440 · mobile 390) |
 |---|---|
 | y=100 | admin-dashboard 69:4/69:5; admin-user-management 69:6/69:7; admin-scenario-config 69:8/69:9 |
@@ -89,13 +94,13 @@ Cập nhật: 2026-12-31 (chia lại 3 Page theo SV: SV1 / SV2 / SV3 — mỗi P
 | y=2220 | profile 69:16/69:17; settings 69:18/69:19; notifications 69:20/69:21 |
 | y=3280 | 403 69:22/69:23 |
 
-### Dải 02 — Demo quiz — SV3 (4 màn) — nhãn 259:960 (y=4372)
+### Dải 02 — DEMO — Quiz nhận thức — SV3 (4 màn) — nhãn 259:960 (y=4372)
 | Hàng | Nội dung (desktop 1440 · mobile 390) |
 |---|---|
 | y=4460 | question 165:2/165:3 (mobile cao 2371); feedback 165:4/165:5; result 165:6/165:7 |
 | y=6991 | states 165:8/165:9 |
 
-### Dải 03 — Demo Quản trị & dùng chung — SV3 (10 màn) — nhãn 259:961 (y=8710)
+### Dải 03 — DEMO — Quản trị & dùng chung — SV3 (10 màn) — nhãn 259:961 (y=8710)
 | Hàng | Nội dung (desktop 1440 · mobile 390) |
 |---|---|
 | y=8798 | admin-dashboard 165:10/165:11; admin-user-management 165:12/165:13; admin-scenario-config 165:14/165:15 |
@@ -105,8 +110,8 @@ Cập nhật: 2026-12-31 (chia lại 3 Page theo SV: SV1 / SV2 / SV3 — mỗi P
 
 ## 6. Nguồn gốc ảnh từng nhóm frame
 
-- Page SV1, dải 02 (119:12..119:23, 145:4..145:8): 27 ảnh chụp web thật từ https://securelearn-gallery.pages.dev ngày 30/12 (Chrome headless, desktop 1440 / mobile 390; trang Sinh viên đặt sẵn phiên giả lập mssv sv.@example.test để qua guard đăng nhập; trang Khách đọc dữ liệu db.json). 145:9/145:10 (bảng trạng thái) giữ ảnh cũ.
-- Page SV1, dải 03 (190:2, 190:77) và dải 04 (34:1296/1436/1584/1654/1728/1844/1960/2096): ảnh chụp web thật ngày 30/12. Trước đó là frame vector — đã nhân bản sang 254:* rồi xoá lớp con và đặt ảnh (dải 06).
+- Page SV1, dải 04 (119:12..119:23, 145:4..145:8): 27 ảnh chụp web thật từ https://securelearn-gallery.pages.dev ngày 30/12 (Chrome headless, desktop 1440 / mobile 390; trang Sinh viên đặt sẵn phiên giả lập mssv sv.@example.test để qua guard đăng nhập; trang Khách đọc dữ liệu db.json). 145:9/145:10 (bảng trạng thái) giữ ảnh cũ.
+- Page SV1, dải 02 (190:2, 190:77) và dải 03 (34:1296/1436/1584/1654/1728/1844/1960/2096): ảnh chụp web thật ngày 30/12. Trước đó là frame vector — đã nhân bản sang 254:* rồi xoá lớp con và đặt ảnh (dải 06).
 - Page SV2, dải 02 (176:2..176:11): mockup SV2 (Phong) — nhánh feature/sv2-teacher-mockups commit e244a25, PR #9 merge vào dev tại acc423b.
 - Page SV1, dải 05: 7 mockup cũ còn lại (index 34:1145/34:540/34:1220/34:716; student-attack-sim 34:105/34:445/34:255) — frame vector (fill SOLID, 13–75 lớp con), giữ nguyên làm tham khảo.
 - Page SV1 dải 01: wireframe SV1 76:24..76:41 (nhánh feature/sv1-wireframes commit 55fc85f); Page SV2 dải 01: SV2 109:2..109:11 (commit db80fd5); nền xám #F4F4F4.
@@ -121,6 +126,7 @@ Cập nhật: 2026-12-31 (chia lại 3 Page theo SV: SV1 / SV2 / SV3 — mỗi P
 
 ## 8. Mốc lịch sử
 
+- 31/12 (phương án A): thêm bìa 4 dòng cho 3 Page (text y=-300..-134, id 292:2..292:14); xếp lại dải mockup SV1 theo thứ tự bàn (02 Trang chủ → 03 Trang Khách → 04 5 màn SV); đổi nhãn dải theo công thức "số · LOẠI — nội dung"; thêm vạch THAM KHẢO 292:6 tại y=17003. Dời 32 node: dải Trang chủ/Trang Khách −7596; dải mockup SV1 +6187; các dải khác giữ nguyên.
 - 31/12: chia lại 3 Page theo SV (SV1 134:3 · SV2 134:2 · SV3 0:1) — Figma Starter chỉ cho 3 Page nên không tách 6 Page Wireframe/Mockup; dời 124 node giữa 3 Page (không tạo/xoá Page), 0 chồng lấn; đổi số thứ tự 7 nhãn dải cho liên tục (01→06). Toạ độ: mockup SV1 +3300 (dải 02) / +1060 (dải 03–06); wireframe SV2 −3300; mockup SV2 −5356; SV3 giữ nguyên.
 - 30/12: thay 27 frame Page 03 bằng ảnh web thật; nhân bản 10 frame vector cũ sang 254:*; sắp xếp lại 3 Page thành dải có nhãn (Page 03: 6 dải, Page 02: 3 dải, Page 01: 2 dải).
 - 24/12: thêm 2 bản thử màu Trang chủ 190:2/190:77 (nhân từ 34:1145/34:1220, giữ nguyên bản gốc). Thông số nút ghi nhận lúc đó: Inter weight 650, 14px; cao 44px, bo góc 7px; padding ngang 12px desktop / 10px mobile; cách 2 nút 8px/6px; cách mép trên 10px, sát phải khung tối đa 1280px; "Đăng nhập" nền #0A1322 viền #356887 chữ #E9F4F0; "Đăng ký" nền #00D4FF viền #00D4FF chữ #04070F.
@@ -133,7 +139,7 @@ Cập nhật: 2026-12-31 (chia lại 3 Page theo SV: SV1 / SV2 / SV3 — mỗi P
 - Figma Starter giới hạn 3 Page/file → create_page trả lỗi "The Starter plan only comes with 3 pages"; muốn 6 Page phải nâng cấp Professional. 31/12: chọn chia theo SV trên 3 Page.
 - Sau khi sửa code.js phải chạy lại plugin (Figma → Plugins → Development → Cursor MCP Plugin) rồi bấm Connect lại; nếu chưa nạp lại, lệnh mới báo "Unknown command: create_page/rename_page/move_to_page".
 - move_to_page giữ nguyên x/y (toạ độ theo Page) → muốn dồn dải thì gọi move_node sau; set_text_content chỉ đổi characters, tên lớp (name) giữ cũ → gọi rename_node để đồng bộ.
-- create_text: không có parentId thì gắn vào currentPage (Page đang mở trên Figma, không phải Page đang đọc bằng get_node_info) → muốn gắn vào Page khác thì truyền parentId hoặc gọi move_to_page.
+- create_text: không có parentId thì gắn vào currentPage (Page đang mở trên Figma, không phải Page đang đọc bằng get_node_info) → muốn gắn vào Page khác thì truyền parentId (đã dùng cho bìa 292:*) hoặc gọi move_to_page.
 - delete_multiple_nodes: xoá theo khối 5 node, ~50 giây/khối với frame lớn (135 node ~10 phút) → client có thể timeout, phải poll lại số children.
 - Đặt ảnh: set_image_fill (scaleMode FIT) + resize_node + move_node (toạ độ tuyệt đối).
 - Sau mỗi lần sửa: kiểm bằng get_node_info/get children (bbox, số node, chồng lấn) và export_node_as_image (ảnh tổng quan) rồi mở xem.
