@@ -57,7 +57,7 @@ Cập nhật: 2027-01-02 (chuyển 8 frame quiz demo từ Page SV3 sang cột SV
 ### 03 · MOCKUP — Toàn trang cuộn dài, thẳng cột (SV1-02…08) — ảnh web thật — nhãn 257:956 (x=0, y=2372)
 | Hàng | Cột: frame desktop 1440 / mobile 390 |
 |---|---|
-| y=2460 | SV1-02 34:1296 (1440×1788) / 34:1436 (390×2565); SV1-03 34:1728 (1440×2692) / 34:1960 (390×3657); SV1-04 145:4 (390×1698); SV1-05 145:5 (390×2138); SV1-06 145:6 (390×1254); SV1-07 145:7 (390×1682); SV1-08 145:8 (390×2386) |
+| y=2460 | SV1-02 34:1296 (1440×1735) / 34:1436 (390×2519); SV1-03 34:1728 (1440×2537) / 34:1960 (390×3388); SV1-04 145:4 (390×1673); SV1-05 145:5 (390×2088); SV1-06 145:6 (390×1190); SV1-07 145:7 (390×1638); SV1-08 145:8 (390×2181) |
 
 ### 04 · MOCKUP — Bảng trạng thái tải / rỗng / lỗi của 5 màn Sinh viên — nhãn 257:953 (x=0, y=6359)
 | Hàng | Cột: frame desktop 1440 / mobile 390 |
@@ -126,6 +126,7 @@ Cập nhật: 2027-01-02 (chuyển 8 frame quiz demo từ Page SV3 sang cột SV
 
 ## 8. Mốc lịch sử
 
+- 02/01: chụp lại 27 ảnh mockup SV1 (Trang chủ, 2 trang Khách, 5 màn Sinh viên, 404) từ web sau khi chốt font Inter, font mono chỉ dùng cho logo, khung terminal và ô kết quả mã hóa.
 - 02/01: chuyển 8 frame quiz demo (165:2..165:9) và nhãn 259:960 từ Page SV3 sang Page SV1, cột SV1-06; dời phần tham khảo của SV1 xuống 5854px.
 - 01/01 (xếp theo cột): dời 132 frame của 3 Page, 0 chồng lấn, giữ nguyên id và tên frame. Thay ảnh cyan: 28 frame SV3 (nhánh feature/sv3-cyan-mockups @ 17c0a0c), bảng trạng thái 145:9/145:10 (nguồn design/mockups/sv1-state-variants.html), 15 frame màn Sinh viên (119:12..119:21, 145:4..145:8), Trang chủ (190:2, 190:77) và 2 trang Khách (34:1296/1436/1584/1654/1728/1844/1960/2096) chụp lại từ web local; 404 (119:22, 119:23) giữ ảnh 30/12. SV2 176:2..176:11 còn màu cũ, chờ ảnh của Phong.
 - 01/01 (đổi tên frame): đổi tên 132/132 frame (SV1 64, SV2 20, SV3 48) bằng rename_node theo quy ước ở mục 2 — tên cũ kiểu `wireframe-index — 1440 (desktop)`, `mockup-student-dashboard — 390 (mobile)`, `sv3-demo-quiz — question — 1440 (desktop)`, `Thử màu xanh đen–cyan — Trang chủ — Desktop 1440×900 — bản vector cũ`; 0 trùng tên, 0 thay đổi vị trí/kích thước (đối chiếu snapshot trước/sau), 0 tên cũ sót lại.
