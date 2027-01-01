@@ -1,6 +1,6 @@
 # SecureLearn — Sổ tay Figma (file "SecureLearn — Mockups")
 
-Cập nhật: 2027-01-01 (xếp 3 Page theo cột: mỗi cột một màn, wireframe trên – mockup dưới).
+Cập nhật: 2027-01-02 (chuyển 8 frame quiz demo từ Page SV3 sang cột SV1-06 của Page SV1).
 
 - File: SecureLearn — Mockups
   https://www.figma.com/design/q9FGEvNuyPhlRQ1llDwJpi/SecureLearn-%E2%80%94-Mockups?node-id=0-1&t=vo9I0DP2aJHe2PnH-1
@@ -12,16 +12,16 @@ Cập nhật: 2027-01-01 (xếp 3 Page theo cột: mỗi cột một màn, wiref
 
 | Page | Page ID | Frame | Text (nhãn + bìa) | Tổng node | Khung | Chồng lấn |
 |---|---|---|---|---|---|---|
-| SV1: Khách, Sinh viên, Dùng chung | 134:3 | 64 | 11 | 75 | 18182×21039 | 0 |
+| SV1: Khách, Sinh viên, Dùng chung | 134:3 | 72 | 12 | 84 | 18182×26893 | 0 |
 | SV2: Giảng viên | 134:2 | 20 | 6 | 26 | 10030×2480 | 0 |
-| SV3: Quản trị, Dùng chung | 0:1 | 48 | 7 | 55 | 20220×6365 | 0 |
+| SV3: Quản trị, Dùng chung | 0:1 | 40 | 6 | 46 | 20220×3714 | 0 |
 | Tổng | | 132 | 24 | 156 | | 0 |
 
 - Thứ tự Page: SV1 → SV2 → SV3 (kiểm bằng quét tên Page qua get_local_components).
 - Text mỗi Page = nhãn dải + bìa (4 dòng: 292:2..292:5 SV1; 292:7..292:10 SV2; 292:11..292:14 SV3) + vạch THAM KHẢO 292:6 (chỉ SV1).
-- Page SV1 (134:3): 64 frame = 18 wireframe SV1 + 46 mockup SV1 (trong đó 10 bản sao vector cũ 254:*); 6 nhãn dải; bìa 4 dòng; vạch 1.
+- Page SV1 (134:3): 72 frame = 18 wireframe + 46 mockup (trong đó 10 bản sao vector cũ 254:*) + 8 demo quiz; 7 nhãn; bìa 4 dòng; vạch 1.
 - Page SV2 (134:2): 20 frame = 10 wireframe SV2 + 10 mockup SV2; 2 nhãn dải; bìa 4 dòng.
-- Page SV3 (0:1): 48 frame = 20 wireframe SV3 + 28 demo SV3 (8 quiz + 20 admin/dùng chung); 3 nhãn dải; bìa 4 dòng.
+- Page SV3 (0:1): 40 frame = 20 wireframe + 20 demo admin/dùng chung; 2 nhãn; bìa 4 dòng.
 - 115/132 frame là frame ảnh (fill IMAGE, 0 lớp con). 17 frame là frame vector (fill SOLID, có lớp con): 7 mockup cũ 34:* (34:105, 34:255, 34:445, 34:540, 34:716, 34:1145, 34:1220) và 10 bản sao vector cũ 254:* (chỉ tham chiếu).
 - Không trùng node id giữa 3 Page. Sau khi chia: 0 chồng lấn (kiểm pairwise bbox cả 156 node).
 
@@ -30,7 +30,7 @@ Cập nhật: 2027-01-01 (xếp 3 Page theo cột: mỗi cột một màn, wiref
 - **Bố cục theo cột (Tuấn chốt 01/01/2027):** mỗi cột là một màn theo mã (SVx-01, 02, …), từ trái sang phải; hàng trên là Wireframe, hàng dưới là Mockup/Demo của đúng màn đó.
 - Bước cột 2038: desktop 1440 tại x = (số màn − 1) × 2038, mobile 390 tại x + 1488. Ảnh toàn trang nằm ở hàng riêng, thẳng cột.
 - Hàng cách tối thiểu 280px; khung nhìn – toàn trang của bản cũ cách 120px. Nhãn hàng Inter 28/700 tại x=0, y = đầu hàng − 88. Bìa 4 dòng ở y âm (−300…−134).
-- Ngoại lệ không theo cột màn: bảng trạng thái SV1 (145:9, 145:10) và quiz demo SV3 (4 cột = câu hỏi, phản hồi, kết quả, trạng thái).
+- Ngoại lệ không theo cột màn: bảng trạng thái SV1 (145:9, 145:10). Quiz demo (165:2..165:9, Linh thiết kế) nằm ở Page SV1, xếp dọc trong cột SV1-06: câu hỏi → phản hồi → kết quả → trạng thái.
 - Nhãn theo công thức `số · LOẠI — nội dung`. Vạch THAM KHẢO 292:6 nằm ngay trên phần bản cũ của SV1.
 - Không xoá frame cũ, không sửa wireframe; frame mới thêm theo cụm riêng.
 - **Tên frame (chốt 01/01/2027)** theo công thức `<mã màn> <tên màn> — <loại> <thiết bị> <bề rộng> (<phạm vi>)`, tên màn lấy đúng cột "Giao diện" mục 8 của đề và mã màn lấy theo `docs/screen-list.md`:
@@ -42,68 +42,71 @@ Cập nhật: 2027-01-01 (xếp 3 Page theo cột: mỗi cột một màn, wiref
   - Frame không ứng với màn nào: quiz demo SV3 → `SV1-06 Security Awareness — Demo quiz (câu hỏi|phản hồi|kết quả|trạng thái) desktop 1440|mobile 390` (8 frame 165:2..9); bảng trạng thái SV1 → `SV1 · Trạng thái tải / rỗng / lỗi — 5 màn Sinh viên (desktop 1440|mobile 390)` (145:9, 145:10).
   - Tên frame chỉ đổi `name` (rename_node), không đổi vị trí/kích thước/id; nhãn dải (text) giữ nguyên.
 
-## 3. Page "SV1: Khách, Sinh viên, Dùng chung" (134:3) — 64 frame — 18182×21039
+## 3. Page "SV1: Khách, Sinh viên, Dùng chung" (134:3) — 72 frame — 18182×26893
 
-### 01 · WIREFRAME — Khách, Sinh viên, Dùng chung — SV1 (9 màn) — nhãn 261:962 (y=12)
+### 01 · WIREFRAME — Khách, Sinh viên, Dùng chung — SV1 (9 màn) — nhãn 261:962 (x=0, y=12)
 | Hàng | Cột: frame desktop 1440 / mobile 390 |
 |---|---|
 | y=100 | SV1-01 76:24 / 76:25; SV1-02 76:26 / 76:27; SV1-03 76:28 / 76:29; SV1-04 76:30 / 76:31; SV1-05 76:32 / 76:33; SV1-06 76:34 / 76:35; SV1-07 76:36 / 76:37; SV1-08 76:38 / 76:39; SV1-09 76:40 / 76:41 |
 
-### 02 · MOCKUP — Khung nhìn, thẳng cột với wireframe (SV1-01…09) — ảnh web thật — nhãn 257:955 (y=1192)
+### 02 · MOCKUP — Khung nhìn, thẳng cột với wireframe (SV1-01…09) — ảnh web thật — nhãn 257:955 (x=0, y=1192)
 | Hàng | Cột: frame desktop 1440 / mobile 390 |
 |---|---|
 | y=1280 | SV1-01 190:2 / 190:77; SV1-02 34:1584 / 34:1654; SV1-03 34:1844 / 34:2096; SV1-04 119:12 / 119:13; SV1-05 119:14 / 119:15; SV1-06 119:16 / 119:17; SV1-07 119:18 / 119:19; SV1-08 119:20 / 119:21; SV1-09 119:22 / 119:23 |
 
-### 03 · MOCKUP — Toàn trang cuộn dài, thẳng cột (SV1-02…08) — ảnh web thật — nhãn 257:956 (y=2372)
+### 03 · MOCKUP — Toàn trang cuộn dài, thẳng cột (SV1-02…08) — ảnh web thật — nhãn 257:956 (x=0, y=2372)
 | Hàng | Cột: frame desktop 1440 / mobile 390 |
 |---|---|
 | y=2460 | SV1-02 34:1296 (1440×1788) / 34:1436 (390×2565); SV1-03 34:1728 (1440×2692) / 34:1960 (390×3657); SV1-04 145:4 (390×1698); SV1-05 145:5 (390×2138); SV1-06 145:6 (390×1254); SV1-07 145:7 (390×1682); SV1-08 145:8 (390×2386) |
 
-### 04 · MOCKUP — Bảng trạng thái tải / rỗng / lỗi của 5 màn Sinh viên — nhãn 257:953 (y=6359)
+### 04 · MOCKUP — Bảng trạng thái tải / rỗng / lỗi của 5 màn Sinh viên — nhãn 257:953 (x=0, y=6359)
 | Hàng | Cột: frame desktop 1440 / mobile 390 |
 |---|---|
 | y=6447 | cột 1 145:9 (1440×1291) / 145:10 (390×2578) |
 
-### 05 · THAM KHẢO — Mockup cũ (vector) — nhãn 257:957 (y=9217)
+### 05 · DEMO — Quiz nhận thức, cột SV1-06 (Linh thiết kế, Tuấn code) — nhãn 259:960 (x=10190, y=6359)
 | Hàng | Cột: frame desktop 1440 / mobile 390 |
 |---|---|
-| y=9305 | SV1-01 34:1145 / 34:1220; SV1-05 34:105 / 34:445 |
-| y=10325 | SV1-01 34:540 (1440×3746) / 34:716 (390×4972); SV1-05 34:255 (390×1700) |
+| y=6447 | SV1-06 (câu hỏi) 165:2 (1440×913) / 165:3 (390×2371) |
+| y=8938 | SV1-06 (phản hồi) 165:4 / 165:5 (390×2101) |
+| y=11159 | SV1-06 (kết quả) 165:6 / 165:7 (390×2073) |
+| y=13352 | SV1-06 (trạng thái) 165:8 / 165:9 (390×1527) |
 
-### 06 · THAM KHẢO — Bản vector cũ (bản sao trước khi thay ảnh) — nhãn 257:958 (y=15489)
+### 06 · THAM KHẢO — Mockup cũ (vector) — nhãn 257:957 (x=0, y=15071)
 | Hàng | Cột: frame desktop 1440 / mobile 390 |
 |---|---|
-| y=15577 | SV1-01 254:2 / 254:81; SV1-02 254:231 / 254:607; SV1-03 254:301 / 254:681 |
-| y=16597 | SV1-02 254:161 (1440×2056) / 254:533 (390×2915); SV1-03 254:417 (1440×2966) / 254:817 (390×4142) |
+| y=15159 | SV1-01 34:1145 / 34:1220; SV1-05 34:105 / 34:445 |
+| y=16179 | SV1-01 34:540 (1440×3746) / 34:716 (390×4972); SV1-05 34:255 (390×1700) |
+
+### 07 · THAM KHẢO — Bản vector cũ (bản sao trước khi thay ảnh) — nhãn 257:958 (x=0, y=21343)
+| Hàng | Cột: frame desktop 1440 / mobile 390 |
+|---|---|
+| y=21431 | SV1-01 254:2 / 254:81; SV1-02 254:231 / 254:607; SV1-03 254:301 / 254:681 |
+| y=22451 | SV1-02 254:161 (1440×2056) / 254:533 (390×2915); SV1-03 254:417 (1440×2966) / 254:817 (390×4142) |
 
 ## 4. Page "SV2: Giảng viên" (134:2) — 20 frame — 10030×2480
 
-### 01 · WIREFRAME — Giảng viên — SV2 (5 màn) — nhãn 261:963 (y=12)
+### 01 · WIREFRAME — Giảng viên — SV2 (5 màn) — nhãn 261:963 (x=0, y=12)
 | Hàng | Cột: frame desktop 1440 / mobile 390 |
 |---|---|
 | y=100 | SV2-01 109:2 / 109:3; SV2-02 109:4 / 109:5; SV2-03 109:6 / 109:7; SV2-04 109:8 / 109:9; SV2-05 109:10 / 109:11 |
 
-### 02 · MOCKUP — Giảng viên, thẳng cột với wireframe — SV2 (5 màn, mockup tham khảo) — nhãn 257:954 (y=1192)
+### 02 · MOCKUP — Giảng viên, thẳng cột với wireframe — SV2 (5 màn, mockup tham khảo) — nhãn 257:954 (x=0, y=1192)
 | Hàng | Cột: frame desktop 1440 / mobile 390 |
 |---|---|
 | y=1280 | SV2-01 176:2 / 176:3; SV2-02 176:4 / 176:5; SV2-03 176:6 / 176:7; SV2-04 176:8 / 176:9; SV2-05 176:10 / 176:11 |
 
-## 5. Page "SV3: Quản trị, Dùng chung" (0:1) — 48 frame — 20220×6365
+## 5. Page "SV3: Quản trị, Dùng chung" (0:1) — 40 frame — 20220×3714
 
-### 01 · WIREFRAME — Quản trị & dùng chung — SV3 (10 màn) — nhãn 259:959 (y=12)
+### 01 · WIREFRAME — Quản trị & dùng chung — SV3 (10 màn) — nhãn 259:959 (x=0, y=12)
 | Hàng | Cột: frame desktop 1440 / mobile 390 |
 |---|---|
 | y=100 | SV3-01 69:4 / 69:5; SV3-02 69:6 / 69:7; SV3-03 69:8 / 69:9; SV3-04 69:10 / 69:11; SV3-05 69:12 / 69:13; SV3-06 69:14 / 69:15; SV3-07 69:16 / 69:17; SV3-08 69:18 / 69:19; SV3-09 69:20 / 69:21; SV3-10 69:22 / 69:23 |
 
-### 02 · DEMO — Quản trị & dùng chung, thẳng cột với wireframe — SV3 (10 màn) — nhãn 259:961 (y=1192)
+### 02 · DEMO — Quản trị & dùng chung, thẳng cột với wireframe — SV3 (10 màn) — nhãn 259:961 (x=0, y=1192)
 | Hàng | Cột: frame desktop 1440 / mobile 390 |
 |---|---|
 | y=1280 | SV3-01 165:10 (1440×930) / 165:11 (390×1906); SV3-02 165:12 / 165:13 (390×1612); SV3-03 165:14 (1440×1049) / 165:15 (390×2134); SV3-04 165:16 / 165:17; SV3-05 165:18 (1440×1100) / 165:19 (390×1170); SV3-06 165:20 / 165:21; SV3-07 165:22 / 165:23 (390×1310); SV3-08 165:24 / 165:25 (390×1201); SV3-09 165:26 (1440×926) / 165:27 (390×1437); SV3-10 165:28 / 165:29 |
-
-### 03 · DEMO — Quiz nhận thức — SV3 (câu hỏi → phản hồi → kết quả → trạng thái) — nhãn 259:960 (y=3606)
-| Hàng | Cột: frame desktop 1440 / mobile 390 |
-|---|---|
-| y=3694 | SV1-06 165:2 (1440×913) / 165:3 (390×2371); SV1-06 165:4 / 165:5 (390×2101); SV1-06 165:6 / 165:7 (390×2073); SV1-06 165:8 / 165:9 (390×1527) |
 
 ## 6. Nguồn gốc ảnh từng nhóm frame
 
@@ -123,6 +126,7 @@ Cập nhật: 2027-01-01 (xếp 3 Page theo cột: mỗi cột một màn, wiref
 
 ## 8. Mốc lịch sử
 
+- 02/01: chuyển 8 frame quiz demo (165:2..165:9) và nhãn 259:960 từ Page SV3 sang Page SV1, cột SV1-06; dời phần tham khảo của SV1 xuống 5854px.
 - 01/01 (xếp theo cột): dời 132 frame của 3 Page, 0 chồng lấn, giữ nguyên id và tên frame. Thay ảnh cyan: 28 frame SV3 (nhánh feature/sv3-cyan-mockups @ 17c0a0c), bảng trạng thái 145:9/145:10 (nguồn design/mockups/sv1-state-variants.html), 15 frame màn Sinh viên (119:12..119:21, 145:4..145:8), Trang chủ (190:2, 190:77) và 2 trang Khách (34:1296/1436/1584/1654/1728/1844/1960/2096) chụp lại từ web local; 404 (119:22, 119:23) giữ ảnh 30/12. SV2 176:2..176:11 còn màu cũ, chờ ảnh của Phong.
 - 01/01 (đổi tên frame): đổi tên 132/132 frame (SV1 64, SV2 20, SV3 48) bằng rename_node theo quy ước ở mục 2 — tên cũ kiểu `wireframe-index — 1440 (desktop)`, `mockup-student-dashboard — 390 (mobile)`, `sv3-demo-quiz — question — 1440 (desktop)`, `Thử màu xanh đen–cyan — Trang chủ — Desktop 1440×900 — bản vector cũ`; 0 trùng tên, 0 thay đổi vị trí/kích thước (đối chiếu snapshot trước/sau), 0 tên cũ sót lại.
 - 31/12 (phương án A): thêm bìa 4 dòng cho 3 Page (text y=-300..-134, id 292:2..292:14); xếp lại dải mockup SV1 theo thứ tự bàn (02 Trang chủ → 03 Trang Khách → 04 5 màn SV); đổi nhãn dải theo công thức "số · LOẠI — nội dung"; thêm vạch THAM KHẢO 292:6 tại y=17003. Dời 32 node: dải Trang chủ/Trang Khách −7596; dải mockup SV1 +6187; các dải khác giữ nguyên.
