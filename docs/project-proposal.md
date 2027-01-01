@@ -212,7 +212,7 @@ Ghi chú: `pages/teacher/` (SV2) và `pages/admin/` (SV3) chưa có trong repo. 
 
 ## 17. Khai báo công cụ hỗ trợ (AI Usage Disclosure)
 
-Theo mục 21 của đề, khai báo ở `docs/ai-usage-report.md`: công cụ (Claude / ChatGPT / Gemini / Copilot …), prompt chính, phần AI sinh, phần tự sửa, cách kiểm chứng, điều học được. Không nộp phần AI chưa hiểu. **Tệp `docs/ai-usage-report.md` chưa viết** — thuộc thẻ CẦN LÀM của nhóm.
+Theo mục 21 của đề, khai báo ở `docs/ai-usage-report.md`: công cụ (Claude / ChatGPT / Gemini / Copilot …), prompt chính, phần AI sinh, phần tự sửa, cách kiểm chứng, điều học được. Không nộp phần AI chưa hiểu. Đã viết `docs/ai-usage-report.md` ngày 02/01/2027 — phần SV1 (Tuấn) xong; phần SV2 (Phong) và SV3 (Linh) để trống cho hai bạn tự khai (mục 6 của tệp đó).
 
 ## 18. Phạm vi MVP
 
@@ -239,6 +239,6 @@ Theo mục 21 của đề, khai báo ở `docs/ai-usage-report.md`: công cụ (
 | Mock API `db.json` + `routes.json` + `js/api.js` | Có |
 | Deploy bản xem trước | https://securelearn-gallery.pages.dev (nhánh `feature/sv1-shared-css`, PR #12 → `dev`) |
 | KIỂM TRA LỚN 2 | **Chưa đạt** — còn thiếu màn của SV2/SV3; lỗi SV1 đã sửa ngày 02/01 |
-| `docs/ai-usage-report.md` | Chưa viết |
+| `docs/ai-usage-report.md` | Đã viết phần SV1; chờ Phong, Linh tự khai phần của họ |
 | Video OBS | Chưa quay |
 | `docs/project-proposal.md` | Tệp này |
