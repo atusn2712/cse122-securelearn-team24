@@ -8,7 +8,8 @@
   --site-muted: rgba(0, 212, 255, 0.72);
   --site-border: rgba(0, 212, 255, 0.32);
   --site-border-subtle: rgba(0, 212, 255, 0.2);
-  --site-font: 'Consolas', 'Courier New', monospace;
+  --site-font: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --site-mono: 'Consolas', 'Courier New', monospace;
   --site-radius: 0px;
   --site-space: 1;
   --site-type: 1;
@@ -113,6 +114,11 @@ body {
   font-size: 0.75rem;
   letter-spacing: 1.5px;
   color: var(--site-muted);
+}
+
+/* Phần mang dáng terminal giữ font mono */
+.brand-title, .brand-sub, .card-title, .card-tag, .input-prefix, .term-status, .mid-footer {
+  font-family: var(--site-mono);
 }
 
 /* Form fields */
@@ -395,7 +401,8 @@ body {
   .brand-area {
     grid-column: 1;
     grid-row: 1;
-    padding: 32px 20px 20px;
+    /* chừa chỗ cho nút .back-home cố định ở góc trên */
+    padding: 64px 20px 20px;
   }
 
   .col-login {
@@ -434,6 +441,17 @@ body {
   text-decoration: none;
   border: 1px solid var(--site-border);
   background: rgba(4, 7, 15, 0.72);
+}
+
+/* Màn hẹp: nút cuộn theo trang, không ghim đè lên khung đăng nhập */
+@media (max-width: 960px) {
+  body {
+    position: relative;
+  }
+
+  .back-home {
+    position: absolute;
+  }
 }
 
 .back-home:hover {

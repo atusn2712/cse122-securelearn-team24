@@ -19,6 +19,7 @@
   --accent-danger: #ff3b5c;
   --accent-warning: #ffb020;
   --accent-info: #83aeff;
+  --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Consolas', 'Courier New', monospace;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -47,7 +48,15 @@ body {
     var(--bg-base);
   color: var(--text-primary);
   min-block-size: 100vh;
-  font: var(--text-base)/1.5 var(--font-mono);
+  font: var(--text-base)/1.5 var(--font-sans);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+.brand, .nav-brand {
+  font-family: var(--font-mono);
 }
 
 ::selection {
@@ -354,34 +363,6 @@ textarea.sl-input, .sl-textarea {
 }
 
 /* === Ánh xạ class cũ sang token cyan === */
-.site-header {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-6);
-  padding: var(--space-2) var(--space-4);
-  border-bottom: 1px solid var(--border-subtle);
-  background: var(--bg-elevated);
-  color: var(--text-primary);
-}
-
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-6);
-}
-
-.site-nav a, .nav-link {
-  color: var(--text-primary);
-  text-decoration: none;
-  font-size: var(--text-base);
-  line-height: 1.5;
-}
-
-.site-nav a:hover, .nav-link:hover {
-  color: var(--accent-primary);
-}
-
 .auth-btn, .btn-primary, .btn-outline, .btn-ghost, .btn {
   display: inline-flex;
   align-items: center;
@@ -482,20 +463,6 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   font-size: var(--text-sm);
 }
 
-.error-title, .error-desc {
-  font-size: var(--text-lg);
-  color: var(--accent-danger);
-}
-
-.hero, .hero-inner {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-6);
-  border-radius: var(--radius-md);
-  background: var(--bg-elevated);
-}
-
 .btn-group {
   display: flex;
   flex-wrap: wrap;
@@ -535,19 +502,21 @@ tr:hover {
   min-block-size: 200px;
 }
 
-.error-code {
-  font-size: 3rem;
-  font-weight: 700;
-  color: var(--accent-danger);
+/* Logo + tài khoản + menu không đủ chỗ trên một hàng: đẩy menu xuống hàng riêng */
+@media (max-width: 78rem) {
+  .site-nav {
+    flex-wrap: wrap;
+  }
+
+  .nav-menu {
+    order: 1;
+    flex-basis: 100%;
+    gap: var(--space-2) var(--space-4);
+  }
 }
 
 /* === Mobile responsive === */
 @media (max-width: 40rem) {
-  .site-header {
-    gap: var(--space-2);
-    padding-inline: var(--space-2);
-  }
-  
   .card, .panel, .state-panel {
     padding: var(--space-4);
   }
