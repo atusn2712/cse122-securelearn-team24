@@ -218,12 +218,24 @@
     location.href = target + location.search;
   }
 
-  if (togglePwdBtn) togglePwdBtn.addEventListener('click', () => {
+  if (togglePwdBtn && passwordInput) togglePwdBtn.addEventListener('click', () => {
     const isHidden = passwordInput.type === 'password';
     passwordInput.type = isHidden ? 'text' : 'password';
     togglePwdBtn.textContent = isHidden ? 'ẨN' : 'HIỆN';
     passwordInput.focus();
   });
+
+  if (btnGuest) {
+    btnGuest.addEventListener('click', () => {
+      setStatus('đang khởi tạo phiên truy cập [ KHÁCH ]...', 'is-success');
+      setTimeout(() => { location.href = '../explore.html'; }, 400);
+    });
+  }
+
+  // Khi login.js / register.js phụ trách xác thực qua js/api.js, bỏ qua submit giả lập cũ
+  if (!authForm || authForm.dataset.authMode) {
+    return;
+  }
 
   authForm.addEventListener('submit', (e) => {
     e.preventDefault();
