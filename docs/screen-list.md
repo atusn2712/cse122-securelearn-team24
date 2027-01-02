@@ -62,8 +62,30 @@ Mục tiêu: Quản lý & cấu hình; các màn dùng chung còn lại.
 - Phân công theo **mục 15**. Bảng 9 dòng "khởi tạo" ở mục 8 ghi khác ở 3 dòng: `student-crypto-auth`, `student-dashboard` → SV2; `teacher-dashboard` → SV3. Nhóm giữ mục 15; lý do ghi ở `docs/team-assignment.md`.
 - Trang dùng chung: đề chỉ nói SV1 có "một phần", không nêu tên trang. Nhóm chốt Tuấn giữ `404.html` (và index vốn là màn Khách, được mục 8 xếp vào danh sách dùng chung); Linh nhận 7 trang còn lại.
 - Trạng thái bắt buộc theo mục 8 (đang tải, rỗng, thành công, lỗi, vô hiệu hóa, đang chờ, bị từ chối, hoàn thành, đã hủy/lưu trữ) sẽ bổ sung khi code từng màn.
+- Tên frame Figma (chốt 01/01/2027) theo công thức `<mã màn> <tên màn> — <loại> <thiết bị> <bề rộng> (<phạm vi>)`, ví dụ `SV1-04 Bảng điều khiển — Mockup mobile 390 (toàn trang)`; tên màn lấy đúng cột "Giao diện" mục 8 của đề, mã màn = cột Video bảng dưới. Chi tiết quy ước: `design/figma-link.txt` mục 2.
 - Mockup bắt buộc trước khi code (mục 19): Attack Simulation (Tuấn) và Security Awareness quiz (Linh thiết kế, Tuấn code).
 - `db.json`/`js/api.js` thuộc Phong theo mục 15 ("JavaScript/dữ liệu/mock API"); Tuấn không dựng bản tạm.
+
+## Trạng thái web demo SV1 (30/12/2026 — đang ở LÀM CHUNG 2)
+
+Web thật bằng HTML/CSS dựng từ mockup để nhóm xem và sửa giao diện; **chưa phải thiết kế cuối đã duyệt** và không mở LÀM CHUNG 3.
+Bản xem trước: https://securelearn-gallery.pages.dev — nhánh `feature/sv1-shared-css`, PR #12 vào `dev`.
+
+| Màn | Tệp có trong web demo | Ghi chú |
+|---|---|---|
+| SV1-01 | `index.html` | Từ frame 190:2 (hero + 6 phần), nút `[ KHÁM PHÁ ]` → `pages/explore.html` |
+| — | `pages/explore.html` | Trang giới thiệu sơ bộ (không thuộc 24 màn screen-list; tách theo lộ trình Tuấn chốt) |
+| — | `pages/shared/login.html`, `register.html` (+ `app.js`, `styles.css`, `mask-data.js`, `auth.js`) | Dựng từ demo nhóm (`secure-learn-login.zip`); thuộc trang dùng chung của Linh (mục 15), bản ở đây là bản thử |
+| SV1-02 | `pages/visitor/visitor-attack-preview.html` | Đọc `/api/attackScenarios`; bản tĩnh fallback sang `db.json` |
+| SV1-03 | `pages/visitor/visitor-topic-feedback.html` | Đọc `/api/topicSuggestions`; bản tĩnh fallback sang `db.json`; gửi đề xuất vẫn cần đăng nhập |
+| SV1-04 | `pages/student/student-dashboard.html` | Cần đăng nhập (phiên `sl_session`); dữ liệu mẫu trong trang |
+| SV1-05 | `pages/student/student-attack-sim.html` | Cần đăng nhập; 3 cột kịch bản/canvas/trạng thái |
+| SV1-06 | `pages/student/student-security-awareness.html` | Cần đăng nhập; câu hỏi mẫu |
+| SV1-07 | `pages/student/student-crypto-auth.html` | Cần đăng nhập; Caesar + độ mạnh mật khẩu + 2FA |
+| SV1-08 | `pages/student/student-defense-guide.html` | Cần đăng nhập; checklist + quy trình 5 bước |
+| SV1-09 | `pages/shared/404.html` | Trang tĩnh |
+
+Ghi chú kỹ thuật: nền `#04070f`, cyan `#00d4ff`, panel `#0a1322`, viền `#356887`; `pages/shared/auth.js` giữ phiên giả lập trong `localStorage` (chặn 5 màn Sinh viên khi chưa đăng nhập, trang Khách công khai); `css/style.css` + `css/responsive.css` (CSS nền sơ bộ) đã tách sang nhánh `feature/sv1-css-base` cho thẻ #15 — chưa nối vào trang nào trong demo.
 
 ## Đã chốt
 

@@ -1,0 +1,39 @@
+.sl-container {
+  --container-gutter: clamp(var(--space-3), 3vw, var(--space-6));
+  inline-size: min(100% - 2 * var(--container-gutter), var(--container-max, 84rem));
+  min-inline-size: 0;
+  margin-inline: auto;
+}
+
+.sl-container--narrow {
+  --container-max: 35rem;
+}
+
+@media (max-width: 40rem) {
+  .sl-header {
+    gap: var(--space-2);
+    padding-inline: var(--space-2);
+  }
+
+  .sl-header > .sl-nav, .sl-header > .sl-nav-disclosure {
+    flex-basis: 100%;
+    min-inline-size: 0;
+  }
+
+  .sl-nav-disclosure[open] > .sl-nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sl-header :is(.sl-nav-link, .sl-account-menu a, summary), .sl-btn, .sl-tab {
+    min-block-size: 2.75rem;
+  }
+
+  .sl-header :is(.sl-account-menu a, summary) {
+    align-content: center;
+  }
+
+  .sl-panel, .sl-state {
+    padding: var(--space-4);
+  }
+}

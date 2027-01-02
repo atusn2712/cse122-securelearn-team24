@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecureLearn — Học an toàn thông tin bằng cách thực hành</title>
+<meta name="description" content="SecureLearn giới thiệu khóa An toàn thông tin: mô phỏng tấn công, nhận thức bảo mật và mã hóa — xác thực trên môi trường mô phỏng an toàn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* === TOKENS === */
+:root{
+  color-scheme:dark;
+  --bg:#04070f;
+  --panel:#0a1322;
+  --accent:#00d4ff;
+  --text:#e9f4f0;
+  --muted:#93a8b8;
+  --line:#356887;
+  --border-section:#234d6c;
+  --font:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Consolas','Courier New',monospace;
+}
+
+/* === RESET === */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--font);overflow-x:hidden}
+::selection{background:var(--accent);color:var(--bg)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+
+/* === BACKGROUND LAYERS (web thật) === */
+.bg-aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-aurora i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.10;animation:drift 26s ease-in-out infinite alternate}
+.bg-aurora i:nth-child(1){width:56vw;height:56vw;left:-14vw;top:-18vw;background:#0077ff}
+.bg-aurora i:nth-child(2){width:44vw;height:44vw;right:-12vw;top:8vh;background:#0077ff;animation-delay:-8s}
+.bg-aurora i:nth-child(3){width:38vw;height:38vw;left:28vw;bottom:-20vw;background:#8b5cff;animation-delay:-16s;opacity:.08}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(30px,20px) scale(1.08)}}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(0,212,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.04) 1px,transparent 1px);
+  background-size:56px 56px}
+.bg-rain{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* === AUTH BUTTONS (top right) === */
+.site-header{position:absolute;inset:0 0 auto;z-index:3}
+.site-nav{max-inline-size:1280px;margin-inline:auto;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:10px clamp(12px,3vw,32px)}
+.auth-btn{min-block-size:44px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-radius:7px;font-size:.875rem;font-weight:650;white-space:nowrap;background:var(--panel);color:var(--text);text-decoration:none}
+.auth-btn:hover{background:#10263b;text-decoration:none}
+.auth-btn--primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.auth-btn--primary:hover{background:#89eaff;color:var(--bg)}
+.auth-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* === HERO === */
+.hero{position:relative;isolation:isolate;min-block-size:100svh;display:grid;place-items:center;text-align:center;padding:84px 16px 64px}
+.hero-inner{max-inline-size:100%}
+.hero h1{margin:0;color:var(--accent);font-size:clamp(2.5rem,10vw,6rem);font-weight:700;line-height:1.2;letter-spacing:-.02em}
+.hero .greeting{color:var(--muted);font-size:clamp(.9375rem,2vw,1.0625rem);margin:clamp(14px,3vh,28px) 0 24px;min-height:1.5em}
+.btn-outline{display:inline-flex;align-items:center;justify-content:center;min-block-size:52px;min-inline-size:clamp(176px,15vw,216px);padding:10px 18px;border:1px solid var(--accent);background:var(--panel);color:var(--accent);font-size:1rem;font-weight:400;text-decoration:none}
+.btn-outline:hover{background:#10263b;text-decoration:none}
+.btn-outline:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.motion-toggle{position:absolute;inset:auto 16px 16px auto;padding:8px 12px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--text);font-size:.75rem}
+.motion-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* === CONTENT SECTIONS === */
+.wrap{max-inline-size:960px;margin-inline:auto;position:relative;z-index:1}
+section.content{padding:clamp(48px,6vw,80px) clamp(16px,3vw,24px);border-top:1px solid var(--border-section)}
+section.content:first-of-type{border-top:0}
+.sec-heading{margin:0 0 16px;font-size:1.75rem;font-weight:700;color:var(--accent);line-height:1.2}
+.sec-lead{color:var(--muted);font-size:1rem;line-height:1.5;margin:0 0 clamp(24px,3vw,40px);max-inline-size:56ch}
+
+/* === CARDS (3-col grid) === */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.card{background:var(--panel);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:6px}
+.card:hover{border-color:var(--accent)}
+.card-label{font-size:.6875rem;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.card-title{font-size:1.125rem;font-weight:700;color:var(--accent);margin:0}
+.card-body{font-size:.9375rem;color:var(--muted);line-height:1.4;flex:1}
+.card-link{font-size:.8125rem;color:var(--accent);margin-top:auto}
+
+/* === TERMINAL === */
+.terminal{background:var(--bg);border:1px solid var(--accent);padding:16px 20px;font-family:var(--mono);font-size:.8125rem;line-height:1.5;color:var(--text);white-space:pre-wrap;overflow-x:auto}
+
+/* === RULES LIST === */
+.rules{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.rules li{font-size:1rem;color:var(--muted);padding-left:1.5em;text-indent:-1.5em}
+
+/* === CTA === */
+.cta{text-align:center;padding-block:clamp(48px,6vw,80px)}
+.cta .sec-heading{text-align:center}
+.cta .sec-lead{margin-inline:auto;text-align:center}
+.cta-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;min-block-size:52px;padding:10px 24px;border:1px solid var(--accent);background:var(--bg);color:var(--accent);font-size:1rem;text-decoration:none}
+.cta-btn:hover{background:#10263b;text-decoration:none}
+
+/* === FOOTER === */
+footer{border-top:1px solid var(--border-section);padding:40px 16px;text-align:center;color:var(--muted);font-size:.8125rem;position:relative;z-index:1}
+
+/* === MOBILE === */
+@media(max-width:520px){
+  .site-nav{gap:6px;padding-inline:12px}
+  .auth-btn{padding-inline:10px}
+  .card-grid{grid-template-columns:1fr}
+  .cta-actions{flex-direction:column;align-items:stretch}
+  .cta-btn{text-align:center}
+}
+</style>
+</head>
+<body>
+<!-- Background layers (web thật: aurora + lưới + mưa ký tự) -->
+<div class="bg-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<canvas class="bg-rain" id="rain" aria-hidden="true"></canvas>
+
+<header class="site-header">
+  <nav class="site-nav" aria-label="Tài khoản">
+    <a class="auth-btn" href="pages/shared/login.html">Đăng nhập</a>
+    <a class="auth-btn auth-btn--primary" href="pages/shared/register.html">Đăng ký</a>
+  </nav>
+</header>
+
+<main>
+<!-- ===== HERO ===== -->
+<section class="hero" id="trang-chu" aria-labelledby="brand">
+  <div class="hero-inner">
+    <h1 id="brand">SECURELEARN</h1>
+    <p class="greeting" aria-label="Xin chào, người dùng mới."><span class="greeting-text" aria-hidden="true"></span></p>
+    <a class="btn-outline" href="./pages/explore.html">[ KHÁM PHÁ ]</a>
+  </div>
+  <button class="motion-toggle" type="button" hidden>Dừng hiệu ứng</button>
+</section>
+
+<div class="wrap">
+<!-- ===== S1: SecureLearn là gì? ===== -->
+<section class="content" id="gioi-thieu">
+  <h2 class="sec-heading">&gt; SecureLearn là gì?</h2>
+  <p class="sec-lead">SecureLearn là không gian luyện tập an toàn thông tin dành cho sinh viên: mô phỏng từng bước một cuộc tấn công để hiểu cách phòng thủ, luyện nhận diện lừa đảo và thử mã hóa — tất cả trên môi trường mô phỏng, không dùng dữ liệu thật.</p>
+  <div class="card-grid">
+    <article class="card">
+      <span class="card-label">MODULE 01</span>
+      <h3 class="card-title">Mô phỏng tấn công</h3>
+      <p class="card-body">Đi từng bước một kịch bản SQL Injection, brute-force hoặc phishing: thấy kẻ tấn công làm gì và phòng thủ phản ứng thế nào.</p>
+      <a class="card-link" href="pages/visitor/visitor-attack-preview.html">Xem kịch bản mẫu →</a>
+    </article>
+    <article class="card">
+      <span class="card-label">MODULE 02</span>
+      <h3 class="card-title">Nhận thức bảo mật</h3>
+      <p class="card-body">Nhận diện email, liên kết lừa đảo và chọn phương án xử lý đúng; bài làm được chấm điểm kèm giải thích.</p>
+      <a class="card-link" href="pages/shared/login.html?next=pages/student/student-security-awareness.html">Đăng nhập để luyện →</a>
+    </article>
+    <article class="card">
+      <span class="card-label">MODULE 03</span>
+      <h3 class="card-title">Mã hóa &amp; xác thực</h3>
+      <p class="card-body">Thử mã hóa đơn giản, xem ma trận xác thực và đo độ mạnh mật khẩu ngay trên trình duyệt.</p>
+      <a class="card-link" href="pages/shared/login.html?next=pages/student/student-crypto-auth.html">Đăng nhập để luyện →</a>
+    </article>
+  </div>
+</section>
+
+<!-- ===== S2: Hacker là ai? ===== -->
+<section class="content" id="hacker">
+  <h2 class="sec-heading">&gt; Hacker là ai?</h2>
+  <p class="sec-lead">Hacker ban đầu là những người tò mò, thích tìm hiểu cách hệ thống hoạt động và tìm cách làm cho nó tốt hơn. Ngày nay, thuật ngữ này được dùng cho nhiều nhóm khác nhau, từ chuyên gia bảo mật đến tội phạm mạng.</p>
+  <div class="card-grid">
+    <article class="card">
+      <h3 class="card-title">White hat</h3>
+      <p class="card-body">Chuyên gia bảo mật được phép kiểm thử hệ thống, tìm lỗ hổng và báo cho đơn vị chủ quản để vá.</p>
+    </article>
+    <article class="card">
+      <h3 class="card-title">Grey hat</h3>
+      <p class="card-body">Tìm lỗ hổng mà không được phép nhưng thường công khai báo cáo. Vẫn có rủi ro pháp lý.</p>
+    </article>
+    <article class="card">
+      <h3 class="card-title">Black hat</h3>
+      <p class="card-body">Khai thác lỗ hổng vì lợi ích cá nhân hoặc gây hại. Đây là hành vi phạm pháp luật.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ===== S3: Terminal mô phỏng ===== -->
+<section class="content" id="terminal">
+  <h2 class="sec-heading">&gt; Terminal mô phỏng</h2>
+  <pre class="terminal" id="term-output">$ whoami
+secure_learner
+$ ls modules/
+attack-sim  awareness  crypto-auth  defense-guide
+$ cat quy_tac.txt
+1. Chỉ thực hành trên môi trường mô phỏng.
+2. Không nhập dữ liệu thật của bản thân hay người khác.
+3. Học để xây dựng và phòng thủ.
+$ _</pre>
+  <button class="btn-outline" style="margin-top:24px;min-inline-size:150px" id="term-rerun" type="button">[ CHẠY LẠI ]</button>
+</section>
+
+<!-- ===== S4: Kỹ năng nên học ===== -->
+<section class="content" id="ky-nang">
+  <h2 class="sec-heading">&gt; Kỹ năng nên học</h2>
+  <div class="card-grid">
+    <article class="card">
+      <h3 class="card-title">Mạng máy tính</h3>
+      <p class="card-body">TCP/IP, DNS, HTTP, cách các gói tin di chuyển qua mạng.</p>
+    </article>
+    <article class="card">
+      <h3 class="card-title">Linux</h3>
+      <p class="card-body">Dòng lệnh, quyền truy cập, quản lý tiến trình và log hệ thống.</p>
+    </article>
+    <article class="card">
+      <h3 class="card-title">Lập trình</h3>
+      <p class="card-body">Python, JavaScript, SQL để tự động hóa và hiểu cách phần mềm hoạt động.</p>
+    </article>
+    <article class="card">
+      <h3 class="card-title">Bảo mật web</h3>
+      <p class="card-body">Hiểu các lỗ hổng phổ biến như OWASP Top 10 và cách phòng tránh.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ===== S5: Quy tắc hacker ===== -->
+<section class="content" id="quy-tac">
+  <h2 class="sec-heading">&gt; Quy tắc hacker</h2>
+  <ul class="rules">
+    <li>•  Chỉ kiểm thử hệ thống khi có sự cho phép bằng văn bản.</li>
+    <li>•  Tôn trọng quyền riêng tư và dữ liệu của người khác.</li>
+    <li>•  Báo cáo lỗ hổng một cách có trách nhiệm.</li>
+    <li>•  Học để xây dựng, không phải để phá hoại.</li>
+  </ul>
+</section>
+
+<!-- ===== S6: CTA ===== -->
+<section class="content cta" id="bat-dau">
+  <h2 class="sec-heading">&gt; Sẵn sàng bắt đầu?</h2>
+  <p class="sec-lead">Tạo tài khoản để luyện mô phỏng tấn công, làm bài nhận thức và lưu tiến độ học của bạn.</p>
+  <div class="cta-actions">
+    <a class="cta-btn" href="pages/shared/register.html">[ ĐĂNG KÝ ]</a>
+    <a class="cta-btn" href="pages/shared/login.html">[ ĐĂNG NHẬP ]</a>
+  </div>
+</section>
+</div><!-- .wrap -->
+</main>
+
+<footer>© 2026 SecureLearn // stay curious, stay ethical</footer>
+
+<script>
+/* ===== MATRIX RAIN ===== */
+(function(){
+  var canvas = document.getElementById('rain');
+  var hero = document.querySelector('.hero');
+  var toggle = document.querySelector('.motion-toggle');
+  var greetEl = document.querySelector('.greeting-text');
+  var message = 'Xin chào, người dùng mới.'.split('');
+  var pref = matchMedia('(prefers-reduced-motion: reduce)');
+  var ctx = canvas.getContext('2d');
+  if(!ctx) return;
+  var chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノ';
+  var step = 48, enabled = !pref.matches, anim = 0, elapsed = 0, prev = 0, lastP = 0, shown = -1;
+  var w, h, sz, streams;
+  function resize(){
+    w = innerWidth; h = innerHeight;
+    var r = Math.min(devicePixelRatio, 2);
+    canvas.width = Math.round(w*r); canvas.height = Math.round(h*r);
+    ctx.setTransform(r,0,0,r,0,0);
+    sz = w < 600 ? 14 : 17;
+    streams = Array.from({length:Math.ceil(w/sz)}, function(){ return {row:Math.random()*h/sz, speed:.22+Math.random()*.57, pause:Math.random()<.27, light:.35+Math.random()*.65}; });
+  }
+  function draw(now){
+    elapsed += prev ? Math.min(now-prev,70) : 0; prev = now;
+    if(now - lastP >= step){
+      lastP = now;
+      ctx.globalCompositeOperation='destination-out'; ctx.fillStyle='rgba(0,0,0,.16)'; ctx.fillRect(0,0,w,h);
+      ctx.globalCompositeOperation='source-over'; ctx.font = sz+'px monospace';
+      streams.forEach(function(s,i){
+        s.row += s.speed;
+        if(s.row*sz > h+sz*4) s.row = -Math.random()*28;
+        if(s.pause || s.row<0) return;
+        ctx.fillStyle = 'rgba(42,196,245,'+(s.light*.31)+')';
+        ctx.fillText(chars[Math.floor(Math.random()*chars.length)], i*sz, Math.floor(s.row)*sz);
+      });
+      var count = Math.min(message.length, Math.floor(elapsed/47));
+      if(count !== shown){ shown = count; greetEl.textContent = message.slice(0,count).join('') || '\u00a0'; }
+    }
+    anim = requestAnimationFrame(draw);
+  }
+  function sync(){
+    cancelAnimationFrame(anim); anim=0; prev=0;
+    toggle.textContent = enabled ? 'Dừng hiệu ứng' : 'Bật hiệu ứng';
+    var running = enabled && !document.hidden;
+    canvas.style.display = running ? '' : 'none';
+    if(!enabled){ greetEl.textContent = message.join(''); elapsed = message.length*47; shown = message.length; return; }
+    if(running){ resize(); lastP = -Infinity; anim = requestAnimationFrame(draw); }
+  }
+  toggle.hidden = false;
+  toggle.addEventListener('click', function(){ enabled = !enabled; sync(); });
+  pref.addEventListener('change', function(e){ enabled = !e.matches; sync(); });
+  window.addEventListener('resize', function(){ if(anim) resize(); });
+  document.addEventListener('visibilitychange', sync);
+  sync();
+})();
+
+/* ===== TERMINAL RE-RUN ===== */
+(function(){
+  var btn = document.getElementById('term-rerun');
+  var out = document.getElementById('term-output');
+  var lines = out.textContent.trim().split('\n');
+  btn.addEventListener('click', function(){
+    out.textContent = '';
+    var i = 0;
+    function next(){ if(i >= lines.length) return; out.textContent += (i ? '\n' : '') + lines[i]; i++; setTimeout(next, 80 + Math.random()*120); }
+    next();
+  });
+})();
+</script>
+</body>
+</html>

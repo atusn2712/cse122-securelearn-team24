@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Không tìm thấy — SecureLearn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04070f;--panel:#0a1322;--accent:#00d4ff;--text:#e9f4f0;--muted:#93a8b8;--line:#356887;--success:#00ff9c;--font:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--font);overflow-x:hidden;display:flex;flex-direction:column;min-height:100vh}
+::selection{background:var(--accent);color:var(--bg)}
+a{color:var(--accent);text-decoration:none}
+
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 24px}
+
+.container{text-align:center;max-width:600px}
+.error-code{font-size:clamp(4rem,10vw,8rem);font-weight:900;background:linear-gradient(120deg,var(--accent),#0077ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin:0}
+.error-title{font-size:2rem;font-weight:700;color:var(--text);margin:16px 0}
+.error-desc{font-size:1rem;color:var(--muted);margin:16px 0 32px;line-height:1.6}
+
+.error-icon{font-size:4rem;margin-bottom:16px;opacity:.6}
+
+.actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--text);text-decoration:none;font-weight:600;transition:all .2s;font:inherit;cursor:pointer}
+.btn:hover{background:rgba(0,212,255,.05);border-color:var(--accent)}
+.btn[data-primary]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.btn[data-primary]:hover{background:#00ff9c;opacity:.85}
+
+footer{background:rgba(10,19,34,.5);border-top:1px solid var(--line);padding:16px 24px;text-align:center;font-size:.85rem;color:var(--muted)}
+
+@media(max-width:640px){
+  .error-code{font-size:5rem}
+  .error-title{font-size:1.5rem}
+  .actions{flex-direction:column}
+  .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="container">
+    <div class="error-icon">🔓</div>
+    <h1 class="error-code">404</h1>
+    <h2 class="error-title">Không tìm thấy trang</h2>
+    <p class="error-desc">
+      Đường dẫn bạn yêu cầu không tồn tại hoặc đã bị xoá. Nó có thể là do:<br>
+      • URL bị gõ sai<br>
+      • Trang đã được chuyển hoặc xoá<br>
+      • Quyền truy cập bị giới hạn
+    </p>
+    
+    <div class="actions">
+      <a href="../../index.html" class="btn" data-primary>← Về Trang chủ</a>
+      <button type="button" class="btn" onclick="history.back()">← Quay lại</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2026 SecureLearn • <a href="../../index.html" style="color:var(--accent)">Trang chủ</a>
+</footer>
+</body>
+</html>

@@ -4,6 +4,7 @@
       "id": 1,
       "name": "Admin Demo",
       "email": "admin@example.test",
+      "password": "Demo!Admin2026",
       "role": "admin",
       "status": "active",
       "createdAt": "2026-09-01T08:00:00Z"
@@ -12,6 +13,7 @@
       "id": 2,
       "name": "Giảng viên Mẫu A",
       "email": "gv.a@example.test",
+      "password": "Demo!TeacherA2026",
       "role": "teacher",
       "status": "active",
       "createdAt": "2026-09-01T08:05:00Z"
@@ -20,6 +22,7 @@
       "id": 3,
       "name": "Giảng viên Mẫu B",
       "email": "gv.b@example.test",
+      "password": "Demo!TeacherB2026",
       "role": "teacher",
       "status": "active",
       "createdAt": "2026-09-01T08:10:00Z"
@@ -28,6 +31,7 @@
       "id": 4,
       "name": "Sinh viên Mẫu A",
       "email": "sv.a@example.test",
+      "password": "Demo!StudentA2026",
       "role": "student",
       "status": "active",
       "createdAt": "2026-09-02T09:00:00Z"
@@ -36,6 +40,7 @@
       "id": 5,
       "name": "Sinh viên Mẫu B",
       "email": "sv.b@example.test",
+      "password": "Demo!StudentB2026",
       "role": "student",
       "status": "active",
       "createdAt": "2026-09-02T09:05:00Z"
@@ -44,6 +49,7 @@
       "id": 6,
       "name": "Sinh viên Mẫu C",
       "email": "sv.c@example.test",
+      "password": "Demo!StudentC2026",
       "role": "student",
       "status": "disabled",
       "createdAt": "2026-09-02T09:10:00Z"

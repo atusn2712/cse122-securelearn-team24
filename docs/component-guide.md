@@ -6,28 +6,30 @@
 
 ---
 
-## 1. Design Tokens (Hacker Zone Style)
+## 1. Design Tokens (bộ cyan)
 
-Theo nền mẫu hiện có (`design/mockups/backgrounds/nen-dong/demo.html`), dự án sử dụng thuần CSS với các biến gốc sau (không thêm font ngoài hoặc thư viện CSS bên thứ ba):
+Theo nền mẫu hiện có (`design/mockups/backgrounds/nen-dong/demo.html`), dự án sử dụng thuần CSS với các biến gốc sau (không thêm thư viện CSS bên thứ ba; Inter lấy từ Google Fonts, link trong từng trang). Bộ màu chốt 30/12 là **cyan**, thay bộ Hacker Zone xanh lá cũ:
 
 ```css
 :root {
   /* Màu sắc */
-  --bg-base: #050806;
-  --bg-surface: rgba(10, 18, 14, 0.88);
-  --bg-elevated: rgba(14, 26, 20, 0.95);
-  --border-subtle: rgba(0, 255, 156, 0.22);
-  --border-strong: #00ff9c;
+  --bg-base: #04070f;
+  --bg-surface: #0a1322;
+  --bg-elevated: #0e1a30;
+  --border-control: #527697;
+  --border-subtle: rgba(0, 212, 255, 0.18);
+  --border-strong: #00d4ff;
 
-  --text-primary: #e6fff4;
-  --text-muted: rgba(230, 255, 244, 0.68);
-  --accent-primary: #00ff9c;
-  --accent-hover: #33ffb0;
-  --accent-danger: #ff3860;
-  --accent-warning: #ffdd57;
-  --accent-info: #3298dc;
+  --text-primary: #e9f4f0;
+  --text-muted: #93a8b8;
+  --accent-primary: #00d4ff;
+  --accent-hover: #76e6ff;
+  --accent-danger: #ff3b5c;
+  --accent-warning: #ffb020;
+  --accent-info: #83aeff;
 
-  /* Typography */
+  /* Typography: Inter cho chữ thường; Consolas chỉ cho logo, khung terminal, ô kết quả mã hóa */
+  --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Consolas', 'Courier New', monospace;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -82,7 +84,7 @@ Theo nền mẫu hiện có (`design/mockups/backgrounds/nen-dong/demo.html`), d
 ```
 
 ### 2.3. Panel (`.sl-panel`)
-- **Token**: nền `--bg-elevated`, viền `1px solid var(--border-subtle)`, padding `--space-6`, bo góc `--radius-md`, chữ `--text-primary`, font `--font-mono`. Dùng cho vùng chứa bảng, biểu mẫu, hoặc khu vực nội dung chính.
+- **Token**: nền `--bg-elevated`, viền `1px solid var(--border-subtle)`, padding `--space-6`, bo góc `--radius-md`, chữ `--text-primary`, font `--font-sans`. Dùng cho vùng chứa bảng, biểu mẫu, hoặc khu vực nội dung chính.
 - **Trạng thái**: container tĩnh (không có `:hover`/`:focus` trực tiếp); khi vô hiệu hóa toàn vùng dùng `.is-disabled` (`opacity: 0.5; pointer-events: none`).
 
 ```html
@@ -107,7 +109,7 @@ Theo nền mẫu hiện có (`design/mockups/backgrounds/nen-dong/demo.html`), d
 ```
 
 ### 2.5. Badge trạng thái (`.sl-badge`)
-- **Token**: font `--font-mono`, cỡ chữ `--text-xs`, padding `2px 8px`, bo góc `--radius-sm`, rõ nghĩa nghiệp vụ. Không hạ cỡ chữ hay thu gọn padding chung để khớp ảnh demo.
+- **Token**: font `--font-sans`, cỡ chữ `--text-xs`, padding `2px 8px`, bo góc `--radius-sm`, rõ nghĩa nghiệp vụ. Không hạ cỡ chữ hay thu gọn padding chung để khớp ảnh demo.
 - **Quy ước chữ hiển thị**: Nhãn người dùng đọc là **tiếng Việt thuần**, không hiển thị kèm enum kỹ thuật, tên tệp hay đường dẫn API. Trạng thái bản nháp hiển thị **`Bản nháp`** với nhãn trung tính (không gộp với `Vô hiệu hóa`); trạng thái lưu trữ hiển thị **`Lưu trữ`**.
 - **Trạng thái**: hiển thị tĩnh (không có `:hover`/`:focus`); trạng thái vô hiệu hóa thể hiện bằng `.sl-badge--danger` hoặc `.is-disabled` (`opacity: 0.5`).
 - **Biến thể**:
@@ -124,7 +126,7 @@ Theo nền mẫu hiện có (`design/mockups/backgrounds/nen-dong/demo.html`), d
 ```
 
 ### 2.6. Form Field (`.sl-field`, `.sl-label`, `.sl-input`)
-- **Token**: nền `--bg-base`, viền `1px solid var(--border-subtle)`, chữ `--text-primary`, font `--font-mono`, padding `--space-2` `--space-3`. Áp dụng thống nhất cho `input`, `select` và `textarea`.
+- **Token**: nền `--bg-base`, viền `1px solid var(--border-subtle)`, chữ `--text-primary`, font `--font-sans`, padding `--space-2` `--space-3`. Áp dụng thống nhất cho `input`, `select` và `textarea`.
 - **Trạng thái**: `:focus` viền `--accent-primary`; `:disabled` opacity `0.5`; `.is-invalid` viền `--accent-danger`.
 
 ```html
@@ -136,7 +138,7 @@ Theo nền mẫu hiện có (`design/mockups/backgrounds/nen-dong/demo.html`), d
 ```
 
 ### 2.7. Button (`.sl-btn`)
-- **Token**: font `--font-mono`, padding `--space-2` `--space-4`, bo góc `--radius-sm`, `cursor: pointer`.
+- **Token**: font `--font-sans`, padding `--space-2` `--space-4`, bo góc `--radius-sm`, `cursor: pointer`.
 - **Biến thể**:
   - `.sl-btn--primary`: nền `--accent-primary`, chữ `--bg-base`
   - `.sl-btn--ghost`: nền trong suốt, viền `1px solid var(--border-strong)`, chữ `--accent-primary`
@@ -149,7 +151,7 @@ Theo nền mẫu hiện có (`design/mockups/backgrounds/nen-dong/demo.html`), d
 ```
 
 ### 2.8. Notice (`.sl-notice`)
-- **Token**: nền `--bg-surface`, viền trái `4px solid`, padding `--space-3` `--space-4`, chữ `--text-primary`, cỡ chữ `--text-sm`, font `--font-mono`.
+- **Token**: nền `--bg-surface`, viền trái `4px solid`, padding `--space-3` `--space-4`, chữ `--text-primary`, cỡ chữ `--text-sm`, font `--font-sans`.
 - **Trạng thái**: thông báo tĩnh (`role="status"` hoặc `role="alert"`), không có `:hover`/`:disabled`; nếu có nút đóng bên trong thì nút kế thừa trạng thái của `.sl-btn`.
 - **Biến thể**: `.sl-notice--info`, `.sl-notice--success`, `.sl-notice--warning`, `.sl-notice--danger`.
 
@@ -161,7 +163,7 @@ Theo nền mẫu hiện có (`design/mockups/backgrounds/nen-dong/demo.html`), d
 
 ### 2.9. State Panel (`.sl-state`)
 - Dùng dạng khối cho 3 trạng thái bắt buộc trên mỗi màn hình gọi dữ liệu: `loading`, `empty`, `error`.
-- **Token**: căn giữa trong `.sl-panel`, padding `--space-6`, chữ `--text-muted`, cỡ chữ `--text-sm`, font `--font-mono`, nút thử lại dùng `.sl-btn--ghost`.
+- **Token**: căn giữa trong `.sl-panel`, padding `--space-6`, chữ `--text-muted`, cỡ chữ `--text-sm`, font `--font-sans`, nút thử lại dùng `.sl-btn--ghost`.
 - **Trạng thái**: khối hiển thị tĩnh; hiển thị nút **`Thử lại`** ở trạng thái lỗi khi thao tác có thể lặp lại (áp dụng đầy đủ `:hover`, `:focus-visible`, `:disabled` của `.sl-btn`).
 
 ```html
@@ -186,6 +188,7 @@ Theo nền mẫu hiện có (`design/mockups/backgrounds/nen-dong/demo.html`), d
 - **Khung trang rộng / hẹp**: phân biệt vùng trang nội dung rộng (dashboard, bảng, biểu mẫu hai cột) và vùng trang hẹp (đăng nhập, đăng ký, quên mật khẩu, 403); không ấn định cứng một chiều rộng pixel hay breakpoint cố định trong guide. Dùng bề rộng `390px` làm mốc kiểm tra mobile, không lấy làm breakpoint cứng.
 - **Bảng dữ liệu & trường form**: ưu tiên chuẩn hóa bảng dữ liệu dùng chung cùng `select` / `textarea` theo token gốc. Không bắt buộc mọi bảng phải chuyển thành thẻ trên mobile; cách hiển thị bảng trên mobile chọn theo từng màn khi thiết kế lại.
 - **Khối trạng thái `.sl-state`**: ưu tiên chuẩn hóa dạng khối cho `loading`, `empty`, `error` và hiển thị nút `Thử lại` khi thao tác có thể lặp lại.
+- **Font (Tuấn chốt 02/01/2027)**: chữ thường, nhãn, nút, ô nhập dùng **Inter** (`--font-sans`, lấy từ Google Fonts). Consolas (`--font-mono`) chỉ dùng cho logo, khung terminal và ô kết quả mã hóa. Phần 2.1–2.9 và bảng token ở mục 1 đã cập nhật theo bộ cyan + font Inter; mô tả từng component giữ nguyên cấu trúc.
 
 ### 3.2. Các mục còn mở (chưa chuẩn hóa trong đợt này)
 - **Toolbar (thanh lọc/tìm kiếm), thẻ KPI, thanh tiến độ (progress) và khối lựa chọn quiz**: chưa chuẩn hóa thành quy chuẩn dùng chung trong đợt 2.

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhận thức bảo mật — SecureLearn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04070f;--panel:#0a1322;--accent:#00d4ff;--text:#e9f4f0;--muted:#93a8b8;--line:#356887;--success:#00ff9c;--warning:#ffb020;--danger:#ff3b5c;--font:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Consolas','Courier New',monospace}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--font);overflow-x:hidden}
+::selection{background:var(--accent);color:var(--bg)}
+a{color:var(--accent);text-decoration:none}
+[hidden]{display:none!important}
+
+.site-header{position:sticky;top:0;z-index:10;background:rgba(10,19,34,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site-nav{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+.nav-brand{font-size:1.1rem;font-weight:700;color:var(--accent);text-decoration:none}
+.nav-menu{display:flex;gap:24px;flex-wrap:wrap}
+.nav-link{color:var(--text);font-size:.9rem;text-decoration:none}
+.nav-link[data-active]{color:var(--accent)}
+.auth-info{font-size:.85rem;color:var(--muted)}
+
+main{max-width:1280px;margin:0 auto;padding:32px 24px}
+
+.breadcrumb{display:flex;gap:8px;font-size:.85rem;color:var(--muted);margin-bottom:24px}
+.breadcrumb a{color:var(--accent)}
+
+.page-title{margin:0 0 8px;font-size:2rem;font-weight:700;color:var(--text)}
+.page-lead{margin:0 0 32px;color:var(--muted);max-width:60ch}
+
+.quiz-header{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.quiz-progress{font-size:1.1rem;font-weight:700;color:var(--accent)}
+.quiz-actions{display:flex;gap:8px}
+
+.question-box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:24px}
+.question-title{font-size:1.1rem;font-weight:700;margin:0 0 16px;color:var(--text)}
+.question-lead{color:var(--muted);margin-bottom:16px;font-size:.95rem}
+.quiz-state{margin:12px 0 0;font-size:.9rem;color:var(--muted)}
+
+.options{display:flex;flex-direction:column;gap:12px}
+.option{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:6px;cursor:pointer;transition:all .2s}
+.option:hover{background:rgba(0,212,255,.05);border-color:var(--accent)}
+.option input[type=radio]{accent-color:var(--accent);cursor:pointer;margin-top:3px}
+.option label{cursor:pointer;flex:1}
+.option.selected{background:rgba(0,212,255,.1);border-color:var(--accent)}
+
+.btn-group{display:flex;gap:8px;margin-top:24px}
+button{padding:10px 20px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.95rem;font-weight:600;transition:all .2s}
+button:hover{background:rgba(0,212,255,.05);border-color:var(--accent)}
+button[data-primary]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+button[data-primary]:hover{background:var(--accent);opacity:.85}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+.score-info{background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.2);border-radius:6px;padding:16px;margin-top:16px;font-size:.9rem;color:var(--muted)}
+.score-info.is-wrong{background:rgba(255,59,92,.06);border-color:rgba(255,59,92,.3)}
+
+@media(max-width:640px){
+  .quiz-header{flex-direction:column;text-align:center}
+  .page-title{font-size:1.5rem}
+  .options{gap:8px}
+}
+</style>
+<script src="../shared/auth.js" data-require-auth></script>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body>
+<header class="site-header">
+  <nav class="site-nav">
+    <a class="nav-brand" href="../../index.html">&gt;_ SecureLearn</a>
+    <div class="nav-menu">
+      <a class="nav-link" href="student-dashboard.html">Tổng quan</a>
+      <a class="nav-link" href="student-attack-sim.html">Mô phỏng tấn công</a>
+      <a class="nav-link" data-active>Nhận thức bảo mật</a>
+      <a class="nav-link" href="student-crypto-auth.html">Mã hóa & xác thực</a>
+      <a class="nav-link" href="student-defense-guide.html">Phòng thủ</a>
+    </div>
+    <div class="auth-info">Vai trò: Sinh viên · Tài khoản: sv.@example.test</div>
+  </nav>
+</header>
+
+<main>
+  <div class="breadcrumb">
+    <span>SINH VIÊN</span>
+    <span>/</span>
+    <span>NHẬN THỨC BẢO MẬT</span>
+  </div>
+
+  <h1 class="page-title">Nhận thức <span style="color:var(--accent)">bảo mật</span></h1>
+  <p class="page-lead">Nhận diện email, liên kết lừa đảo và chọn phương án xử lý đúng; bài làm được chấm điểm kèm giải thích.</p>
+
+  <div class="quiz-header">
+    <div class="quiz-progress">Câu <span id="quiz-pos">1</span> / <span id="quiz-total">5</span></div>
+    <div class="quiz-actions">
+      <button type="button" onclick="location.href='student-dashboard.html'">← Về tổng quan</button>
+    </div>
+  </div>
+
+  <div class="question-box">
+    <div class="question-title">Phân tích tình huống sau</div>
+    <div class="question-lead" id="question-text">Đang tải câu hỏi...</div>
+
+    <div class="options" id="answer-options" role="radiogroup" aria-labelledby="question-text"></div>
+    <p class="quiz-state" id="quiz-state" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="score-info" id="quiz-feedback" hidden></div>
+
+  <div class="btn-group">
+    <button type="button" id="btn-prev" disabled>← Câu trước</button>
+    <button type="button" data-primary id="btn-next">Tiếp tục →</button>
+  </div>
+  <p class="score-info" style="margin-top:12px;font-size:.85rem">Câu hỏi lấy từ db.json (awarenessQuestions, status active). Bản demo tĩnh chỉ hiển thị kết quả, chưa lưu bài nộp lên máy chủ.</p>
+</main>
+<script type="module">
+import { api } from "../../js/api.js";
+
+(function () {
+  var ANSWERS = [
+    { value: "dangerous", label: "Nguy hiểm — dấu hiệu lừa đảo rõ ràng" },
+    { value: "suspicious", label: "Đáng ngờ — cần xác minh thêm" },
+    { value: "safe", label: "An toàn — chưa thấy dấu hiệu bất thường" }
+  ];
+  var QUIZ_LIMIT = 5;
+  var labelByValue = {};
+  ANSWERS.forEach(function (a) { labelByValue[a.value] = a.label; });
+
+  var posEl = document.getElementById("quiz-pos");
+  var totalEl = document.getElementById("quiz-total");
+  var textEl = document.getElementById("question-text");
+  var optionsEl = document.getElementById("answer-options");
+  var stateEl = document.getElementById("quiz-state");
+  var feedbackEl = document.getElementById("quiz-feedback");
+  var prevBtn = document.getElementById("btn-prev");
+  var nextBtn = document.getElementById("btn-next");
+
+  var questions = [];
+  var answers = [];
+  var idx = 0;
+  var finished = false;
+
+  function pickQuestions(raw) {
+    if (!Array.isArray(raw)) return [];
+    return raw.filter(function (q) {
+      return q && q.status === "active" && typeof q.scenario === "string" && q.scenario && labelByValue[q.answer];
+    }).slice(0, QUIZ_LIMIT).map(function (q) {
+      return { id: q.id, scenario: q.scenario, answer: q.answer, explanation: q.explanation || "" };
+    });
+  }
+
+  async function loadQuestions() {
+    var raw = null;
+    try { raw = await api.list("awarenessQuestions"); } catch (e) { /* bản tĩnh: đọc db.json */ }
+    if (!raw) {
+      try {
+        var res = await fetch("../../db.json");
+        if (res.ok) raw = (await res.json()).awarenessQuestions;
+      } catch (e) { /* bỏ qua */ }
+    }
+    return pickQuestions(raw);
+  }
+
+  function renderFeedback() {
+    var q = questions[idx];
+    var a = answers[idx];
+    feedbackEl.classList.remove("is-wrong");
+    if (a === null || a === undefined) { feedbackEl.hidden = true; feedbackEl.textContent = ""; return; }
+    var ok = a === q.answer;
+    feedbackEl.hidden = false;
+    if (!ok) feedbackEl.classList.add("is-wrong");
+    feedbackEl.textContent = (ok ? "✔ Chính xác. " : "✘ Chưa đúng — đáp án đúng: " + labelByValue[q.answer] + ". ") + q.explanation;
+  }
+
+  function render() {
+    finished = false;
+    var q = questions[idx];
+    posEl.textContent = String(idx + 1);
+    textEl.textContent = q.scenario;
+
+    optionsEl.innerHTML = "";
+    ANSWERS.forEach(function (opt) {
+      var wrap = document.createElement("div");
+      wrap.className = "option";
+      var input = document.createElement("input");
+      input.type = "radio";
+      input.name = "answer";
+      input.id = "ans-" + opt.value;
+      input.value = opt.value;
+      input.checked = answers[idx] === opt.value;
+      input.addEventListener("change", function () {
+        answers[idx] = opt.value;
+        stateEl.textContent = "";
+        renderFeedback();
+      });
+      var lab = document.createElement("label");
+      lab.htmlFor = input.id;
+      lab.textContent = opt.label;
+      wrap.appendChild(input);
+      wrap.appendChild(lab);
+      optionsEl.appendChild(wrap);
+    });
+
+    prevBtn.disabled = idx === 0;
+    nextBtn.textContent = idx === questions.length - 1 ? "Hoàn thành →" : "Tiếp tục →";
+    renderFeedback();
+  }
+
+  function showResult() {
+    finished = true;
+    var score = 0;
+    questions.forEach(function (q, i) { if (answers[i] === q.answer) score++; });
+    var passed = score >= Math.ceil(questions.length * 0.6);
+    feedbackEl.hidden = false;
+    feedbackEl.classList.toggle("is-wrong", !passed);
+    feedbackEl.textContent = "Kết quả: đúng " + score + "/" + questions.length + " câu — " + (passed ? "Đạt." : "Chưa đạt, nên ôn lại phần giải thích.");
+    stateEl.textContent = "";
+    nextBtn.textContent = "Về Tổng quan →";
+  }
+
+  prevBtn.addEventListener("click", function () {
+    if (idx === 0) return;
+    idx--;
+    render();
+  });
+
+  nextBtn.addEventListener("click", function () {
+    if (finished) { location.href = "student-dashboard.html"; return; }
+    if (answers[idx] === null || answers[idx] === undefined) {
+      stateEl.textContent = "Vui lòng chọn một phương án trước khi tiếp tục.";
+      return;
+    }
+    stateEl.textContent = "";
+    if (idx === questions.length - 1) { showResult(); return; }
+    idx++;
+    render();
+  });
+
+  loadQuestions().then(function (list) {
+    if (!list.length) {
+      textEl.textContent = "Không tải được câu hỏi nhận thức (thiếu awarenessQuestions).";
+      optionsEl.hidden = true;
+      prevBtn.disabled = true;
+      nextBtn.disabled = true;
+      return;
+    }
+    questions = list;
+    answers = new Array(questions.length).fill(null);
+    totalEl.textContent = String(questions.length);
+    render();
+  });
+})();
+</script>
+</body>
+</html>

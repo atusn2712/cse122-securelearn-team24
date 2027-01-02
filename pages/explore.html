@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khám phá — SecureLearn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04070f;--panel:#0a1322;--accent:#00d4ff;--text:#e9f4f0;--muted:#93a8b8;--line:#356887;--success:#00ff9c;--font:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--font);overflow-x:hidden}
+::selection{background:var(--accent);color:var(--bg)}
+a{color:var(--accent);text-decoration:none}
+[hidden]{display:none!important}
+
+.site-header{position:sticky;top:0;z-index:10;background:rgba(10,19,34,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site-nav{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+.nav-brand{font-size:1.1rem;font-weight:700;color:var(--accent);text-decoration:none}
+.nav-links{display:flex;gap:16px}
+
+main{max-width:1280px;margin:0 auto;padding:32px 24px}
+
+.breadcrumb{display:flex;gap:8px;font-size:.85rem;color:var(--muted);margin-bottom:24px}
+.page-title{margin:0 0 8px;font-size:2rem;font-weight:700;color:var(--text)}
+.page-lead{margin:0 0 32px;color:var(--muted);max-width:70ch;line-height:1.6}
+
+.explore-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:32px}
+
+.explore-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:0;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:all .3s;position:relative}
+.explore-card:hover{border-color:var(--accent);box-shadow:0 0 16px rgba(0,212,255,.2)}
+
+.card-header{background:rgba(0,212,255,.05);border-bottom:1px solid var(--line);padding:16px;display:flex;justify-content:space-between;align-items:start}
+.card-title{margin:0;font-size:1rem;font-weight:700;color:var(--accent)}
+.card-tag{font-size:.7rem;color:var(--muted);background:rgba(0,212,255,.1);padding:2px 6px;border-radius:3px}
+
+.card-body{padding:16px;flex:1;display:flex;flex-direction:column}
+.card-desc{margin:0 0 16px;font-size:.9rem;color:var(--muted);line-height:1.5}
+
+.card-preview{background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.2);border-radius:4px;padding:12px;margin-bottom:16px;font-size:.8rem;color:var(--accent);max-height:80px;overflow:hidden;line-height:1.4}
+
+.card-footer{padding:0 16px 16px;display:flex;gap:8px;flex-wrap:wrap}
+.btn-small{padding:6px 12px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--accent);cursor:pointer;font-size:.85rem;font-weight:600;transition:all .2s}
+.btn-small:hover{background:rgba(0,212,255,.1);border-color:var(--accent)}
+.btn-login{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.btn-login:hover{opacity:.85}
+
+.roles-section{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.roles-title{font-size:1.3rem;font-weight:700;margin-bottom:16px;color:var(--text)}
+.roles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.role-box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;text-align:center}
+.role-label{font-size:.85rem;color:var(--muted);letter-spacing:.05em}
+.role-title{font-size:1.1rem;font-weight:700;color:var(--accent);margin:8px 0 12px}
+.role-desc{font-size:.85rem;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.role-btn{padding:8px 16px;border:1px solid var(--line);border-radius:4px;background:var(--accent);color:var(--bg);cursor:pointer;font-weight:600;font-size:.9rem;width:100%}
+.role-btn:hover{opacity:.85}
+
+.cta-box{background:rgba(0,212,255,.05);border:1px solid var(--line);border-radius:8px;padding:24px;text-align:center;margin-top:40px}
+.cta-box p{margin:0 0 16px;font-size:1rem}
+.cta-btn{padding:12px 24px;background:var(--accent);color:var(--bg);border:1px solid var(--accent);border-radius:6px;cursor:pointer;font-weight:600;font-size:.95rem}
+.cta-btn:hover{opacity:.85}
+
+@media(max-width:640px){
+  .page-title{font-size:1.5rem}
+  .explore-grid{grid-template-columns:1fr}
+  .roles-grid{grid-template-columns:1fr}
+}
+</style>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<header class="site-header">
+  <nav class="site-nav">
+    <a class="nav-brand" href="../index.html">&gt;_ SecureLearn</a>
+    <div class="nav-links">
+      <a href="../index.html" style="color:var(--muted);font-size:.9rem">← Về trang chủ</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="breadcrumb">
+    <span>KHÁM PHÁ</span>
+  </div>
+
+  <h1 class="page-title">Khám phá <span style="color:var(--accent)">nội dung</span></h1>
+  <p class="page-lead">
+    Dưới đây là danh sách các bài học và công cụ mô phỏng bạn sẽ được truy cập sau khi đăng nhập. 
+    Xem trước sơ bộ từng phần và bắt đầu học ngay.
+  </p>
+
+  <h2 style="margin-top:24px;margin-bottom:16px;font-size:1.2rem;color:var(--accent)">📚 Khóa học sinh viên</h2>
+  <div class="explore-grid">
+    <div class="explore-card">
+      <div class="card-header">
+        <h3 class="card-title">Tổng quan học tập</h3>
+        <span class="card-tag">SINH VIÊN</span>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Theo dõi tiến độ, điểm số và bài tập của bạn.</p>
+        <div class="card-preview">
+📊 Điểm: 6.67/10
+✓ 2 bài đã đạt
+⏳ 1 bài chờ chấm
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="btn-small" onclick="alert('Vui lòng đăng nhập để xem chi tiết')">Xem</button>
+      </div>
+    </div>
+
+    <div class="explore-card">
+      <div class="card-header">
+        <h3 class="card-title">Mô phỏng tấn công</h3>
+        <span class="card-tag">SINH VIÊN</span>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Thực hành nhận diện các kỹ thuật tấn công phổ biến.</p>
+        <div class="card-preview">
+🎯 Phishing - Email giả mạo
+🔓 SQL Injection - Form login
+🔑 XSS - Lỗ hổng web
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="btn-small" onclick="alert('Vui lòng đăng nhập để xem chi tiết')">Xem</button>
+      </div>
+    </div>
+
+    <div class="explore-card">
+      <div class="card-header">
+        <h3 class="card-title">Nhận thức bảo mật</h3>
+        <span class="card-tag">SINH VIÊN</span>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Quiz kiểm tra hiểu biết về an toàn thông tin.</p>
+        <div class="card-preview">
+❓ 5 câu hỏi trắc nghiệm
+⏱️ Giới hạn thời gian
+📈 Tính điểm tự động
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="btn-small" onclick="alert('Vui lòng đăng nhập để xem chi tiết')">Xem</button>
+      </div>
+    </div>
+
+    <div class="explore-card">
+      <div class="card-header">
+        <h3 class="card-title">Mã hóa & xác thực</h3>
+        <span class="card-tag">SINH VIÊN</span>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Thực hành mã hóa, kiểm tra độ mạnh mật khẩu và 2FA.</p>
+        <div class="card-preview">
+🔐 Caesar Cipher
+🔒 Mật khẩu mạnh
+🛡️ 2-Factor Auth
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="btn-small" onclick="alert('Vui lòng đăng nhập để xem chi tiết')">Xem</button>
+      </div>
+    </div>
+
+    <div class="explore-card">
+      <div class="card-header">
+        <h3 class="card-title">Hướng dẫn phòng thủ</h3>
+        <span class="card-tag">SINH VIÊN</span>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Checklist bảo vệ hàng ngày và ứng phó sự cố.</p>
+        <div class="card-preview">
+✅ Cập nhật hệ thống
+✅ Mật khẩu mạnh & 2FA
+✅ Kiểm tra hoạt động
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="btn-small" onclick="alert('Vui lòng đăng nhập để xem chi tiết')">Xem</button>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:40px;margin-bottom:16px;font-size:1.2rem;color:var(--accent)">🌐 Phần khách (công khai)</h2>
+  <div class="explore-grid">
+    <div class="explore-card">
+      <div class="card-header">
+        <h3 class="card-title">Xem trước kịch bản</h3>
+        <span class="card-tag">KHÁCH</span>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Khám phá các kịch bản tấn công thực tế.</p>
+        <div class="card-preview">
+📋 Phishing email
+📋 Brute-force login
+📋 SQL injection
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="../pages/visitor/visitor-attack-preview.html" class="btn-small" style="border-color:var(--accent);color:var(--accent)">Xem ngay →</a>
+      </div>
+    </div>
+
+    <div class="explore-card">
+      <div class="card-header">
+        <h3 class="card-title">Góp ý về an toàn</h3>
+        <span class="card-tag">KHÁCH</span>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Phản hồi về các tác vụ bảo mật và chủ đề.</p>
+        <div class="card-preview">
+💭 Gửi ý kiến
+🗣️ Thảo luận công khai
+📧 Liên hệ hỗ trợ
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="../pages/visitor/visitor-topic-feedback.html" class="btn-small" style="border-color:var(--accent);color:var(--accent)">Xem ngay →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="roles-section">
+    <h2 class="roles-title">🔐 Chọn tư cách vào hệ thống</h2>
+    <div class="roles-grid">
+      <div class="role-box">
+        <div class="role-label">GIẢNG VIÊN</div>
+        <div class="role-title">Giảng viên</div>
+        <div class="role-desc">Chấm điểm, xem báo cáo học sinh.</div>
+        <button class="role-btn" onclick="location.href='shared/login.html'">Đăng nhập</button>
+      </div>
+      <div class="role-box">
+        <div class="role-label">SINH VIÊN</div>
+        <div class="role-title">Sinh viên</div>
+        <div class="role-desc">Làm bài tập, xem tiến độ.</div>
+        <button class="role-btn" onclick="location.href='shared/login.html'">Đăng nhập</button>
+      </div>
+      <div class="role-box">
+        <div class="role-label">KHÁCH</div>
+        <div class="role-title">Người xem</div>
+        <div class="role-desc">Khám phá nội dung công khai.</div>
+        <button class="role-btn" onclick="alert('Bạn đã có quyền xem phần khách. Chọn nút Xem ngay bên trên.')">Tiếp tục</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-box">
+    <p>Bạn đã sẵn sàng? Hãy <strong>đăng nhập</strong> để truy cập toàn bộ khóa học.</p>
+    <button class="cta-btn" onclick="location.href='shared/login.html'">Đăng nhập</button>
+    <button class="cta-btn" type="button" style="background:transparent;color:var(--accent);border-color:var(--accent);margin-left:8px" onclick="location.href='shared/register.html'">Đăng ký</button>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mô phỏng tấn công — SecureLearn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04070f;--panel:#0a1322;--accent:#00d4ff;--text:#e9f4f0;--muted:#93a8b8;--line:#356887;--success:#00ff9c;--warning:#ffb020;--font:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Consolas','Courier New',monospace}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--font);overflow-x:hidden}
+::selection{background:var(--accent);color:var(--bg)}
+a{color:var(--accent);text-decoration:none}
+[hidden]{display:none!important}
+
+/* Layout */
+.site-header{position:sticky;top:0;z-index:10;background:rgba(10,19,34,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site-nav{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+.nav-brand{font-size:1.1rem;font-weight:700;color:var(--accent);text-decoration:none}
+.nav-menu{display:flex;gap:24px;flex-wrap:wrap}
+.nav-link{color:var(--text);font-size:.9rem;text-decoration:none}
+.nav-link[data-active]{color:var(--accent)}
+.auth-info{font-size:.85rem;color:var(--muted)}
+
+main{max-width:1280px;margin:0 auto;padding:32px 24px}
+
+.breadcrumb{display:flex;gap:8px;font-size:.85rem;color:var(--muted);margin-bottom:24px}
+.breadcrumb a{color:var(--accent)}
+
+.page-title{margin:0 0 8px;font-size:2rem;font-weight:700;color:var(--text)}
+.page-lead{margin:0 0 32px;color:var(--muted);max-width:60ch}
+
+/* 3-column layout */
+.sim-container{display:grid;grid-template-columns:280px 1fr 320px;gap:24px;margin-bottom:32px}
+
+/* Sidebar */
+.scenario-list{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;height:fit-content}
+.scenario-label{font-size:.75rem;color:var(--accent);font-weight:600;letter-spacing:.05em;margin-bottom:12px;display:block}
+.scenario-item{padding:12px;margin-bottom:8px;border:1px solid var(--line);border-radius:4px;cursor:pointer;text-align:left;background:transparent;color:var(--text);font-size:.9rem;transition:all .2s}
+.scenario-item:hover{background:rgba(0,212,255,.05);border-color:var(--accent)}
+.scenario-item[data-active]{background:rgba(0,212,255,.1);border-color:var(--accent);color:var(--accent)}
+
+/* Canvas area */
+.canvas-area{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px;min-height:300px;display:flex;flex-direction:column;gap:16px}
+.canvas-title{font-size:1.1rem;font-weight:700;color:var(--accent)}
+.canvas-subtitle{font-size:.85rem;color:var(--muted)}
+
+.attack-step{background:rgba(0,212,255,.05);border-left:3px solid var(--accent);padding:16px;margin-bottom:12px;border-radius:4px}
+.attack-step-label{font-size:.8rem;color:var(--accent);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.attack-step-content{margin-top:8px;color:var(--text);font-size:.9rem;line-height:1.6}
+
+.choices{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.choice{display:flex;gap:12px;align-items:flex-start;padding:8px}
+input[type=radio]{accent-color:var(--accent);cursor:pointer;margin-top:3px}
+.choice label{cursor:pointer;flex:1}
+
+/* Right sidebar */
+.sidebar-right{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;height:fit-content;font-size:.9rem}
+.sidebar-title{font-size:.85rem;font-weight:700;color:var(--accent);margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em}
+.sidebar-item{padding:12px;margin-bottom:8px;background:rgba(0,212,255,.05);border-radius:4px}
+.sidebar-label{font-size:.75rem;color:var(--muted)}
+.sidebar-value{font-size:1.1rem;font-weight:700;color:var(--accent);margin-top:4px}
+
+.step-indicators{display:flex;gap:8px;margin:16px 0}
+.step-dot{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600}
+.step-dot[data-active]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+
+/* Buttons */
+.btn-group{display:flex;gap:8px;margin-top:16px}
+button{padding:8px 16px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--accent);cursor:pointer;font-size:.9rem;font-weight:600}
+button:hover{background:rgba(0,212,255,.1);border-color:var(--accent)}
+button[data-primary]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+button[data-primary]:hover{background:var(--accent);opacity:.85}
+
+/* Mobile */
+@media(max-width:1024px){
+  .sim-container{grid-template-columns:1fr;gap:16px}
+  .scenario-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));height:auto;padding:12px}
+}
+@media(max-width:640px){
+  .page-title{font-size:1.5rem}
+  .sim-container{grid-template-columns:1fr}
+}
+</style>
+<script src="../shared/auth.js" data-require-auth></script>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body>
+<header class="site-header">
+  <nav class="site-nav">
+    <a class="nav-brand" href="../../index.html">&gt;_ SecureLearn</a>
+    <div class="nav-menu">
+      <a class="nav-link" href="student-dashboard.html">Tổng quan</a>
+      <a class="nav-link" data-active>Mô phỏng tấn công</a>
+      <a class="nav-link" href="student-security-awareness.html">Nhận thức bảo mật</a>
+      <a class="nav-link" href="student-crypto-auth.html">Mã hóa & xác thực</a>
+      <a class="nav-link" href="student-defense-guide.html">Phòng thủ</a>
+    </div>
+    <div class="auth-info">Vai trò: Sinh viên · Tài khoản: sv.@example.test</div>
+  </nav>
+</header>
+
+<main>
+  <div class="breadcrumb">
+    <span>SINH VIÊN</span>
+    <span>/</span>
+    <span>MÔ PHỎNG TẤN CÔNG</span>
+  </div>
+
+  <h1 class="page-title">Mô phỏng <span style="color:var(--accent)">tấn công & phòng thủ</span></h1>
+  <p class="page-lead">Chọn kịch bản, đi từng bước và ra quyết định phòng thủ. Bạn có thể tiến hoặc lùi khi nộp.</p>
+
+  <div class="sim-container">
+    <!-- Sidebar trái: Kịch bản -->
+    <div class="scenario-list">
+      <label class="scenario-label">Kịch bản</label>
+      <button class="scenario-item" data-active data-scenario="phishing">Phishing — Email giả mạo ngân hàng</button>
+      <button class="scenario-item" data-scenario="bruteforce">Brute-force — Đoán mật khẩu liên tục</button>
+      <button class="scenario-item" data-scenario="sqli">SQL Injection — Chiếm quyền form đăng nhập</button>
+      <button class="scenario-item" data-scenario="xss">XSS — Kịch bản chưa mở</button>
+    </div>
+
+    <!-- Canvas giữa -->
+    <div class="canvas-area">
+      <div>
+        <div class="canvas-title">Canvas mô phỏng — Phishing</div>
+        <div class="canvas-subtitle">Email giả mạo ngân hàng</div>
+        <span style="display:inline-block;background:rgba(255,176,32,.15);color:var(--warning);padding:4px 8px;border-radius:3px;font-size:.75rem;font-weight:600;margin-top:8px">BƯỚC 03 / 04</span>
+      </div>
+
+      <div class="attack-step">
+        <div class="attack-step-label">— KẺ TẤN CÔNG</div>
+        <div class="attack-step-content">Dựng liên kết dẫn đến trang đăng nhập giả</div>
+      </div>
+
+      <div class="attack-step">
+        <div class="attack-step-label">— PHÒNG THỦ</div>
+        <div class="attack-step-content">Kiểm tra tên miền người gửi và liên kết trước khi nhập thông tin</div>
+      </div>
+
+      <div class="attack-step">
+        <div class="attack-step-label">Quyết định của bạn ở bước này</div>
+        <div class="choices">
+          <div class="choice">
+            <input type="radio" id="c1" name="choice" value="wrong">
+            <label for="c1">Nhập thông tin vào trang đăng nhập</label>
+          </div>
+          <div class="choice">
+            <input type="radio" id="c2" name="choice" value="right" checked>
+            <label for="c2">Kiểm tra tên miền và liên kết trước</label>
+          </div>
+          <div class="choice">
+            <input type="radio" id="c3" name="choice" value="skip">
+            <label for="c3">Bỏ qua email và tiếp tục làm việc</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button>← Bước trước</button>
+        <button data-primary>Bước tiếp →</button>
+      </div>
+      <p style="margin:0;font-size:.8rem;color:var(--muted)">Nộp sớm vẫn được: bài sẽ ghi nhận 3/4 bước. Chưa được giáo viên chấm.</p>
+    </div>
+
+    <!-- Sidebar phải: Trạng thái -->
+    <div class="sidebar-right">
+      <div class="sidebar-title">Trạng thái bài nộp</div>
+      <div class="sidebar-item">
+        <div class="sidebar-label">Bản nhập – chưa nộp</div>
+        <div class="sidebar-value">Đã xem 3 / 4 bước. Chưa có kết luận của giáo viên.</div>
+      </div>
+
+      <div class="sidebar-title" style="margin-top:20px">Tiến trình bước</div>
+      <div class="step-indicators">
+        <div class="step-dot" data-active>1</div>
+        <div class="step-dot" data-active>2</div>
+        <div class="step-dot" data-active>3</div>
+        <div class="step-dot">4</div>
+      </div>
+
+      <div class="sidebar-title" style="margin-top:20px">Sau khi nộp</div>
+      <div class="sidebar-item">
+        <div class="sidebar-label">Dựa vào trạng thái bài nộp</div>
+        <div class="sidebar-value" style="color:var(--muted)">của sv.@example.test. Kết quả mới xuất hiện sau khi giáo viên chấm. Nếu bài đã nộp, các lựa chọn sẽ bị khóa.</div>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
