@@ -11,20 +11,56 @@
       var raw = localStorage.getItem(KEY);
       if (!raw) return null;
       var data = JSON.parse(raw);
-      return data && typeof data.mssv === 'string' && data.mssv ? data : null;
+      if (!data || typeof data !== 'object') return null;
+      if (data.status === 'disabled') return null;
+      var ident = (typeof data.email === 'string' && data.email) || (typeof data.mssv === 'string' && data.mssv);
+      return ident ? data : null;
     } catch (e) {
       return null;
     }
   }
 
-  function saveSession(mssv) {
+  function saveSession(userOrMssv) {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ mssv: String(mssv), at: Date.now() }));
+      var payload;
+      if (userOrMssv && typeof userOrMssv === 'object') {
+        var email = String(userOrMssv.email || '').trim();
+        var mssv = String(userOrMssv.mssv || email || userOrMssv.name || '').trim();
+        if (!mssv || userOrMssv.status === 'disabled') return false;
+        payload = {
+          id: userOrMssv.id != null ? userOrMssv.id : null,
+          name: String(userOrMssv.name || mssv),
+          email: email,
+          role: String(userOrMssv.role || 'student'),
+          status: String(userOrMssv.status || 'active'),
+          mssv: mssv,
+          at: Date.now()
+        };
+      } else {
+        var val = String(userOrMssv || '').trim();
+        if (!val) return false;
+        payload = {
+          id: null,
+          name: val,
+          email: val.indexOf('@') !== -1 ? val : '',
+          role: 'student',
+          status: 'active',
+          mssv: val,
+          at: Date.now()
+        };
+      }
+      localStorage.setItem(KEY, JSON.stringify(payload));
       return true;
     } catch (e) {
       // Safari private/chặn storage: báo caller để khỏi chuyển trang rồi bị guard đẩy về login
       return false;
     }
+  }
+
+  function roleLabel(role) {
+    if (role === 'admin') return 'Quản trị viên';
+    if (role === 'teacher') return 'Giảng viên';
+    return 'Sinh viên';
   }
 
   function clearSession() {
@@ -78,7 +114,7 @@
 
     if (session) {
       var who = document.createElement('span');
-      who.textContent = 'Sinh viên: ' + session.mssv;
+      who.textContent = roleLabel(session.role) + ': ' + (session.name || session.mssv);
       box.appendChild(who);
 
       var go = document.createElement('a');
@@ -111,7 +147,7 @@
     if (!session) return;
 
     var info = document.querySelector('.auth-info');
-    if (info) info.textContent = 'Vai trò: Sinh viên · Tài khoản: ' + session.mssv;
+    if (info) info.textContent = 'Vai trò: ' + roleLabel(session.role) + ' · Tài khoản: ' + (session.email || session.mssv);
 
     var nav = document.querySelector('.nav-menu');
     if (nav && !nav.querySelector('[data-logout]')) {
