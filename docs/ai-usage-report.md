@@ -3,7 +3,7 @@
 Căn cứ: đề BTL-24 mục 21 (AI Usage Disclosure): **công cụ, prompt chính, phần AI sinh, phần tự chỉnh sửa, lỗi gặp phải, cách kiểm chứng, điều học được, tính năng mock vs thật**.
 Nguyên tắc của đề (mục 14): **không nộp phần AI chưa hiểu**; mỗi thành viên phải giải thích và làm lại được phần mình phụ trách.
 
-**Trạng thái:** bản 02/01/2027 — phần SV1 (Tuấn) và phần SV3 (Linh, mục 6.2) đã có trong tệp này; **phần SV2 (Phong, mục 6.1) chưa điền** — Phong tự điền trước khi nộp.
+**Trạng thái:** bản 02/01/2027 — phần SV1 (Tuấn) và phần SV3 (Linh, mục 6.2) đã có trong tệp này; **phần SV2 (Phong, mục 6.1) là bản nháp do Qoder hỗ trợ soạn**, chờ Phong đối chiếu các prompt, phần tự làm và điều học được trước khi nộp.
 
 ---
 
@@ -77,9 +77,26 @@ Ghi nhận hiện có của Tuấn (không thay lời khai cá nhân):
 - SV3 (Linh) đã commit 28 ảnh mockup cyan (nhánh `feature/sv3-cyan-mockups` @ `17c0a0c`), 8 ảnh quiz (`b2dde14`), 20 ảnh admin/dùng chung (`ded1d2a`); có tin nhắn từ trợ lý AI của Linh gửi Tuấn.
 - SV2 (Phong) đã commit 10 ảnh mockup teacher (`e244a25`), mock API; có tin nhắn từ trợ lý AI của Phong gửi Tuấn. 10 ảnh cyan của Phong chưa nộp lúc 02/01.
 
-### 6.1. Phần SV2 — Phong (chờ Phong tự điền)
+### 6.1. Phần SV2 — Phong
 
-*(Đang để trống chờ Phong tự khai báo.)*
+**1. Công cụ.** Trợ lý AI trong Qoder hỗ trợ sửa tệp, viết script và kiểm tra kết quả. Edge headless dùng để chụp giao diện, Node.js để kiểm ảnh, Git/GitHub để bàn giao; các công cụ này không phải AI.
+
+**2. Prompt chính** (rút gọn):
+- “Đổi 5 màn giảng viên sang bộ màu cyan Tuấn đã chốt; giữ bố cục, chữ, biểu tượng và màu trạng thái.”
+- “Xuất mỗi màn ở desktop và mobile, giữ tên ảnh cũ và đưa đúng 10 PNG vào `design/mockups/` trên nhánh `feature/sv2-cyan-mockups`.”
+- “Thêm mật khẩu demo theo `passwordPolicies` cho các tài khoản mẫu; không đổi email, vai trò hay trạng thái.”
+
+**3. Phần AI sinh hoặc sửa.** AI sửa CSS nguồn của 5 màn (tổng quan, dựng kịch bản, tạo bài tập, chấm bài, phân tích lớp), viết script xuất PNG và chuẩn bị commit `f89eef9`. Với dữ liệu mẫu, AI hỗ trợ sửa đáp án của bài nộp #2 trong `db.json` (`2345d08`). Ở lần kiểm tra để viết báo cáo, bản đang làm có mật khẩu demo cho 4/6 tài khoản; việc này chưa xong. Qoder cũng hỗ trợ soạn mục khai báo này.
+
+**4. Phần Phong / quyết định của nhóm.** Phong phụ trách bàn giao 5 màn giảng viên theo phạm vi nhóm giao. Bảng màu do Tuấn chốt; yêu cầu giữ màu trạng thái và tên ảnh cũ là của nhóm. Việc sửa CSS, chụp ảnh và push do trợ lý thực hiện, không phải Phong sửa tay từng PNG.
+
+**5. Lỗi và cách sửa.** Bàn giao lần đầu dùng đường dẫn cục bộ nên Tuấn không mở được. Sau phản hồi, bộ ảnh được đưa lên GitHub đúng nhánh và thư mục, thay nội dung 10 PNG cũ mà không đổi tên.
+
+**6. Kiểm chứng.** Đọc kích thước trực tiếp từ 10 PNG: 5 ảnh `1440×900`, 5 ảnh `390×844`. Đối chiếu Git cho thấy commit chỉ thay 10 ảnh; kiểm tra remote xác nhận nhánh trỏ đến `f89eef9`. Công cụ xem PNG không trả hình trong phiên kiểm tra, nên không ghi nhận đã duyệt trực quan cả 10 ảnh.
+
+**7. Điều học được.** Đúng kích thước chưa đủ để kết luận bố cục đúng; cần xem ảnh ở cả hai cỡ. Khi bàn giao cho người khác, cần gửi đường dẫn họ truy cập được thay vì đường dẫn trên máy mình.
+
+**8. Mock và thật.** HTML/CSS thực sự được trình duyệt dựng để xuất ảnh, nhưng dữ liệu trên màn và các thao tác như “Lưu điểm” trong PNG chỉ là minh họa. JSON Server phục vụ dữ liệu mẫu, không phải hệ thống xác thực thật; việc thêm trường `password` không chứng minh đăng nhập hoặc chặn tài khoản `disabled` đã chạy đúng.
 
 ### 6.2. Phần SV3 — Linh
 
