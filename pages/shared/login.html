@@ -21,25 +21,27 @@
           <span class="card-tag">[ AUTH ]</span>
         </header>
 
-        <form id="authForm" class="auth-form" autocomplete="off" novalidate>
+        <form id="authForm" class="auth-form" data-auth-mode="login" autocomplete="off" novalidate>
           <div class="field">
-            <label for="studentId" class="field-label">Mã số sinh viên</label>
-            <div class="input-wrap">
-              <span class="input-prefix" aria-hidden="true">$</span>
+            <label for="email" class="field-label">Email tài khoản</label>
+            <div class="input-wrap" id="emailWrap">
+              <span class="input-prefix" aria-hidden="true">@</span>
               <input
-                type="text"
-                id="studentId"
-                name="studentId"
-                placeholder="Nhập mã số sinh viên..."
+                type="email"
+                id="email"
+                name="email"
+                placeholder="vd: sv.a@example.test"
                 required
                 spellcheck="false"
+                autocomplete="username"
               />
             </div>
+            <span class="field-error" id="emailError" role="alert"></span>
           </div>
 
           <div class="field">
-            <label for="password" class="field-label">Password</label>
-            <div class="input-wrap">
+            <label for="password" class="field-label">Mật khẩu</label>
+            <div class="input-wrap" id="passwordWrap">
               <span class="input-prefix" aria-hidden="true">#</span>
               <input
                 type="password"
@@ -47,6 +49,7 @@
                 name="password"
                 placeholder="Nhập mật khẩu..."
                 required
+                autocomplete="current-password"
               />
               <button
                 type="button"
@@ -55,15 +58,20 @@
                 aria-label="Hiện hoặc ẩn mật khẩu"
               >HIỆN</button>
             </div>
+            <span class="field-error" id="passwordError" role="alert"></span>
           </div>
 
-          <!-- 3 nút: Đăng nhập & Đăng kí cùng 1 dòng (mỗi cái 1 bên), Khách ở dưới dài bằng cả 2 nút -->
+          <!-- 3 nút: Đăng nhập & Đăng ký cùng 1 dòng (mỗi cái 1 bên), Khách ở dưới dài bằng cả 2 nút -->
           <div class="actions">
             <div class="btn-row">
               <button type="submit" class="btn btn-primary" id="btnLogin">[ ĐĂNG NHẬP ]</button>
-              <button type="button" class="btn btn-secondary" id="btnRegister" onclick="location.href='register.html'+location.search">[ ĐĂNG KÍ ]</button>
+              <button type="button" class="btn btn-secondary" id="btnRegister" onclick="location.href='register.html'+location.search">[ ĐĂNG KÝ ]</button>
             </div>
             <button type="button" class="btn btn-guest" id="btnGuest">[ KHÁCH ]</button>
+          </div>
+
+          <div class="auth-links">
+            <a href="forgot-password.html">Quên mật khẩu?</a>
           </div>
         </form>
 
@@ -102,5 +110,6 @@
   <script src="mask-data.js"></script>
   <script src="auth.js"></script>
   <script src="app.js"></script>
+  <script type="module" src="login.js"></script>
 </body>
 </html>
